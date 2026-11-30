@@ -1,0 +1,405 @@
+﻿<div class="page-header compact">
+  <div class="header-content">
+    <div class="header-text">
+      <h2>Lista de Técnicos</h2>
+      <p class="subtitle">Administración y control de técnicos del sistema</p>
+    </div>
+    <div class="header-actions">
+      <button mat-raised-button class="btn-exportar" (click)="exportarCSV()" [disabled]="isLoading || dataSource.data.length === 0">
+        <mat-icon>download</mat-icon>
+        Exportar CSV
+      </button>
+    </div>
+  </div>
+</div>
+
+<div style="position:relative;">
+  <div class="kpi-section">
+    <div class="kpi-card kpi-primary">
+      <div class="kpi-icon">
+        <mat-icon>engineering</mat-icon>
+      </div>
+      <div class="kpi-content">
+        <div class="kpi-label">Total Técnicos</div>
+        <div class="kpi-value">{{ stats?.totalTecnicos || 0 }}</div>
+      </div>
+    </div>
+    <div class="kpi-card kpi-success">
+      <div class="kpi-icon">
+        <mat-icon>check_circle</mat-icon>
+      </div>
+      <div class="kpi-content">
+        <div class="kpi-label">Activos</div>
+        <div class="kpi-value">{{ stats?.activos || 0 }}</div>
+      </div>
+    </div>
+    <div class="kpi-card kpi-info">
+      <div class="kpi-icon">
+        <mat-icon>cancel</mat-icon>
+      </div>
+      <div class="kpi-content">
+        <div class="kpi-label">Inactivos</div>
+        <div class="kpi-value">{{ stats?.inactivos || 0 }}</div>
+      </div>
+    </div>
+    <div class="kpi-card kpi-orange">
+      <div class="kpi-icon">
+        <mat-icon>verified</mat-icon>
+      </div>
+      <div class="kpi-content">
+        <div class="kpi-label">Validados</div>
+        <div class="kpi-value">{{ stats?.validados || 0 }}</div>
+      </div>
+    </div>
+    <div class="kpi-card kpi-purple">
+      <div class="kpi-icon">
+        <mat-icon>visibility</mat-icon>
+      </div>
+      <div class="kpi-content">
+        <div class="kpi-label">Mostrados</div>
+        <div class="kpi-value">{{ dataSource.data.length || 0 }}</div>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="isLoading" class="overlay-loading">
+    <div class="overlay-content">
+      <mat-progress-spinner diameter="48" mode="indeterminate" color="accent"></mat-progress-spinner>
+      <div class="overlay-text">Cargando datos...</div>
+    </div>
+  </div>
+</div>
+
+<mat-card class="table-section">
+  <mat-card-content style="position:relative;">
+    <div class="table-header-with-filters">
+      <div class="table-subtitle">
+        <h3>Lista Completa de Técnicos</h3>
+        <span *ngIf="filtrosActivos > 0" class="filters-badge">
+          <mat-icon>filter_alt</mat-icon>
+          {{ filtrosActivos }} filtro(s) activo(s)
+        </span>
+      </div>
+      <div class="filters-toggle-wrapper">
+        <button mat-button class="filters-toggle-btn" (click)="toggleFiltros()">
+          <mat-icon>{{ filtrosExpanded ? 'expand_less' : 'expand_more' }}</mat-icon>
+          {{ filtrosExpanded ? 'Ocultar' : 'Mostrar' }} Filtros
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="filtrosExpanded" class="filters-section-compact">
+      <div class="filters-row">
+        <!-- Filtro por nombre con debounce -->
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>Nombre/CURP</mat-label>
+          <input matInput [(ngModel)]="filtroNombre" (ngModelChange)="onNombreFilterChange($event)" 
+                 placeholder="Buscar por nombre o CURP..." [disabled]="isLoading">
+          <mat-icon matPrefix>search</mat-icon>
+          <button *ngIf="filtroNombre" matSuffix mat-icon-button 
+                  (click)="limpiarFiltroIndividual('nombre')">
+            <mat-icon>close</mat-icon>
+          </button>
+        </mat-form-field>
+
+        <!-- Filtro por estado -->
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>Estado</mat-label>
+          <mat-select [(value)]="filtroEstado" (selectionChange)="aplicarFiltros()" [disabled]="isLoading">
+            <mat-option value="">Todos los estados</mat-option>
+            <mat-option *ngFor="let estado of estados; trackBy: trackByIndex" [value]="estado">{{ estado }}</mat-option>
+          </mat-select>
+          <mat-icon matPrefix>location_on</mat-icon>
+        </mat-form-field>
+
+        <!-- Filtro por estatus -->
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>Estatus</mat-label>
+          <mat-select [(value)]="filtroEstatus" (selectionChange)="aplicarFiltros()" [disabled]="isLoading">
+            <mat-option [value]="null">Todos</mat-option>
+            <mat-option [value]="7">Activo</mat-option>
+            <mat-option [value]="8">Inactivo</mat-option>
+          </mat-select>
+          <mat-icon matPrefix>toggle_on</mat-icon>
+        </mat-form-field>
+
+        <!-- Filtro por cargo -->
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>Cargo</mat-label>
+          <mat-select [(value)]="filtroCargo" (selectionChange)="aplicarFiltros()" [disabled]="isLoading">
+            <mat-option value="">Todos</mat-option>
+            <mat-option *ngFor="let cargo of cargos; trackBy: trackByIndex" [value]="cargo">{{ cargo }}</mat-option>
+          </mat-select>
+          <mat-icon matPrefix>work</mat-icon>
+        </mat-form-field>
+
+        <!-- Filtro por validación -->
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>Validación</mat-label>
+          <mat-select [(value)]="filtroValidado" (selectionChange)="aplicarFiltros()" [disabled]="isLoading">
+            <mat-option [value]="null">Todos</mat-option>
+            <mat-option [value]="true">Validado</mat-option>
+            <mat-option [value]="false">No Validado</mat-option>
+          </mat-select>
+          <mat-icon matPrefix>verified_user</mat-icon>
+        </mat-form-field>
+
+        <!-- Filtro por categoría -->
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>Categoría Cultivo</mat-label>
+          <mat-select [(value)]="filtroCategoria" (selectionChange)="aplicarFiltros()" [disabled]="isLoading">
+            <mat-option value="">Todas</mat-option>
+            <mat-option *ngFor="let categoria of categorias; trackBy: trackByIndex" [value]="categoria">{{ categoria }}</mat-option>
+          </mat-select>
+          <mat-icon matPrefix>category</mat-icon>
+        </mat-form-field>
+
+        <!-- Filtro por cultivo -->
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>Cultivo</mat-label>
+          <mat-select [(value)]="filtroCultivo" (selectionChange)="aplicarFiltros()" [disabled]="isLoading">
+            <mat-option value="">Todos</mat-option>
+            <mat-option *ngFor="let cultivo of cultivos; trackBy: trackByIndex" [value]="cultivo">{{ cultivo }}</mat-option>
+          </mat-select>
+          <mat-icon matPrefix>eco</mat-icon>
+        </mat-form-field>
+
+        <button mat-stroked-button color="warn" class="filter-action-btn" 
+                (click)="resetearFiltros()" 
+                [disabled]="isLoading || filtrosActivos === 0">
+          <mat-icon>clear_all</mat-icon>
+          Limpiar
+        </button>
+      </div>
+    </div>
+
+    <div style="position:relative;">
+      <div class="table-container">
+        <table mat-table [dataSource]="dataSource" class="mat-elevation-z8" matSort>
+
+          <!-- Columna: Ver Detalle Técnico -->
+          <ng-container matColumnDef="verDetalleTecnico">
+            <th mat-header-cell *matHeaderCellDef> Ver </th>
+            <td mat-cell *matCellDef="let row">
+              <button mat-icon-button class="action-button" (click)="viewTecnicoDetails(row.iCveTecnico)" matTooltip="Ver detalle técnico">
+                <mat-icon class="icon-ojo-tecnico">visibility</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+          
+          <!-- Nombre Completo -->
+          <ng-container matColumnDef="cNombreCompleto">
+            <th mat-header-cell *matHeaderCellDef> Nombre </th>
+            <td mat-cell *matCellDef="let row">
+              <div class="nombre-container">
+                <span><strong>{{ row.cNombre }} {{ row.cPrimerApellido }} {{ row.cSegundoApellido || '' }}</strong></span>
+                <br><span class="curp-text">{{row.cCURP}}</span>
+                <br><span>{{row.cUsuario}}</span>
+              </div>
+            </td>
+          </ng-container>
+
+          <!-- Entidad Federativa -->
+          <ng-container matColumnDef="cDescEntidadFederativa">
+            <th mat-header-cell *matHeaderCellDef> Estado </th>
+            <td mat-cell *matCellDef="let row"> {{ row.cDescEntidadFederativa }} </td>
+          </ng-container>
+
+          <!-- Municipio -->
+          <ng-container matColumnDef="cDescMunicipio">
+            <th mat-header-cell *matHeaderCellDef> Municipio </th>
+            <td mat-cell *matCellDef="let row"> {{ row.cDescMunicipio }} </td>
+          </ng-container>
+
+          <!-- Cargo -->
+          <ng-container matColumnDef="cDescCargoTecnico">
+            <th mat-header-cell *matHeaderCellDef> Cargo </th>
+            <td mat-cell *matCellDef="let row"> {{ row.cDescCargoTecnico }} </td>
+          </ng-container>
+
+                    <ng-container matColumnDef="cDescCategoriaCultivo">
+            <th mat-header-cell *matHeaderCellDef> Categoria Cultivo </th>
+            <td mat-cell *matCellDef="let row"> {{ row.cDescCategoriaCultivo }} </td>
+          </ng-container>
+
+          
+                    <ng-container matColumnDef="cDescCultivoSistema">
+            <th mat-header-cell *matHeaderCellDef> Cultivo </th>
+            <td mat-cell *matCellDef="let row"> {{ row.cDescCultivoSistema }} </td>
+          </ng-container>
+
+          <!-- Conteo ECA -->
+          <!-- Conteo ECA (solo número) -->
+          <ng-container matColumnDef="iCveConteoECA">
+            <th mat-header-cell *matHeaderCellDef> Conteo ECA </th>
+            <td mat-cell *matCellDef="let row"
+              [ngClass]="{'resaltado-rojo': row.iCveConteoECA === 0 && row.iCveEstatusOperacion === 7}">
+              {{ row.iCveConteoECA }}
+            </td>
+          </ng-container>
+
+          <!-- Acciones ECA -->
+          <ng-container matColumnDef="verECA">
+            <th mat-header-cell *matHeaderCellDef> </th>
+            <td mat-cell *matCellDef="let row">
+              <button mat-icon-button *ngIf="row.iCveConteoECA > 0" (click)="verECA(row)" matTooltip="Ver lista de ECAs"
+                class="btn-icono-lista">
+                <mat-icon style="color: #4CAF50;">visibility</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+
+          <!-- Conteo Productores (solo número) -->
+          <ng-container matColumnDef="iCveConteoProductores">
+            <th mat-header-cell *matHeaderCellDef> Conteo Productores </th>
+            <td mat-cell *matCellDef="let row"
+              [ngClass]="{'resaltado-rojo': row.iCveConteoProductores === 0 && row.iCveEstatusOperacion === 7}">
+              {{ row.iCveConteoProductores }}
+            </td>
+          </ng-container>
+
+          <!-- Acciones Productores -->
+          <ng-container matColumnDef="verProductores">
+            <th mat-header-cell *matHeaderCellDef> </th>
+            <td mat-cell *matCellDef="let row">
+              <button mat-icon-button *ngIf="row.iCveConteoProductores > 0" (click)="verProductores(row)"
+                matTooltip="Ver lista de productores" class="btn-icono-lista">
+                <mat-icon style="color: #FF9800;">visibility</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <!-- Conteo Instrumentos -->
+          <ng-container matColumnDef="iCveConteoInstrumentos">
+            <th mat-header-cell *matHeaderCellDef> Instrumentos Activos </th>
+            <td mat-cell *matCellDef="let row" class="number-cell">
+              {{ row.iCveConteoInstrumentos || 0 }}
+            </td>
+          </ng-container>
+
+
+          <ng-container matColumnDef="cDescEstatusOperacion">
+            <th mat-header-cell *matHeaderCellDef> Estatus </th>
+            <td mat-cell *matCellDef="let row"
+              [ngClass]="row.cDescEstatusOperacion === 'Activo' ? 'activo-estado' : 'inactivo-estado'">
+              {{ row.cDescEstatusOperacion }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="bValidado">
+            <th mat-header-cell *matHeaderCellDef> Validación </th>
+            <td mat-cell *matCellDef="let row" [ngClass]="row.bValidado ? 'validado' : 'no-validado'">
+              {{ row.bValidado ? 'Validado' : 'No validado' }}
+            </td>
+          </ng-container>
+
+
+          <!-- Columna: Dar de baja -->
+          <ng-container matColumnDef="baja">
+            <th mat-header-cell *matHeaderCellDef> Baja </th>
+            <td mat-cell *matCellDef="let row">
+              <button mat-icon-button class="action-button"
+                *ngIf="(usuario.iCveRol === 6 || usuario.iCveRol === 0) && row.iCveEstatusOperacion === 7"
+                (click)="confirmarBaja(row); $event.stopPropagation()" matTooltip="Dar de baja" [disabled]="isLoading">
+                <mat-icon class="icon-baja">person_remove</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <!-- Columna: Reincorporar -->
+          <ng-container matColumnDef="reincorporar">
+            <th mat-header-cell *matHeaderCellDef> Reincorporar </th>
+            <td mat-cell *matCellDef="let row">
+              <button mat-icon-button class="action-button"
+                *ngIf="(usuario.iCveRol === 6 || usuario.iCveRol === 0) && row.iCveEstatusOperacion === 8"
+                (click)="ReincorporarTecnico(row); $event.stopPropagation()" matTooltip="Reincorporar técnico"
+                [disabled]="isLoading">
+                <mat-icon class="icon-reincorporar">person_add</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <!-- Columna: Reasignar -->
+          <ng-container matColumnDef="reasignar">
+            <th mat-header-cell *matHeaderCellDef> Reasignar </th>
+            <td mat-cell *matCellDef="let row">
+              <button mat-icon-button class="action-button"
+                *ngIf="(usuario.iCveRol === 6 || usuario.iCveRol === 0 || usuario.iCveRol === 2) && row.iCveEstatusOperacion === 8"
+                (click)="reasignarTodo(row); $event.stopPropagation()" matTooltip="Reasignar ECAs y Productores"
+                [disabled]="isLoading">
+                <mat-icon class="icon-reasignar">swap_horiz</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <!-- Columna: Validar -->
+          <ng-container matColumnDef="validar">
+            <th mat-header-cell *matHeaderCellDef> Validar </th>
+            <td mat-cell *matCellDef="let row">
+              <button mat-icon-button class="action-button"
+                *ngIf="!row.bValidado && (usuario.iCveRol === 6 || usuario.iCveRol === 0 || usuario.iCveRol === 2)"
+                (click)="ValidarTecnico(row); $event.stopPropagation()" matTooltip="Validar técnico"
+                [matTooltipDisabled]="isLoading" [disabled]="isLoading">
+                <mat-icon [ngClass]="isLoading ? 'icon-cargando' : 'icon-validar'">
+                  {{ isLoading ? 'hourglass_empty' : 'task_alt' }}
+                </mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="edit">
+            <th mat-header-cell *matHeaderCellDef> Editar </th>
+            <td mat-cell *matCellDef="let row">
+              <button mat-icon-button class="action-button" *ngIf="(usuario.iCveRol === 6 || usuario.iCveRol === 0 )"
+                (click)="editarTecnico(row); $event.stopPropagation()" matTooltip="Editar técnico"
+                [disabled]="isLoading">
+                <mat-icon>edit</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <!-- Solo muestra si el técnico está inactivo -->
+          <ng-container matColumnDef="reasignarECAs">
+            <th mat-header-cell *matHeaderCellDef> Reasignar ECAs </th>
+            <td mat-cell *matCellDef="let row">
+              <button mat-button color="accent" (click)="reasignarECAs(row)" *ngIf="row.iCveEstatusOperacion === 8">
+                Reasignar ECAs
+              </button>
+              <button mat-button color="accent" (click)="reasignarProductoresAvanzado(row)" *ngIf="row.iCveEstatusOperacion === 8">
+                Reasignar Productores
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns; trackBy: trackByTecnicoId"></tr>
+        </table>
+        
+        <mat-paginator [length]="totalRecords" 
+                       [pageSize]="pageSize" 
+                       [pageSizeOptions]="pageSizeOptions"
+                       (page)="onPaginateChange($event)"
+                       showFirstLastButtons>
+        </mat-paginator>
+      </div>
+      
+      <div *ngIf="isLoading" class="overlay-loading" style="z-index:200;">
+        <div class="overlay-content">
+          <mat-progress-spinner diameter="48" mode="indeterminate" color="accent"></mat-progress-spinner>
+          <div class="overlay-text">Cargando técnicos...</div>
+        </div>
+      </div>
+
+      <div *ngIf="!isLoading && dataSource.data.length === 0" class="empty-state">
+        <mat-icon>people_outline</mat-icon>
+        <h3>No se encontraron técnicos</h3>
+        <p *ngIf="filtrosActivos === 0">No hay técnicos registrados en el sistema</p>
+        <p *ngIf="filtrosActivos > 0">No hay técnicos que coincidan con los filtros aplicados</p>
+        <button *ngIf="filtrosActivos > 0" mat-stroked-button color="primary" (click)="resetearFiltros()">
+          <mat-icon>clear_all</mat-icon>
+          Limpiar filtros
+        </button>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>

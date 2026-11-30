@@ -1,0 +1,72 @@
+﻿<h2 mat-dialog-title>{{tituloAccion}} Programa</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="programaForm" class="form-container">
+
+    <!-- Sección 1: Datos del Programa -->
+    <mat-card class="form-section">
+      <mat-card-header class="section-header-alt">
+        <mat-card-title>Datos del Programa</mat-card-title>
+        <mat-icon class="section-icon-right">swap_horiz</mat-icon>
+      </mat-card-header>
+      <mat-divider></mat-divider>
+
+      <mat-card-content class="form-row">
+
+        <!-- Programa de Pertenencia -->
+        <div class="form-group">
+          <mat-form-field appearance="fill">
+            <mat-label>Programa de Pertenencia</mat-label>
+            <mat-select formControlName="iCveProgramaPertenencia" required>
+              <mat-option *ngFor="let programa of listaProgramas" [value]="programa.iCveProgramaPertenencia">
+                {{ programa.cDescProgramaPertenencia }}
+              </mat-option>
+            </mat-select>
+            <mat-icon matPrefix>assignment</mat-icon>
+            <mat-error>Seleccione un programa</mat-error>
+          </mat-form-field>
+        </div>
+
+        <!-- Fecha de Inicio -->
+        <div class="form-group">
+          <mat-form-field appearance="fill">
+            <mat-label>Fecha de Inicio</mat-label>
+            <input matInput [matDatepicker]="pickerInicio" formControlName="dFechaInicio" required>
+            <mat-datepicker-toggle matSuffix [for]="pickerInicio"></mat-datepicker-toggle>
+            <mat-datepicker #pickerInicio></mat-datepicker>
+            <mat-error>Ingrese una fecha válida</mat-error>
+          </mat-form-field>
+        </div>
+
+        <!-- Fecha de Fin: Solo mostrar si no está activo -->
+        <div class="form-group" *ngIf="!programaForm.get('bActivo')?.value">
+          <mat-form-field appearance="fill">
+            <mat-label>Fecha de Fin</mat-label>
+            <input matInput [matDatepicker]="pickerFin" formControlName="dFechaFin">
+            <mat-datepicker-toggle matSuffix [for]="pickerFin"></mat-datepicker-toggle>
+            <mat-datepicker #pickerFin></mat-datepicker>
+          </mat-form-field>
+        </div>
+
+        <!-- Activo -->
+        <div class="form-group full-width">
+          <mat-slide-toggle formControlName="bActivo" color="primary">
+            ¿Activo?
+          </mat-slide-toggle>
+        </div>
+
+      </mat-card-content>
+    </mat-card>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Cancelar</button>
+  <button mat-raised-button color="primary" (click)="guardarprograma()" 
+  [disabled]="programaForm.invalid || loading || PermisosEdicion===false">
+    {{botonAccion}}
+    <mat-icon *ngIf="loading" class="spin">autorenew</mat-icon>
+  </button>
+</mat-dialog-actions>
+

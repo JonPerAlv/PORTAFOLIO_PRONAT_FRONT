@@ -1,0 +1,199 @@
+<div class="container-fluid p-4">
+  <!-- Header -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <h2 class="titulo-seccion">
+        <i class="material-icons">admin_panel_settings</i>
+        Panel de Administración
+      </h2>
+      <p class="text-muted">Gestión completa del sistema PRONAT</p>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="cargando" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+    <p class="mt-3">Cargando estadísticas...</p>
+  </div>
+
+  <!-- Estadísticas Generales -->
+  <div *ngIf="!cargando && estadisticas" class="row mb-4">
+    <!-- Card Total Usuarios -->
+    <div class="col-md-3 mb-3">
+      <div class="card stat-card">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h6 class="text-muted mb-2">Total Usuarios</h6>
+              <h2 class="mb-0">{{ estadisticas.totalUsuarios }}</h2>
+            </div>
+            <div class="stat-icon bg-primary">
+              <i class="material-icons">people</i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card Usuarios Activos -->
+    <div class="col-md-3 mb-3">
+      <div class="card stat-card">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h6 class="text-muted mb-2">Usuarios Activos</h6>
+              <h2 class="mb-0 text-success">{{ estadisticas.usuariosActivos }}</h2>
+              <small class="text-muted">{{ calcularPorcentajeActivos() }}%</small>
+            </div>
+            <div class="stat-icon bg-success">
+              <i class="material-icons">check_circle</i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card Usuarios Inactivos -->
+    <div class="col-md-3 mb-3">
+      <div class="card stat-card">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h6 class="text-muted mb-2">Usuarios Inactivos</h6>
+              <h2 class="mb-0 text-warning">{{ estadisticas.usuariosInactivos }}</h2>
+            </div>
+            <div class="stat-icon bg-warning">
+              <i class="material-icons">schedule</i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card Usuarios Deshabilitados -->
+    <div class="col-md-3 mb-3">
+      <div class="card stat-card">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h6 class="text-muted mb-2">Deshabilitados</h6>
+              <h2 class="mb-0 text-danger">{{ estadisticas.usuariosDeshabilitados }}</h2>
+            </div>
+            <div class="stat-icon bg-danger">
+              <i class="material-icons">block</i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Acciones Rápidas -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header bg-vino text-white">
+          <h5 class="mb-0"><i class="material-icons">flash_on</i> Acciones Rápidas</h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-3 mb-3">
+              <button class="btn btn-outline-primary btn-block btn-action" routerLink="/pages/AdminUsuarios">
+                <i class="material-icons">person_add</i>
+                <span>Gestionar Usuarios</span>
+                <small>Crear, editar y administrar usuarios</small>
+              </button>
+            </div>
+            <div class="col-md-3 mb-3">
+              <button class="btn btn-outline-primary btn-block btn-action" routerLink="/pages/AdminRoles">
+                <i class="material-icons">security</i>
+                <span>Gestionar Roles y Permisos</span>
+                <small>Configurar accesos del sistema</small>
+              </button>
+            </div>
+            <div class="col-md-3 mb-3">
+              <button class="btn btn-outline-primary btn-block btn-action" routerLink="/pages/MIG_GestionUsuarios">
+                <i class="material-icons">vpn_key</i>
+                <span>Resetear Contraseñas</span>
+                <small>Administrar credenciales de acceso</small>
+              </button>
+            </div>
+          </div>
+          <div class="row mt-2">
+            <div class="col-md-3 mb-3">
+              <button class="btn btn-outline-secondary btn-block btn-action" (click)="verificarEstadoSQL()">
+                <i class="material-icons">health_and_safety</i>
+                <span>Estado SQL Server</span>
+                <small>Verificar estado del servicio</small>
+              </button>
+            </div>
+            <div class="col-md-3 mb-3">
+              <button class="btn btn-outline-primary btn-block btn-action" (click)="cargarEstadisticas()">
+                <i class="material-icons">refresh</i>
+                <span>Actualizar Estadísticas</span>
+                <small>Recargar información del dashboard</small>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Información del Sistema -->
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <div class="card">
+        <div class="card-header bg-vino text-white">
+          <h5 class="mb-0"><i class="material-icons">info</i> Información del Sistema</h5>
+        </div>
+        <div class="card-body">
+          <table class="table table-sm">
+            <tr>
+              <td><strong>Total de Roles:</strong></td>
+              <td>{{ estadisticas?.totalRoles || 0 }}</td>
+            </tr>
+            <tr>
+              <td><strong>Usuario Actual:</strong></td>
+              <td>{{ usuarioActual?.cUsuario || 'N/A' }}</td>
+            </tr>
+            <tr>
+              <td><strong>Última Actualización:</strong></td>
+              <td>{{ estadisticas?.fechaConsulta | date:'dd/MM/yyyy HH:mm' }}</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <div class="card">
+        <div class="card-header bg-vino text-white">
+          <h5 class="mb-0"><i class="material-icons">help_outline</i> Ayuda Rápida</h5>
+        </div>
+        <div class="card-body">
+          <ul class="list-unstyled">
+            <li class="mb-2">
+              <i class="material-icons text-primary">arrow_right</i>
+              <strong>Usuarios:</strong> Gestiona cuentas del sistema
+            </li>
+            <li class="mb-2">
+              <i class="material-icons text-primary">arrow_right</i>
+              <strong>Roles:</strong> Define permisos por rol
+            </li>
+            <li class="mb-2">
+              <i class="material-icons text-primary">arrow_right</i>
+              <strong>Contraseñas:</strong> Resetea credenciales cuando sea necesario
+            </li>
+            <li class="mb-2">
+              <i class="material-icons text-primary">arrow_right</i>
+              <strong>Seguridad:</strong> Todas las contraseñas están encriptadas con SHA256
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

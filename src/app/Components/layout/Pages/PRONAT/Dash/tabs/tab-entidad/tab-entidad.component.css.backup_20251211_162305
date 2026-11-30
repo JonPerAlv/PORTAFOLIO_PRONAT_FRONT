@@ -1,0 +1,270 @@
+.map-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+
+#map {
+  height: 600px;
+  width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 1;
+}
+
+.state-info-container {
+  margin-top: 20px;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.state-info-card {
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border-left: 4px solid #ff0000;
+}
+
+.state-info-card h3 {
+  margin-top: 0;
+  color: #333;
+}
+
+.state-info-card p {
+  margin-bottom: 5px;
+  color: #555;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* tab-region.component.css */
+.region-popup h4 {
+  margin: 0 0 5px 0;
+  color: #3388ff;
+  font-weight: bold;
+}
+
+.region-popup p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 4px;
+}
+
+.leaflet-popup-content {
+  margin: 10px;
+}
+
+
+.filter-group {
+  display: flex;
+  align-items: center;
+}
+
+.filter-group label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #555;
+  margin-right: 0.5rem;
+  white-space: nowrap;
+}
+
+.filter-group select {
+  flex: 1;
+  padding: 0.4rem 0.5rem;
+  border-radius: 0.3rem;
+  border: 1px solid #ccc;
+  font-size: 0.8rem;
+  background-color: #fff;
+  transition: border-color 0.2s ease;
+}
+
+.filter-group select:focus {
+  border-color: #2a9d8f;
+  outline: none;
+}
+
+
+
+/* Sección de estadísticas - más compacta */
+.stats-section {
+  grid-column: span 12;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* Cards de estadísticas optimizadas */
+.stats-card {
+  background: #fff;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  padding: 0.75rem;
+  position: relative;
+  padding-left: 2.75rem;
+  min-height: 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.stats-card .icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 14px;
+}
+
+/* Colores para iconos */
+.productor-icon { background-color: #2a9d8f; }
+.eca-icon { background-color: #e76f51; }
+.relaciones-icon { background-color: #264653; }
+.promedio-icon { background-color: #f4a261; }
+
+.stats-card h3 {
+  font-size: 0.85rem;
+  margin: 0 0 0.25rem 0;
+  color: #555;
+  font-weight: 600;
+}
+
+.stats-card p {
+  font-size: 1.25rem;
+  margin: 0;
+  font-weight: 700;
+  color: #333;
+}
+
+
+.stats-table-container {
+  background: #fff;
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.stats-table-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.stats-table-title h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+.stats-table-title img {
+  max-width: 80px;
+  height: auto;
+  object-fit: contain;
+}
+
+.stats-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.stats-table thead {
+  background-color: #f1f5f9;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.stats-table th,
+.stats-table td {
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.stats-table th {
+  font-weight: 700;
+}
+
+.stats-table td {
+  font-weight: 600;
+}
+
+.stats-table tbody tr:nth-child(even) {
+  background-color: #f9fafb;
+}
+
+.stats-table img.icon {
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
+}
+
+
+.stats-logo {
+  max-width: 120px;
+  height: auto;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.stats-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.stats-table th,
+.stats-table td {
+  padding: 0.75rem 1rem;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.stats-table thead {
+  background-color: #f1f5f9;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.stats-table th {
+  font-weight: 600;
+}
+
+.stats-table tbody tr:nth-child(even) {
+  background-color: #f9fafb;
+}
+
+.gender-icon {
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
+}

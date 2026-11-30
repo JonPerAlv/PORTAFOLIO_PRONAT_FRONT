@@ -1,0 +1,183 @@
+<div class="container compact-form">
+  <h2 class="text-center mb-3">DATOS TÉCNICO</h2>
+
+  <form>
+    <!-- Sección 1: Datos de Ubicación -->
+    <mat-card class="mb-3">
+      <mat-card-header class="TituloCard">
+        <mat-card-title>UBICACIÓN</mat-card-title>
+      </mat-card-header>
+      <mat-card-content class="compact-row">
+        <div class="compact-field">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Región</mat-label>
+            <input matInput value="30" type="number">
+          </mat-form-field>
+        </div>
+
+        <div class="compact-field">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Estado</mat-label>
+            <mat-select>
+              <mat-option value="10" selected>DURANGO</mat-option>
+              <mat-option value="09">CDMX</mat-option>
+              <mat-option value="15">MÉXICO</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="compact-field">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>INEGI EDO</mat-label>
+            <input matInput value="10">
+          </mat-form-field>
+        </div>
+
+        <div class="compact-field">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Municipio</mat-label>
+            <mat-select>
+              <mat-option value="4" selected>CUENCAMÉ</mat-option>
+              <mat-option value="1">ACAMBARO</mat-option>
+              <mat-option value="2">APASEO</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="compact-field">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>INEGI MUN</mat-label>
+            <input matInput value="4">
+          </mat-form-field>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Sección 2: Datos Personales -->
+    <mat-card class="mb-3">
+      <mat-card-header class="TituloCard">
+        <mat-card-title>DATOS PERSONALES</mat-card-title>
+      </mat-card-header>
+      <mat-card-content class="compact-row">
+        <div class="compact-field double-width">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Nombre Completo</mat-label>
+            <input matInput value="ADRIAN SAENZ DELGADO">
+          </mat-form-field>
+        </div>
+
+        <div class="compact-field">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>CURP</mat-label>
+            <input matInput value="SADA920207HDGNLD02">
+          </mat-form-field>
+        </div>
+
+        <div class="compact-field">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Cultivo</mat-label>
+            <mat-select>
+              <mat-option selected>CULTIVO DE FRIJOL GRANO</mat-option>
+              <mat-option>CULTIVO DE MAÍZ</mat-option>
+              <mat-option>CULTIVO DE TRIGO</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Sección 3: Datos Profesionales -->
+    <mat-card class="mb-3">
+      <mat-card-header class="TituloCard">
+        <mat-card-title>DATOS PROFESIONALES</mat-card-title>
+      </mat-card-header>
+      <mat-card-content class="compact-row">
+        <div class="compact-field">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Fecha Ingreso</mat-label>
+            <input matInput value="45689" type="number">
+          </mat-form-field>
+        </div>
+
+        <div class="compact-field">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Cargo</mat-label>
+            <mat-select>
+              <mat-option selected>PROMOTOR COMUNITARIO</mat-option>
+              <mat-option>TÉCNICO DE CAMPO</mat-option>
+              <mat-option>SUPERVISOR</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="compact-field">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Perfil Académico</mat-label>
+            <mat-select>
+              <mat-option selected>ING. INDUSTRIAL</mat-option>
+              <mat-option>ING. AGRÓNOMO</mat-option>
+              <mat-option>LIC. BIOLOGÍA</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Sección 4: Datos de Contacto -->
+    <mat-card class="mb-3">
+      <mat-card-header class="TituloCard">
+        <mat-card-title>CONTACTO</mat-card-title>
+      </mat-card-header>
+      <mat-card-content class="compact-row">
+        <div class="compact-field double-width">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Correo Gmail</mat-label>
+            <input matInput value="31.SAENZ.ADRIAN@GMAIL.COM" type="email">
+          </mat-form-field>
+        </div>
+
+        <div class="compact-field">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Teléfono</mat-label>
+            <input matInput value="6181524572" type="tel">
+          </mat-form-field>
+        </div>
+
+        <div class="compact-field">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Clave ECA</mat-label>
+            <input matInput value="100040022-1">
+          </mat-form-field>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Sección 5: Coordenadas -->
+    <mat-card class="mb-3">
+      <mat-card-header class="TituloCard">
+        <mat-card-title>UBICACIÓN GEOGRÁFICA</mat-card-title>
+      </mat-card-header>
+      <mat-card-content class="compact-row">
+        <div class="compact-field full-width">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Coordenadas ECA</mat-label>
+            <input matInput value="24.443203,-103.889369">
+            <button mat-icon-button matSuffix matTooltip="Obtener coordenadas" appTooltipAutoHide>
+              <mat-icon>location_on</mat-icon>
+            </button>
+          </mat-form-field>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Botones de acción -->
+    <div class="action-buttons">
+      <button type="button" mat-raised-button color="warn">
+        <mat-icon>cancel</mat-icon> Cancelar
+      </button>
+      <button type="button" mat-raised-button color="primary" (click)="guardarDatos()">
+        <mat-icon>save</mat-icon> Guardar
+      </button>
+    </div>
+  </form>
+</div>

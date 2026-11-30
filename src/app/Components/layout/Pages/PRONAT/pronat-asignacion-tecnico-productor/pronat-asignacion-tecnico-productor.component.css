@@ -1,0 +1,42 @@
+/**
+ * COMPONENTE: pronat-asignacion-tecnico-productor
+ * Optimizado: 2025-12-12
+ * Usa globales: layout.css (provider lists, drag-drop), headers.css
+ */
+
+/* Component-specific overrides only */
+.action-buttons {
+  margin-bottom: 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.action-buttons button {
+  width: 100%;
+}
+
+.save-container {
+  text-align: center;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: #f9f9f9;
+  border-radius: 8px;
+}
+
+.save-container button {
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  min-width: 200px;
+}
+
+.save-container button mat-icon {
+  margin-right: 0.5rem;
+}
+
+.loading-spinner {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+}

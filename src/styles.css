@@ -1,0 +1,298 @@
+/**
+ * ============================================================================
+ * PRONAT SADER - ESTILOS GLOBALES OPTIMIZADOS
+ * ============================================================================
+ */
+
+/* Importar Bibliotecas Externas */
+@import '~leaflet/dist/leaflet.css';
+
+/* Importar Sistema de Diseño Modular (Optimizado) */
+@import "assets/styles/variables.css";
+@import "assets/styles/utilities.css";
+@import "assets/styles/controls.css";
+@import "assets/styles/cards.css";
+@import "assets/styles/filters.css";
+@import "assets/styles/catalogs.css";
+@import "assets/styles/headers.css";
+@import "assets/styles/tables.css";
+@import "assets/styles/layout.css";
+@import "assets/styles/maps.css";
+@import "assets/styles/dashboards.css";
+@import "assets/styles/kpis.css";
+
+/* ============================================================================
+   RESET BÁSICO
+   ============================================================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-base);
+  color: var(--color-gris-900);
+  background-color: var(--color-gris-100);
+}
+
+/* ============================================================================
+   OVERRIDE MATERIAL COMPONENTS - FORZAR COLORES
+   ============================================================================ */
+
+/* Forzar color vino oscuro en mat-toolbar */
+mat-toolbar.mat-toolbar,
+.mat-toolbar,
+.mat-toolbar.mat-primary {
+  background-color: var(--color-guinda-dark) !important;
+  color: var(--color-blanco) !important;
+}
+
+/* Eliminar gradientes de expansion panels */
+mat-expansion-panel-header,
+.mat-expansion-panel-header {
+  background-color: transparent !important;
+}
+
+/* ============================================================================
+   CLASES DE UTILIDAD LEGACY (Compatibilidad)
+   ============================================================================ */
+
+.full-width {
+  width: 100%;
+}
+
+.texto-blanco {
+  color: var(--color-blanco);
+}
+
+.texto-centro {
+  text-align: center;
+}
+
+.mayusculas {
+  text-transform: uppercase !important;
+}
+
+.hr0 {
+  margin: 0;
+}
+
+.scrollX {
+  overflow-x: auto;
+}
+
+.fondoblanco {
+  background: var(--color-blanco) !important;
+}
+
+.nobackColor {
+  background: none !important;
+}
+
+.itemCenter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.sinborde {
+  border: none !important;
+  width: 100%;
+  text-align: center;
+}
+
+.bordeRadius5px {
+  border-radius: var(--border-radius-md);
+  border: 1px solid var(--color-gris-300);
+  box-shadow: var(--shadow-md);
+}
+
+.bordeGris1px {
+  border-radius: var(--border-radius-md);
+  border: 1px solid var(--color-gris-300);
+}
+
+.form-container_busqueda {
+  background: var(--color-gris-200);
+  padding: var(--spacing-lg);
+  border-radius: var(--border-radius-lg);
+}
+
+.ColorNav2 {
+  background-color: var(--color-gris-200);
+  color: var(--color-negro);
+}
+
+.texto-subMenus {
+  color: var(--color-dorado-light);
+  text-transform: uppercase;
+  font-size: var(--font-size-sm);
+}
+
+.badge-style {
+  position: absolute;
+  padding: 0.5rem;
+  background-color: var(--color-error);
+  border: 2px solid var(--color-blanco);
+  border-radius: var(--border-radius-full);
+  left: 2px;
+}
+
+.EtiquetaNergra {
+  font-size: var(--font-size-sm) !important;
+  font-weight: var(--font-weight-bold) !important;
+  text-transform: uppercase !important;
+  color: var(--color-negro) !important;
+}
+
+.EtiquetaTextoNergra {
+  font-size: var(--font-size-sm) !important;
+  text-transform: uppercase !important;
+  color: var(--color-negro) !important;
+}
+
+.ErrorRed {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  color: var(--color-error) !important;
+}
+
+.cuadro-titulo {
+  background-color: var(--color-verde-institucional) !important;
+  color: var(--color-blanco) !important;
+  padding: var(--spacing-md);
+}
+
+.cuadro-pregunta {
+  background-color: var(--color-verde-light) !important;
+  color: var(--color-negro) !important;
+  padding: var(--spacing-md);
+}
+
+.Estatus {
+  color: var(--color-exito) !important;
+  background: var(--color-beige) !important;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--border-radius-sm);
+}
+
+.ColorAccesoDetalle {
+  color: var(--color-verde-institucional) !important;
+  border-color: var(--color-verde-institucional) !important;
+  background-color: transparent !important;
+}
+
+.ColorAccesoDetalle:hover {
+  color: var(--color-blanco) !important;
+  background-color: var(--color-verde-institucional) !important;
+}
+
+.loading-message {
+  background: var(--color-blanco);
+  padding: var(--spacing-xl);
+  border-radius: var(--border-radius-lg);
+  font-size: var(--font-size-lg);
+  color: var(--color-guinda-primary);
+  box-shadow: var(--shadow-lg);
+}
+
+.mat-progress-bar.custom-color .mat-progress-bar-fill::after {
+  background-color: var(--color-dorado);
+}
+
+.no-hover:hover {
+  background-color: inherit !important;
+  color: inherit !important;
+}
+
+/* LOGIN */
+.bodylogin {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: var(--color-gris-300);
+}
+
+.loginCard {
+  width: 400px;
+  background: var(--color-blanco);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.loginCard-content {
+  padding: var(--spacing-xl);
+  text-align: center;
+}
+
+.loginCard-title {
+  color: var(--color-guinda-primary);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--spacing-xl);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .loginCard {
+    width: 90%;
+    max-width: 350px;
+  }
+}
+
+@media (max-width: 600px) {
+  .mat-dialog-container {
+    max-width: 100vw !important;
+    width: 100vw !important;
+    border-radius: 0 !important;
+  }
+}
+
+.mat-dialog-content {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ACCESIBILIDAD */
+*:focus-visible {
+  outline: 2px solid var(--color-guinda-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* ============================================================================
+   TOOLTIPS MEJORADOS
+   ============================================================================ */
+.mat-tooltip,
+.custom-tooltip {
+  font-size: 12px !important;
+  padding: 6px 12px !important;
+  background-color: rgba(97, 97, 97, 0.95) !important;
+  pointer-events: none !important;
+  max-width: 250px !important;
+  word-wrap: break-word !important;
+}
+
+/* Evitar que los tooltips se queden trabados */
+.mat-tooltip.ng-animating {
+  visibility: hidden !important;
+}
+
+button:active .mat-tooltip,
+button:focus .mat-tooltip {
+  display: none !important;
+}
+

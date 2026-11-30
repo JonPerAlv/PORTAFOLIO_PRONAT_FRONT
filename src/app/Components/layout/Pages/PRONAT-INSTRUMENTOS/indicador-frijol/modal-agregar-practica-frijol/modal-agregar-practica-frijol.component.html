@@ -1,0 +1,135 @@
+<h2 mat-dialog-title>{{tituloModal}} practica</h2>
+<mat-dialog-content class="dialog-content">
+    <form [formGroup]="agregarPracticaForm" class="form-container">
+        <mat-card class="form-section">
+            <mat-card-header class="section-header">
+                <!--
+                <mat-icon class="section-icon">location_on</mat-icon>
+                -->
+                <mat-card-title>{{datos.datosPractica.etapa.cDescEtapa}}</mat-card-title>
+            </mat-card-header>
+            <mat-divider></mat-divider>
+            <mat-card-content class="form-row">
+                <div class="form-group">
+                    <mat-form-field appearance="fill">
+                        <mat-label>Práctica</mat-label>
+                        <mat-select formControlName="iIdPractica" required>
+                            <mat-option *ngFor="let practica of datos.datosPractica.practicas"
+                                [value]="practica.iIdPractica">
+                                {{ practica.cDescPractica }}
+                            </mat-option>
+                        </mat-select>
+                        <mat-icon matPrefix>cleaning_services</mat-icon>
+                        <mat-error>Selecciona una práctica</mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div class="form-group">
+                    <mat-form-field appearance="fill">
+                        <mat-label>Insumo</mat-label>
+                        <mat-select formControlName="iIdInsumo" required>
+                            <mat-option *ngFor="let insumo of lista_CatInsumo" [value]="insumo.iIdInsumo">
+                                {{ insumo.cDescInsumo }}
+                            </mat-option>
+                        </mat-select>
+                        <mat-icon matPrefix>biotech</mat-icon>
+                        <mat-error>Selecciona un insumo</mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div class="form-group">
+                    <mat-form-field appearance="fill">
+                        <mat-label>Otros insumos</mat-label>
+                        <input matInput formControlName="cOtrosInsumos" maxlength="100">
+                        <mat-icon matPrefix>nature_people</mat-icon>
+                        <mat-error *ngIf="agregarPracticaForm.get('cOtrosInsumos')?.hasError('required')">
+                            Campo requerido
+                        </mat-error>
+                        <mat-error *ngIf="agregarPracticaForm.get('cOtrosInsumos')?.hasError('maxLength')">
+                            Máximo 100 caracteres
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div class="form-group">
+                    <mat-form-field appearance="fill">
+                        <mat-label>Tipo de manejo</mat-label>
+                        <mat-select formControlName="iIdTipoManejo" required>
+                            <mat-option *ngFor="let tipoManejo of datos.datosPractica.tiposManejo"
+                                [value]="tipoManejo.iIdTipoManejo">
+                                {{ tipoManejo.cDescTipoManejo }}
+                            </mat-option>
+                        </mat-select>
+                        <mat-icon matPrefix>recycling</mat-icon>
+                        <mat-error>Selecciona un tipo de manejo</mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div class="form-group">
+                    <mat-form-field appearance="fill">
+                        <mat-label>Cantidad aplicada por ha</mat-label>
+                        <input matInput formControlName="iCantidadAplicada" type="number">
+                        <mat-icon matPrefix>more_time</mat-icon>
+                        <mat-error *ngIf="agregarPracticaForm.get('iCantidadAplicada')?.hasError('required')">
+                            Valor requerido
+                        </mat-error>
+                        <mat-error *ngIf="agregarPracticaForm.get('iCantidadAplicada')?.hasError('invalidFormat') ">
+                            Indica solo dos decimales
+                        </mat-error>
+                        <mat-error *ngIf="agregarPracticaForm.get('iCantidadAplicada')?.hasError('rangeDecimal')">
+                            Indica el porcentaje entre 0 y 2000
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div class="form-group">
+                    <mat-form-field appearance="fill">
+                        <mat-label>Unidad</mat-label>
+                        <mat-icon matPrefix>balance</mat-icon>
+                        <mat-select formControlName="iIdUnidad" required>
+                            <mat-option *ngFor="let unidad of datos.datosPractica.unidades" [value]="unidad.iIdUnidad">
+                                {{ unidad.cDescUnidad }}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+
+                <div class="form-group">
+                    <mat-form-field appearance="fill">
+                        <mat-label>Jornal/servicio (HA)</mat-label>
+                        <input matInput formControlName="iJornalServicio" type="number">
+                        <mat-icon matPrefix>engineering</mat-icon>
+                        <mat-error *ngIf="agregarPracticaForm.get('iCantidadAplicada')?.hasError('required')">
+                            Valor requerido
+                        </mat-error>
+                        <mat-error *ngIf="agregarPracticaForm.get('iJornalServicio')?.hasError('invalidFormat') ">
+                            Indica solo dos decimales
+                        </mat-error>
+                        <mat-error *ngIf="agregarPracticaForm.get('iJornalServicio')?.hasError('rangeDecimal')">
+                            Indica el porcentaje entre 0 y 100
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div class="form-group">
+                    <mat-form-field appearance="fill">
+                        <mat-label>Mes</mat-label>
+                        <mat-icon matPrefix>calendar_month</mat-icon>
+                        <mat-select formControlName="iIdMes" required>
+                            <mat-option *ngFor="let mes of datos.datosPractica.meses" [value]="mes.iIdMes">
+                                {{ mes.cDescMes }}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+
+            </mat-card-content>
+        </mat-card>
+    </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end" class="action-buttons">
+    <button mat-stroked-button type="button" (click)="cancelar()">Cancelar</button>
+    <button mat-raised-button color="primary" (click)="agregarPractica()" [disabled]="agregarPracticaForm.invalid">
+        {{tituloBoton}}
+    </button>
+</mat-dialog-actions>

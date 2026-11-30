@@ -1,0 +1,64 @@
+<div class="container-fluid">
+  <div class="header">
+    <h2><i class="fas fa-plus-circle"></i> Crear Instrumento de Programación</h2>
+    <p class="subtitle">Registrar nuevo instrumento para asignación a productores</p>
+  </div>
+
+  <div class="form-card">
+    <form [formGroup]="form">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="form-group">
+            <label>Cultivo/Sistema *</label>
+            <select class="form-control" formControlName="iCveCultivoSistema"
+                    [class.is-invalid]="form.get('iCveCultivoSistema')?.invalid && form.get('iCveCultivoSistema')?.touched">
+              <option [value]="null">-- Seleccione --</option>
+              <option *ngFor="let cultivo of cultivosSistema" [value]="cultivo.iCveCultivoSistema">
+                {{ cultivo.cDescCultivoSistema }}
+              </option>
+            </select>
+            <div class="invalid-feedback" *ngIf="form.get('iCveCultivoSistema')?.invalid && form.get('iCveCultivoSistema')?.touched">
+              El cultivo/sistema es requerido
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="form-group">
+            <label>Año *</label>
+            <select class="form-control" formControlName="iAnio"
+                    [class.is-invalid]="form.get('iAnio')?.invalid && form.get('iAnio')?.touched">
+              <option *ngFor="let anio of anios" [value]="anio">{{ anio }}</option>
+            </select>
+            <div class="invalid-feedback" *ngIf="form.get('iAnio')?.invalid && form.get('iAnio')?.touched">
+              El año es requerido
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="form-group">
+            <label>Mes *</label>
+            <select class="form-control" formControlName="iMes"
+                    [class.is-invalid]="form.get('iMes')?.invalid && form.get('iMes')?.touched">
+              <option *ngFor="let mes of meses" [value]="mes.id">{{ mes.nombre }}</option>
+            </select>
+            <div class="invalid-feedback" *ngIf="form.get('iMes')?.invalid && form.get('iMes')?.touched">
+              El mes es requerido
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-footer">
+        <button type="button" class="btn btn-secondary" (click)="cancelar()" [disabled]="cargando">
+          Cancelar
+        </button>
+        <button type="button" class="btn btn-primary" (click)="guardar()" [disabled]="form.invalid || cargando">
+          <span *ngIf="cargando" class="spinner-border spinner-border-sm mr-2"></span>
+          {{ cargando ? 'Guardando...' : 'Guardar' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,149 @@
+<div class="container-fluid p-4">
+  <!-- Header -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <h2 class="titulo-seccion">
+        <i class="material-icons">people</i>
+        Gestión de Usuarios
+      </h2>
+      <p class="text-muted">Administración completa de usuarios del sistema</p>
+    </div>
+  </div>
+
+  <!-- Filtros y Búsqueda -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-4">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Buscar usuario</mat-label>
+            <input matInput [(ngModel)]="filtros.busqueda" (keyup)="aplicarFiltros()" placeholder="Nombre o correo">
+            <mat-icon matPrefix>search</mat-icon>
+          </mat-form-field>
+        </div>
+        <div class="col-md-3">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Rol</mat-label>
+            <mat-select [(ngModel)]="filtros.iCveRol" (selectionChange)="aplicarFiltros()">
+              <mat-option [value]="null">Todos los roles</mat-option>
+              <mat-option *ngFor="let rol of roles" [value]="rol.iCveRol">
+                {{ rol.cDescRol }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col-md-3">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Estatus</mat-label>
+            <mat-select [(ngModel)]="filtros.iCveEstatus" (selectionChange)="aplicarFiltros()">
+              <mat-option [value]="null">Todos los estatus</mat-option>
+              <mat-option [value]="1">Activo</mat-option>
+              <mat-option [value]="2">Inactivo</mat-option>
+              <mat-option [value]="0">Deshabilitado</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col-md-2">
+          <button mat-raised-button color="primary" class="w-100" style="height: 56px;" (click)="nuevoUsuario()">
+            <mat-icon>person_add</mat-icon>
+            Nuevo Usuario
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabla de Usuarios -->
+  <div class="card">
+    <div class="card-body">
+      <div *ngIf="cargando" class="text-center py-5">
+        <mat-spinner diameter="50" class="mx-auto"></mat-spinner>
+        <p class="mt-3">Cargando usuarios...</p>
+      </div>
+
+      <div *ngIf="!cargando" class="table-responsive">
+        <table mat-table [dataSource]="dataSource" matSort class="w-100">
+          
+          <!-- Columna Usuario -->
+          <ng-container matColumnDef="cUsuario">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Usuario</th>
+            <td mat-cell *matCellDef="let usuario">
+              <strong>{{ usuario.cUsuario }}</strong>
+            </td>
+          </ng-container>
+
+          <!-- Columna Email -->
+          <ng-container matColumnDef="cEmail">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Correo Electrónico</th>
+            <td mat-cell *matCellDef="let usuario">{{ usuario.cEmail }}</td>
+          </ng-container>
+
+          <!-- Columna Rol -->
+          <ng-container matColumnDef="rol">
+            <th mat-header-cell *matHeaderCellDef>Rol</th>
+            <td mat-cell *matCellDef="let usuario">
+              <span class="badge bg-primary">{{ usuario.nombreRol || 'N/A' }}</span>
+            </td>
+          </ng-container>
+
+          <!-- Columna Estatus -->
+          <ng-container matColumnDef="estatus">
+            <th mat-header-cell *matHeaderCellDef>Estatus</th>
+            <td mat-cell *matCellDef="let usuario">
+              <span class="badge" 
+                    [ngClass]="{
+                      'bg-success': usuario.iCveEstatus === 1,
+                      'bg-warning': usuario.iCveEstatus === 2,
+                      'bg-danger': usuario.iCveEstatus === 0
+                    }">
+                {{ usuario.nombreEstatus || 'N/A' }}
+              </span>
+            </td>
+          </ng-container>
+
+          <!-- Columna Fecha Registro -->
+          <ng-container matColumnDef="dFechaRegistro">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Fecha Registro</th>
+            <td mat-cell *matCellDef="let usuario">
+              {{ usuario.dFechaRegistro | date:'dd/MM/yyyy' }}
+            </td>
+          </ng-container>
+
+          <!-- Columna Acciones -->
+          <ng-container matColumnDef="acciones">
+            <th mat-header-cell *matHeaderCellDef>Acciones</th>
+            <td mat-cell *matCellDef="let usuario">
+              <button mat-icon-button color="primary" (click)="editarUsuario(usuario)" matTooltip="Editar">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button mat-icon-button color="accent" (click)="cambiarPassword(usuario)" matTooltip="Cambiar contraseña">
+                <mat-icon>vpn_key</mat-icon>
+              </button>
+              <button mat-icon-button [color]="usuario.iCveEstatus === 1 ? 'warn' : 'primary'" 
+                      (click)="toggleEstatus(usuario)" 
+                      [matTooltip]="usuario.iCveEstatus === 1 ? 'Desactivar' : 'Activar'">
+                <mat-icon>{{ usuario.iCveEstatus === 1 ? 'block' : 'check_circle' }}</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="columnasTabla"></tr>
+          <tr mat-row *matRowDef="let row; columns: columnasTabla;"></tr>
+
+          <!-- Mensaje si no hay datos -->
+          <tr class="mat-row" *matNoDataRow>
+            <td class="mat-cell text-center py-5" [attr.colspan]="columnasTabla.length">
+              <mat-icon class="text-muted" style="font-size: 48px; width: 48px; height: 48px;">inbox</mat-icon>
+              <p class="text-muted mt-2">No se encontraron usuarios</p>
+            </td>
+          </tr>
+        </table>
+
+        <mat-paginator [pageSizeOptions]="[10, 25, 50, 100]" 
+                       showFirstLastButtons
+                       aria-label="Seleccionar página de usuarios">
+        </mat-paginator>
+      </div>
+    </div>
+  </div>
+</div>

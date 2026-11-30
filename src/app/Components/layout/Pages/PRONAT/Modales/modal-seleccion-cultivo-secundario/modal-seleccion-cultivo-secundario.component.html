@@ -1,0 +1,37 @@
+﻿<h2 mat-dialog-title>Seleccionar Cultivo Secundario</h2>
+<mat-dialog-content>
+  <div *ngIf="loading" class="loading-spinner">
+    <mat-spinner diameter="40"></mat-spinner>
+  </div>
+
+  <div *ngIf="!loading">
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Categoría de Cultivo</mat-label>
+      <mat-select [(ngModel)]="categoriaSeleccionada" (selectionChange)="onCategoriaChange()">
+        <mat-option *ngFor="let cat of listaCategorias" [value]="cat.iCveCategoriaCultivo">
+          {{ cat.cDescCategoriaCultivo }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width" *ngIf="listaCultivos.length > 0">
+      <mat-label>Cultivo Secundario</mat-label>
+      <mat-select [(ngModel)]="cultivoSeleccionado">
+        <mat-option *ngFor="let cultivo of listaCultivos"
+                    [value]="cultivo"
+                    [disabled]="isCultivoAsignado(cultivo)">
+          {{ cultivo.cDescCultivoSistema }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <div *ngIf="listaCultivos.length === 0 && categoriaSeleccionada">
+      <p class="text-muted">No hay cultivos disponibles para esta categoría.</p>
+    </div>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancelar()" [disabled]="loading">Cancelar</button>
+  <button mat-flat-button color="primary" (click)="guardar()" [disabled]="loading">Guardar</button>
+</mat-dialog-actions>

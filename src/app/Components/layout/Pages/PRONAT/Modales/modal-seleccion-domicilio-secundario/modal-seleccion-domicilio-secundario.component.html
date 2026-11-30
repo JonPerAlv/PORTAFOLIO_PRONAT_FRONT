@@ -1,0 +1,37 @@
+<h2 mat-dialog-title>Seleccionar Domicilio Laboral Secundario</h2>
+<mat-dialog-content>
+  <div *ngIf="loading" class="loading-spinner">
+    <mat-spinner diameter="40"></mat-spinner>
+  </div>
+
+  <div *ngIf="!loading">
+    <mat-form-field appearance="fill" class="full-width">
+      <mat-label>Entidad Federativa</mat-label>
+      <mat-select [(ngModel)]="entidadSeleccionada" (selectionChange)="onEntidadChange()">
+        <mat-option *ngFor="let entidad of listaEntidades" [value]="entidad.iCveEntidadFederativa">
+          {{ entidad.cDescEntidadFederativa }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="full-width" *ngIf="listaMunicipios.length > 0">
+      <mat-label>Municipio</mat-label>
+      <mat-select [(ngModel)]="municipioSeleccionado">
+        <mat-option *ngFor="let municipio of listaMunicipios"
+                    [value]="municipio"
+                    [disabled]="isDomicilioAsignado(municipio)">
+          {{ municipio.cDescMunicipio }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <div *ngIf="listaMunicipios.length === 0 && entidadSeleccionada">
+      <p class="text-muted">No hay municipios disponibles para esta entidad.</p>
+    </div>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancelar()" [disabled]="loading">Cancelar</button>
+  <button mat-flat-button color="primary" (click)="guardar()" [disabled]="loading">Guardar</button>
+</mat-dialog-actions>

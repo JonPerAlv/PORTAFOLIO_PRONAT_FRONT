@@ -1,0 +1,133 @@
+<div class="container">
+    <div class="page-header compact">
+        <div class="header-content">
+            <div class="header-text">
+                <h2>Mis Datos</h2>
+                <p class="subtitle">Gestión de información personal y contraseña</p>
+            </div>
+        </div>
+    </div>
+
+    <mat-card class="page-card">
+        <mat-card-content>
+            <!-- Sección de Datos del Usuario -->
+            <mat-card class="form-section">
+                <mat-card-header class="section-header-alt">
+                    <mat-card-title>Información del Usuario</mat-card-title>
+                    <mat-icon class="section-icon-right">person</mat-icon>
+                </mat-card-header>
+                <mat-divider></mat-divider>
+
+                <mat-card-content class="form-row">
+                    <div class="col-md-4">
+                        <mat-form-field appearance="outline" class="w-100">
+                            <mat-label>Nombre de usuario</mat-label>
+                            <input matInput [value]="usuario?.cUsuario || 'No disponible'" readonly>
+                            <mat-icon matPrefix>account_circle</mat-icon>
+                        </mat-form-field>
+                    </div>
+                    <div class="col-md-4">
+                        <mat-form-field appearance="outline" class="w-100">
+                            <mat-label>Rol</mat-label>
+                            <input matInput [value]="usuario?.cDescRol || 'No disponible'" readonly>
+                            <mat-icon matPrefix>badge</mat-icon>
+                        </mat-form-field>
+                    </div>
+
+                    <div class="col-md-4">
+                        <mat-form-field appearance="outline" class="w-100">
+                            <mat-label>Fecha de registro</mat-label>
+                            <input matInput [value]="formatDate(usuario?.dFechaRegistro)" readonly>
+                            <mat-icon matPrefix>event</mat-icon>
+                        </mat-form-field>
+                    </div>
+
+                    <!-- Edición de Email -->
+                    <div class="col-md-8" [formGroup]="emailForm">
+                        <mat-form-field appearance="outline" class="w-100">
+                            <mat-label>Correo electrónico</mat-label>
+                            <input matInput type="email" formControlName="email" [readonly]="!isEditingEmail">
+                            <mat-icon matPrefix>email</mat-icon>
+                            <button mat-icon-button matSuffix *ngIf="!isEditingEmail" (click)="toggleEmailEdit()" matTooltip="Editar email">
+                                <mat-icon>edit</mat-icon>
+                            </button>
+                            <mat-error *ngIf="emailErrors['required']">El correo es requerido</mat-error>
+                            <mat-error *ngIf="emailErrors['email'] || emailErrors['pattern']">Ingrese un correo electrónico válido</mat-error>
+                        </mat-form-field>
+                        <div *ngIf="isEditingEmail" class="action-buttons" style="text-align: right; margin-top: -10px;">
+                            <button mat-stroked-button (click)="toggleEmailEdit()" [disabled]="isLoading">
+                                <mat-icon>close</mat-icon> Cancelar
+                            </button>
+                            <button mat-raised-button color="primary" (click)="onSubmitEmail()" [disabled]="isLoading" style="margin-left: 8px;">
+                                <mat-icon *ngIf="!isLoading">save</mat-icon>
+                                <mat-spinner *ngIf="isLoading" diameter="20"></mat-spinner>
+                                <span *ngIf="!isLoading">Guardar</span>
+                            </button>
+                        </div>
+                    </div>
+                </mat-card-content>
+            </mat-card>
+
+            <!-- Sección de Cambio de Contraseña -->
+            <mat-card class="form-section">
+                <mat-card-header class="section-header-alt">
+                    <mat-card-title>Cambio de Contraseña</mat-card-title>
+                    <mat-icon class="section-icon-right">lock</mat-icon>
+                </mat-card-header>
+                <mat-divider></mat-divider>
+
+                <mat-card-content class="form-row">
+                    <form [formGroup]="passwordForm" class="form-row" style="width: 100%;">
+                        <!-- Contraseña actual -->
+                        <div class="col-md-4">
+                            <mat-form-field appearance="outline" class="w-100">
+                                <mat-label>Contraseña actual</mat-label>
+                                <input matInput [type]="showCurrentPassword ? 'text' : 'password'" formControlName="cPasswordActual">
+                                <mat-icon matPrefix>lock</mat-icon>
+                                <button mat-icon-button matSuffix (click)="showCurrentPassword = !showCurrentPassword" type="button">
+                                    <mat-icon>{{ showCurrentPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+                                </button>
+                                <mat-error *ngIf="currentPasswordErrors['required']">Este campo es requerido</mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <!-- Nueva contraseña -->
+                        <div class="col-md-4">
+                            <mat-form-field appearance="outline" class="w-100">
+                                <mat-label>Nueva contraseña</mat-label>
+                                <input matInput [type]="showNewPassword ? 'text' : 'password'" formControlName="cPasswordNuevo">
+                                <mat-icon matPrefix>vpn_key</mat-icon>
+                                <button mat-icon-button matSuffix (click)="showNewPassword = !showNewPassword" type="button">
+                                    <mat-icon>{{ showNewPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+                                </button>
+                                <mat-error *ngIf="passwordErrors['required']">Este campo es requerido</mat-error>
+                                <mat-error *ngIf="passwordErrors['minlength']">Mínimo 8 caracteres</mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <!-- Confirmar contraseña -->
+                        <div class="col-md-4">
+                            <mat-form-field appearance="outline" class="w-100">
+                                <mat-label>Confirmar contraseña</mat-label>
+                                <input matInput [type]="showConfirmPassword ? 'text' : 'password'" formControlName="cPasswordConfirmacion">
+                                <mat-icon matPrefix>check_circle</mat-icon>
+                                <button mat-icon-button matSuffix (click)="showConfirmPassword = !showConfirmPassword" type="button">
+                                    <mat-icon>{{ showConfirmPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+                                </button>
+                                <mat-error *ngIf="passwordConfirmErrors['mismatch']">Las contraseñas no coinciden</mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="col-md-12" style="display: flex; align-items: center; justify-content: flex-end;">
+                            <button mat-raised-button color="primary" (click)="EditarPassword()" [disabled]="isLoading || passwordForm.invalid">
+                                <mat-icon *ngIf="!isLoading">key</mat-icon>
+                                <mat-spinner *ngIf="isLoading" diameter="20"></mat-spinner>
+                                <span *ngIf="!isLoading">Cambiar Contraseña</span>
+                            </button>
+                        </div>
+                    </form>
+                </mat-card-content>
+            </mat-card>
+        </mat-card-content>
+    </mat-card>
+</div>

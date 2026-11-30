@@ -1,0 +1,58 @@
+/**
+ * COMPONENTE: pronat-gestion-ecas
+ * Optimizado automáticamente: 2025-12-11
+ * Usa globales: cards.css, filters.css, utilities.css, controls.css
+ */
+
+.container {
+  padding: 24px;
+  max-width: 100%;
+  margin: 0;
+}
+
+.page-card {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.table-responsive {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.actions-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.actions-left {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.search-field {
+  flex-grow: 1;
+  min-width: 200px;
+}
+
+.mat-column-acciones {
+  width: 120px;
+  text-align: center;
+}
+
+.mat-row:hover {
+  background-color: #f0f0f0;
+  cursor: pointer;
+}
+
+.text-center {
+  text-align: center;
+}
+
+

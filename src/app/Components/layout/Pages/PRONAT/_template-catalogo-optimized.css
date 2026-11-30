@@ -1,0 +1,171 @@
+/**
+ * COMPONENTE: pronat-cat-[nombre]
+ * Optimizado: 2025-12-11
+ * Estilos globales usados: utilities.css, controls.css, tables.css
+ * Reducción: ~250 líneas eliminadas (duplicados en globales)
+ */
+
+.container {
+    padding: 20px;
+  }
+  
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  
+  /* ===== MODAL ESPECÍFICO DEL COMPONENTE ===== */
+  .modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1040;
+  }
+  
+  .modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1050;
+    overflow: hidden;
+    outline: 0;
+    
+    &.show {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+  
+  .modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    background-color: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 0.3rem;
+    box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.5);
+    z-index: 1060;
+  }
+  
+  .modal-header {
+    padding: 1rem;
+    border-bottom: 1px solid #e9ecef;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .modal-body {
+    padding: 1rem;
+  }
+  
+  .modal-footer {
+    padding: 1rem;
+    border-top: 1px solid #e9ecef;
+    display: flex;
+    justify-content: flex-end;
+  }
+  
+  .close {
+    font-size: 1.5rem;
+    font-weight: bold;
+    line-height: 1;
+    color: #000;
+    text-shadow: 0 1px 0 #fff;
+    opacity: 0.5;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    
+    &:hover {
+      opacity: 0.75;
+    }
+  }
+  
+  /* ===== TABLE ESPECÍFICA DEL COMPONENTE ===== */
+  .table-responsive {
+    overflow-x: auto;
+  }
+  
+  .table {
+    width: 100%;
+    margin-bottom: 1rem;
+    background-color: transparent;
+    
+    th, td {
+      padding: 0.75rem;
+      vertical-align: top;
+      border-top: 1px solid #dee2e6;
+    }
+    
+    thead th {
+      vertical-align: bottom;
+      border-bottom: 2px solid #dee2e6;
+    }
+    
+    tbody + tbody {
+      border-top: 2px solid #dee2e6;
+    }
+  }
+  
+  .table-striped tbody tr:nth-of-type(odd) {
+    background-color: rgba(0, 0, 0, 0.05);
+  }
+  
+  /* ===== BADGES ESPECÍFICOS ===== */
+  /* Badges moved to global styles (assets/styles/controls.css) */
+  
+  /* ===== BOTONES ESPECÍFICOS ===== */
+  /* Buttons moved to global styles (assets/styles/controls.css) */
+  
+  /* ===== SPINNER ESPECÍFICO ===== */
+  /* Spinner moved to global styles (assets/styles/utilities.css) */
+  
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  
+  /* ===== FORM ESPECÍFICO ===== */
+  .form-group {
+    margin-bottom: 1rem;
+  }
+  /* Form controls moved to global styles (assets/styles/controls.css) */
+  
+  .invalid-feedback {
+    width: 100%;
+    margin-top: 0.25rem;
+    font-size: 80%;
+    color: #dc3545;
+  }
+  
+  .form-check {
+    position: relative;
+    display: block;
+    padding-left: 1.25rem;
+  }
+  
+  .form-check-input {
+    position: absolute;
+    margin-top: 0.3rem;
+    margin-left: -1.25rem;
+  }
+  
+  .form-check-label {
+    margin-bottom: 0;
+  }

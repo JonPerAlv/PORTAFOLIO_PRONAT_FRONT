@@ -1,0 +1,234 @@
+/**
+ * COMPONENTE: carga-instrumento-maiz
+ * Optimizado: 2025-12-13
+ * Usa estilos globales: layout.css (page-header, form-row), controls.css, utilities.css
+ * Mantiene solo estilos específicos del dominio: colores de etapas de prácticas
+ * Reducción: ~200 líneas eliminadas (duplicados movidos a globales)
+ */
+
+/* ============================================================================
+ * COLORES POR ETAPA DE PRÁCTICA - Específicos del dominio de Maíz
+ * ============================================================================ */
+
+/* TODOS LOS ESTILOS GENÉRICOS SE MOVIERON A GLOBALES */
+/* Este archivo mantiene colores de secciones y prácticas específicos del dominio */
+
+/* ============================================================================
+ * COLORES DE SECCIONES - Específicos del dominio
+ * ============================================================================ */
+
+/* Color de headers de secciones principales (dorado/beige) */
+.panel-section-header {
+  background-color: #978969 !important;
+  color: #000 !important;
+}
+
+.section-icon {
+  color: #000 !important;
+}
+
+/* ============================================================================
+ * FORM LAYOUT - Override para asegurar layout compacto
+ * ============================================================================ */
+
+.form-row {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
+  gap: 1rem !important;
+  padding: 1rem 0 !important;
+}
+
+.form-group {
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* ============================================================================
+ * MEJORAS DE USABILIDAD - Para usuarios menos técnicos
+ * ============================================================================ */
+
+/* Expansion panels anidados con mejor layout */
+.example-headers-align .mat-expansion-panel-header-description {
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Iconos más grandes y visibles */
+.mat-expansion-panel-header mat-icon {
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+}
+
+/* Espaciado para botones de acción en tablas */
+.actions-cell .d-flex {
+  gap: 8px;
+}
+
+/* Acciones del formulario */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding: 1.5rem 0;
+  margin-top: 1rem;
+  border-top: 1px solid var(--color-gris-300, #ddd);
+}
+
+/* form-group-2: para controles en pares (destinos de producción) */
+.form-group-2 {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Mejorar contraste de íconos de ayuda */
+.mat-icon[matSuffix] {
+  color: var(--color-guinda-primary);
+  cursor: help;
+}
+
+/* Colores por etapa de práctica con !important para sobrescribir estilos de Material */
+.header-practica-style .mat-expansion-panel-header,
+.header-practica-style .mat-expansion-panel-header.mat-expanded {
+  background-color: #92D050 !important;
+  border: black 1px solid;
+  color: #000 !important;
+}
+
+.header-practica-style1 .mat-expansion-panel-header,
+.header-practica-style1 .mat-expansion-panel-header.mat-expanded {
+  background-color: #92D050 !important;
+  border: black 1px solid;
+  color: #000 !important;
+}
+
+.header-practica-style2 .mat-expansion-panel-header,
+.header-practica-style2 .mat-expansion-panel-header.mat-expanded {
+  background-color: #00B0F0 !important;
+  border: black 1px solid;
+  color: #000 !important;
+}
+
+.header-practica-style3 .mat-expansion-panel-header,
+.header-practica-style3 .mat-expansion-panel-header.mat-expanded {
+  background-color: #277E40 !important;
+  border: black 1px solid;
+  color: #fff !important;
+}
+
+.header-practica-style4 .mat-expansion-panel-header,
+.header-practica-style4 .mat-expansion-panel-header.mat-expanded {
+  background-color: #BE5201 !important;
+  border: black 1px solid;
+  color: #fff !important;
+}
+
+.header-practica-style5 .mat-expansion-panel-header,
+.header-practica-style5 .mat-expansion-panel-header.mat-expanded {
+  background-color: #0070C0 !important;
+  border: black 1px solid;
+  color: #fff !important;
+}
+
+.header-practica-style6 .mat-expansion-panel-header,
+.header-practica-style6 .mat-expansion-panel-header.mat-expanded {
+  background-color: #F28E86 !important;
+  border: black 1px solid;
+  color: #000 !important;
+}
+
+.header-practica-style7 .mat-expansion-panel-header,
+.header-practica-style7 .mat-expansion-panel-header.mat-expanded {
+  background-color: #FFC000 !important;
+  border: black 1px solid;
+  color: #000 !important;
+}
+
+.header-practica-style8 .mat-expansion-panel-header,
+.header-practica-style8 .mat-expansion-panel-header.mat-expanded {
+  background-color: #B5E3E8 !important;
+  border: black 1px solid;
+  color: #000 !important;
+}
+
+.header-practica-style9 .mat-expansion-panel-header,
+.header-practica-style9 .mat-expansion-panel-header.mat-expanded {
+  background-color: #FFC000 !important;
+  border: black 1px solid;
+  color: #000 !important;
+}
+
+.header-practica-style10 .mat-expansion-panel-header,
+.header-practica-style10 .mat-expansion-panel-header.mat-expanded {
+  background-color: #277E40 !important;
+  border: black 1px solid;
+  color: #fff !important;
+}
+
+/* ============================================================================
+ * RESPONSIVE - Mobile First para usuarios sin experiencia
+ * ============================================================================ */
+
+@media (max-width: 768px) {
+  /* Panels más grandes para touch */
+  .mat-expansion-panel-header {
+    padding: 16px !important;
+    min-height: 56px !important;
+  }
+  
+  /* Botones más grandes en móvil (mínimo 44x44px para touch) */
+  .mat-mini-fab {
+    width: 48px !important;
+    height: 48px !important;
+  }
+  
+  /* Iconos más visibles en móvil */
+  .mat-expansion-panel-header mat-icon {
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+  }
+  
+  /* Espaciado mayor entre acciones */
+  .actions-cell .d-flex {
+    gap: 12px;
+  }
+}
+
+/* Pantallas muy pequeñas (<480px) */
+@media (max-width: 480px) {
+  /* Tablas en modo card para mejor visualización */
+  .mat-table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* Headers de tabla sticky para contexto */
+  .mat-header-row {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #fff;
+  }
+}
+
+button.agregar-etapa-button {
+    background: none;        /* Quita el fondo */
+    border: none;           /* Quita el borde */
+    padding: 0;             /* Quita relleno interno */
+    font: inherit;          /* Usa la fuente del contexto */
+    cursor: pointer;        /* Mantiene el cursor de mano */
+    outline: none;          /* Elimina el foco de selección */
+}
+
+.agregar-etapa-icono{
+  color: white;
+}
+
+.renidmiento-error {
+  font-size: 12px;
+  top: -4px;
+  position: relative;
+  padding: 0 19px
+}

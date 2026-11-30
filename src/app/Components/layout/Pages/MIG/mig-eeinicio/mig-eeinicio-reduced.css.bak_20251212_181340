@@ -1,0 +1,239 @@
+/* ===== ESTILOS ESPECÍFICOS MIG EE INICIO ===== */
+
+/* Idéntico a NC, con ajustes menores para single-entity */
+.dashboard-section {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.dashboard-cards-container {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: nowrap;
+}
+
+.cultivo-summary-card {
+  flex: 0 0 250px;
+  min-width: 250px;
+  max-width: 250px;
+}
+
+.cultivo-entidad-card {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 1200px) {
+  .cultivo-summary-card {
+    flex: 0 0 280px;
+  }
+}
+
+@media (max-width: 992px) {
+  .dashboard-cards-container {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-cards-container {
+    flex-direction: column;
+  }
+  
+  .cultivo-summary-card,
+  .cultivo-entidad-card {
+    max-width: 100%;
+    width: 100%;
+    flex: 1 1 auto;
+  }
+}
+
+/* Tabla resumen */
+.resumen-table {
+  width: 100%;
+}
+
+/* Color chips para cultivos */
+.chip-container {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: white;
+}
+
+.chip.more {
+  background-color: #666;
+}
+
+/* Paleta de colores para cultivos */
+.chip-color-0, .dot-color-0 { background-color: #2196F3; }
+.chip-color-1, .dot-color-1 { background-color: #4CAF50; }
+.chip-color-2, .dot-color-2 { background-color: #F44336; }
+.chip-color-3, .dot-color-3 { background-color: #FF9800; }
+.chip-color-4, .dot-color-4 { background-color: #9C27B0; }
+.chip-color-5, .dot-color-5 { background-color: #00BCD4; }
+.chip-color-6, .dot-color-6 { background-color: #795548; }
+.chip-color-7, .dot-color-7 { background-color: #E91E63; }
+.chip-color-8, .dot-color-8 { background-color: #607D8B; }
+.chip-color-9, .dot-color-9 { background-color: #CDDC39; }
+.chip-color-10, .dot-color-10 { background-color: #FF5722; }
+.chip-color-11, .dot-color-11 { background-color: #009688; }
+
+.color-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* Tabla cruzada (cross-table) */
+.cross-table-container {
+  overflow-x: auto;
+  max-height: 600px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.cross-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cross-table .sticky-col {
+  position: sticky;
+  left: 0;
+  background: white;
+  z-index: 10;
+  box-shadow: 2px 0 4px rgba(0,0,0,0.05);
+}
+
+.cross-table .total-col {
+  position: sticky;
+  right: 0;
+  background: #f5f5f5;
+  font-weight: 600;
+  box-shadow: -2px 0 4px rgba(0,0,0,0.05);
+}
+
+.cross-cell-detail {
+  min-width: 100px;
+}
+
+.cell-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 0;
+}
+
+.metric-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+}
+
+.metric-icon {
+  font-size: 14px;
+}
+
+.productores-line { color: #4CAF50; }
+.ecas-line { color: #2196F3; }
+.tecnicos-line { color: #FF9800; }
+
+/* Header de sección cruzada */
+.cross-table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.cross-table-header h4 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #22304e;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Collapsible section */
+.section-collapsed {
+  display: none;
+}
+
+.expand-icon {
+  transition: transform 0.3s ease;
+}
+
+.expand-icon.expanded {
+  transform: rotate(180deg);
+}
+
+/* KPIs Grid Executive */
+.kpis-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+/* Filters grid */
+.filters-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+/* Summary cards layout */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+/* Mejoras de celdas resaltadas */
+.highlight-cell {
+  background-color: rgba(33, 150, 243, 0.1);
+  font-weight: 600;
+}
+
+.greyed-chip {
+  opacity: 0.4;
+}
+
+/* Table blocks */
+.table-block {
+  margin-bottom: 32px;
+}
+
+.table-block h3 {
+  margin: 0 0 12px 0;
+  font-weight: 600;
+  color: #22304e;
+}
+
+.table-actions {
+  display: flex;
+  justify-content: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}

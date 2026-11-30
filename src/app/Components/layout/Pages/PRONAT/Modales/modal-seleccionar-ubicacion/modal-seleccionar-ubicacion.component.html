@@ -1,0 +1,59 @@
+﻿<div class="location-selector-container">
+  <h2 mat-dialog-title class="dialog-title">Seleccionar Ubicación</h2>
+
+  <div class="dialog-body">
+    <mat-dialog-content class="dialog-content">
+      <!-- Search Section -->
+      <div class="search-section">
+        <mat-form-field appearance="outline" class="search-field">
+          <mat-label>Buscar dirección en México</mat-label>
+          <input matInput [(ngModel)]="searchQuery" 
+                 (keyup.enter)="buscarUbicacion()"
+                 placeholder="Ej. Av. Reforma 222, CDMX">
+          <button mat-icon-button matSuffix 
+                  (click)="buscarUbicacion()" 
+                  [disabled]="isSearching || !searchQuery.trim()"
+                  matTooltip="Buscar ubicación">
+            <mat-icon>search</mat-icon>
+          </button>
+        </mat-form-field>
+
+        <div *ngIf="isSearching" class="search-loading">
+          <mat-spinner diameter="24"></mat-spinner>
+          <span>Buscando ubicación...</span>
+        </div>
+      </div>
+
+      <!-- Fixed Instructions -->
+      <div class="static-instructions">
+        <mat-icon>info</mat-icon>
+        <span>Haz clic en el mapa para seleccionar una ubicación</span>
+      </div>
+
+      <!-- Map -->
+      <div class="map-container">
+        <div id="map-selector"></div>
+      </div>
+    </mat-dialog-content>
+
+    <mat-dialog-actions class="dialog-actions" align="end">
+      <div class="selection-info" *ngIf="data.latitud && data.longitud">
+        <mat-icon class="location-icon">place</mat-icon>
+        <div class="coordinates">
+          <div class="coordinates-title">Coordenadas seleccionadas</div>
+          <div class="coordinates-value">
+            {{ data.latitud | number:'1.6-6' }}, {{ data.longitud | number:'1.6-6' }}
+          </div>
+        </div>
+      </div>
+      <span class="spacer"></span>
+      <button mat-button (click)="cancelar()">Cancelar</button>
+      <button mat-raised-button 
+              color="primary" 
+              (click)="confirmarUbicacion()"
+              [disabled]="!data.latitud || !data.longitud">
+        Confirmar Ubicación
+      </button>
+    </mat-dialog-actions>
+  
+</div>

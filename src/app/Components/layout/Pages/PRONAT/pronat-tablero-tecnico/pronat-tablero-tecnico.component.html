@@ -1,0 +1,47 @@
+﻿<div class="dashboard-container">
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="stats-grid">
+
+        <div class="stat-card border-pink">
+          <div class="stat-icon bg-pink">
+            <mat-icon>groups</mat-icon>
+          </div>
+          <div class="stat-content">
+            <h3 class="stat-value">{{ iTotalProductoresActivos }}</h3>
+            <p class="stat-label" *ngIf="usuario.iCveRol === 9 || usuario.iCveRol === 10 || usuario.iCveRol === 11; else productoresActivos">
+              Predios activos
+            </p>
+            <ng-template #productoresActivos>
+              <p class="stat-label">Productores Activos</p>
+            </ng-template>
+          </div>
+        </div>
+
+        <div class="stat-card border-yellow">
+          <div class="stat-icon bg-yellow">
+            <mat-icon>business</mat-icon>
+          </div>
+          <div class="stat-content">
+            <h3 class="stat-value">{{ iTotalECAS_Activas }}</h3>
+            <p class="stat-label">ECAs Activas</p>
+          </div>
+        </div>
+
+        
+     
+
+        <div class="stat-card border-teal" *ngIf="this.usuario.iCveTecnico ===null || this.usuario.iCveTecnico === undefined">
+          <div class="stat-icon bg-teal">
+            <mat-icon>engineering</mat-icon>
+          </div>
+          <div class="stat-content">
+            <h3 class="stat-value">{{ iTotalTecnicosActivos }}</h3>
+            <p class="stat-label">Técnicos Activos</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

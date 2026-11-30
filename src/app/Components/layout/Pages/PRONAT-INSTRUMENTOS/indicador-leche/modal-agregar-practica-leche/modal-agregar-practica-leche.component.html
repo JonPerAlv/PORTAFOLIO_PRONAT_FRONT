@@ -1,0 +1,45 @@
+<h2 mat-dialog-title>{{tituloModal}} practica</h2>
+<mat-dialog-content class="dialog-content">
+    <form [formGroup]="agregarPracticaForm" class="form-container">
+        <mat-card class="form-section">
+            <mat-card-header class="section-header">
+                <mat-card-title>¿Qué prácticas relacionadas con la producción sustentable de leche implementas
+                    actualmente en la Unidad de Producción Pecuaria?</mat-card-title>
+            </mat-card-header>
+            <mat-divider></mat-divider>
+            <mat-card-content class="form-row">
+                <div class="form-group">
+                    <mat-form-field appearance="fill">
+                        <mat-label>Práctica</mat-label>
+                        <mat-select formControlName="iIdPractica" required>
+                            <mat-option *ngFor="let practica of datos.datosPractica.practicas"
+                                [value]="practica.iIdPracticaLeche">
+                                {{ practica.cDescPracticaLeche }}
+                            </mat-option>
+                        </mat-select>
+                        <mat-icon matPrefix>cleaning_services</mat-icon>
+                        <mat-error>Selecciona una práctica</mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div class="form-group">
+                    <mat-form-field appearance="fill">
+                        <mat-label>Mes</mat-label>
+                        <mat-icon matPrefix>calendar_month</mat-icon>
+                        <mat-select formControlName="iIdMes" required>
+                            <mat-option *ngFor="let mes of datos.datosPractica.meses" [value]="mes.iIdMes">
+                                {{ mes.cDescMes }}
+                            </mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+            </mat-card-content>
+        </mat-card>
+    </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end" class="action-buttons">
+    <button mat-stroked-button type="button" (click)="cancelar()">Cancelar</button>
+    <button mat-raised-button color="primary" (click)="agregarPractica()" [disabled]="agregarPracticaForm.invalid">
+        {{tituloBoton}}
+    </button>
+</mat-dialog-actions>

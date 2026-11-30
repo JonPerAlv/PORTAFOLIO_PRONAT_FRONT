@@ -1,0 +1,185 @@
+﻿<div class="asignacion-eca-productor-container">
+  <div class="page-header compact">
+    <div class="header-content">
+      <div class="header-text">
+        <h2>Asignación de Productores a ECA</h2>
+        <p class="subtitle">Gestión de productores asignados a Escuelas de Campo</p>
+      </div>
+    </div>
+  </div>
+
+  <mat-card>
+    <mat-card-content>
+      <div class="row">
+        <!-- Lista de ECAs -->
+        <div class="col-md-3">
+          <div class="eca-list-scroll0">
+            <mat-list>
+              <mat-list-item
+                *ngFor="let eca of listaECAs"
+                (click)="onECASeleccionada(eca)"
+                [class.selected]="selectedECA === eca"
+                class="eca-list-item"
+                matRipple
+              >
+                <div class="eca-list-row">
+                  <mat-icon matListIcon color="primary">domain</mat-icon>
+                  <div class="eca-list-content">
+                    <div class="eca-cve">
+                      <strong>{{ eca.cCveECA_SADER }}</strong> - {{ eca.cCveECA_PRONAT }}
+                    </div>
+                    <div class="eca-nombre">
+                      {{ eca.cNombreECA }}
+                    </div>
+                  </div>
+                </div>
+              </mat-list-item>
+            </mat-list>
+          </div>
+        </div>
+
+        <!-- Drag & Drop de Productores -->
+        <div class="col-md-9">
+          <div *ngIf="selectedECA" class="selected-eca-info mb-3">
+            <mat-icon color="primary">domain</mat-icon>
+            <span class="selected-eca-cve">
+              <strong>{{selectedECA.cCveECA_SADER}}</strong> - {{selectedECA.cCveECA_PRONAT}}
+            </span>
+            <span class="selected-eca-nombre">
+              {{selectedECA.cNombreECA}}
+            </span>
+          </div>
+          <div class="drag-drop-lists">
+            <!-- Productores posibles -->
+            <div class="drag-list eca-list-scroll">
+              <!-- Mensaje informativo -->
+              <div class="alert alert-info" style="margin-bottom: 16px; padding: 12px; background-color: #e3f2fd; border-left: 4px solid #2196f3; border-radius: 4px;">
+                <mat-icon style="vertical-align: middle; color: #1976d2; margin-right: 8px;">info</mat-icon>
+                <span style="color: #0d47a1; font-size: 0.9em;">
+                  <strong>Nota:</strong> Solo se muestran productores que NO tienen ECA asignada. 
+                  Para reasignar productores que ya tienen ECA activa, hágalo desde el 
+                  <strong>Padrón de Productores</strong> donde podrá desactivar la ECA anterior y asignar la nueva.
+                </span>
+              </div>
+              <div style="display: flex; align-items: center; justify-content: space-between;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <h4 style="margin-bottom: 0;">Productores posibles</h4>
+                  <span class="badge badge-primary" style="background:#1976d2; color:white; border-radius:12px; padding:2px 10px; font-size:0.95em;">
+                    {{ filtradosPosibles.length }}
+                  </span>
+                </div>
+                <button
+                  mat-raised-button
+                  color="primary"
+                  class="mt-2"
+                  style="margin-left: 8px;"
+                  [disabled]="!prodSeleccionadosPosibles.length"
+                  (click)="asignarMultiples()"
+                >
+                  <mat-icon>arrow_forward</mat-icon> Asignar seleccionados
+                </button>
+              </div>
+              <div class="search-container">
+                <input
+                  type="text"
+                  [(ngModel)]="busquedaPosibles"
+                  placeholder="Buscar por nombre o CURP..."
+                  [disabled]="cargandoPosibles"
+                />
+              </div>
+              <div *ngIf="cargandoPosibles" class="loading-list">
+                <mat-spinner diameter="32"></mat-spinner>
+                <span>Cargando posibles...</span>
+              </div>
+              <div *ngIf="!cargandoPosibles">
+                <div
+                  class="list"
+                >
+                  <div
+                    class="list-item"
+                    *ngFor="let prod of filtradosPosibles"
+                    [class.selected]="isSeleccionadoMultiple('posible', prod)"
+                    (click)="toggleSeleccionMultiple('posible', prod)"
+                  >
+                    <mat-checkbox
+                      [checked]="isSeleccionadoMultiple('posible', prod)"
+                      (click)="$event.stopPropagation(); toggleSeleccionMultiple('posible', prod)"
+                    ></mat-checkbox>
+                    <span>
+                      {{ prod.cNombre }} {{ prod.cPrimerApellido }} {{ prod.cSegundoApellido }}
+                      <br />
+                      <span class="productor-info curp-posible">
+                        <strong>CURP:</strong> {{ prod.cCURP }}
+                      </span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Productores asignados -->
+            <div class="drag-list eca-list-scroll">
+              <div style="display: flex; align-items: center; justify-content: space-between;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <h4 style="margin-bottom: 0;">Productores asignados</h4>
+                  <span class="badge badge-warn" style="background:#c62828; color:white; border-radius:12px; padding:2px 10px; font-size:0.95em;">
+                    {{ filtradosAsignados.length }}
+                  </span>
+                </div>
+                <button
+                  mat-raised-button
+                  color="warn"
+                  class="mt-2"
+                  style="margin-left: 8px;"
+                  [disabled]="!prodSeleccionadosAsignados.length"
+                  (click)="quitarMultiples()"
+                >
+                  <mat-icon>arrow_back</mat-icon> Quitar seleccionados
+                </button>
+              </div>
+              <div class="search-container">
+                <input
+                  type="text"
+                  [(ngModel)]="busquedaAsignados"
+                  placeholder="Buscar por nombre o CURP..."
+                  [disabled]="cargandoAsignados"
+                />
+              </div>
+              <div *ngIf="cargandoAsignados" class="loading-list">
+                <mat-spinner diameter="32"></mat-spinner>
+                <span>Cargando asignados...</span>
+              </div>
+              <div *ngIf="!cargandoAsignados">
+                <div
+                  class="list"
+                >
+                  <div
+                    class="list-item"
+                    *ngFor="let prod of filtradosAsignados"
+                    [class.selected]="isSeleccionadoMultiple('asignado', prod)"
+                    [class.dragged]="dragHighlightId === prod.cCURP"
+                    (click)="toggleSeleccionMultiple('asignado', prod)"
+                  >
+                    <mat-checkbox
+                      [checked]="isSeleccionadoMultiple('asignado', prod)"
+                      (click)="$event.stopPropagation(); toggleSeleccionMultiple('asignado', prod)"
+                    ></mat-checkbox>
+                    <span>
+                      {{ prod.cNombre }} {{ prod.cPrimerApellido }} {{ prod.cSegundoApellido }}
+                      <br />
+                      <span class="productor-info curp-asignado">
+                        <strong>CURP:</strong> {{ prod.cCURP }}
+                      </span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="dragSuccessMsg" class="drag-success-msg">
+            {{ dragSuccessMsg }}
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

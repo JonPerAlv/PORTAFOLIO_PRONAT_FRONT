@@ -1,0 +1,130 @@
+<!-- Asignación de Técnico-Productor -->
+<div class="page-header compact">
+  <div class="header-content">
+    <div class="header-text">
+      <h2>Asignación de Productores</h2>
+      <p class="subtitle">Gestión de productores por técnico</p>
+    </div>
+  </div>
+</div>
+
+<div class="providers-container">
+   <!-- Lista de Productores asignados -->
+  <div class="provider-list">
+    <h2>Mis Productores</h2>
+    <div class="search-container">
+      <input 
+        type="text" 
+        [(ngModel)]="assignedSearchTerm" 
+        placeholder="Buscar Productores..."
+      >
+    </div>
+    
+    <div class="action-buttons">
+      <button 
+        mat-raised-button 
+        color="warn" 
+        (click)="moveSelectedToAvailable()"
+        [disabled]="selectedAssigned.length === 0 || PermisosEdicion===false"
+      >
+        Quitar seleccionados ({{selectedAssigned.length}})
+      </button>
+    </div>
+    
+    <div 
+      cdkDropList
+      id="assignedList"
+      #assignedList="cdkDropList"
+      [cdkDropListData]="filteredAssignedProviders"
+      [cdkDropListConnectedTo]="[availableList]"
+      class="provider-list-container"
+      (cdkDropListDropped)="drop($event)"
+    >
+      <div 
+        class="provider-item" 
+        *ngFor="let provider of filteredAssignedProviders" 
+        cdkDrag
+        [class.selected]="isSelected(provider, 'assigned')"
+        (click)="toggleSelection(provider, 'assigned')"
+      >
+        <div class="provider-info">
+          <h3>{{ provider.cPrimerApellido }} {{ provider.cSegundoApellido }} {{ provider.cNombre }}</h3>
+          <p>{{ provider.cCURP }}</p>
+        </div>
+        <mat-icon>drag_handle</mat-icon>
+        <mat-checkbox 
+          [checked]="isSelected(provider, 'assigned')"
+          (click)="$event.stopPropagation()"
+          (change)="toggleSelection(provider, 'assigned')"
+        ></mat-checkbox>
+      </div>
+    </div>
+  </div> 
+  
+  <!-- Lista de Productores disponibles -->
+  <div class="provider-list">
+    <h2>Productores Disponibles</h2>
+    <div class="search-container">
+        <input 
+        type="text" 
+        [(ngModel)]="availableSearchTerm" 
+        (ngModelChange)="onSearchChange()"
+        placeholder="Buscar Productores..."
+      />
+      <button 
+        mat-icon-button 
+        color="primary" 
+        (click)="buscarNoAsignados()"
+        matTooltip="Buscar no asignados por nombre o CURP">
+        <mat-icon>search</mat-icon>
+      </button>
+    </div>
+    
+    <div class="action-buttons">
+      <button 
+        mat-raised-button 
+        color="primary" 
+        (click)="moveSelectedToAssigned()"
+        [disabled]="selectedAvailable.length === 0  || PermisosEdicion===false"
+      >
+        Asignar seleccionados ({{selectedAvailable.length}})
+      </button>
+    </div>
+    
+    <div 
+      cdkDropList
+      id="availableList"
+      #availableList="cdkDropList"
+      [cdkDropListData]="filteredAvailableProviders"
+      [cdkDropListConnectedTo]="[assignedList]"
+      class="provider-list-container"
+      (cdkDropListDropped)="drop($event)"
+    >
+      <div 
+        class="provider-item" 
+        *ngFor="let provider of filteredAvailableProviders" 
+        cdkDrag
+        [class.selected]="isSelected(provider, 'available')"
+        (click)="toggleSelection(provider, 'available')"
+      >
+        <div class="provider-info">
+            <h3>{{ provider.cPrimerApellido }} {{ provider.cSegundoApellido }} {{ provider.cNombre }}</h3>
+            <p>{{ provider.cCURP }}</p>
+        </div>
+        <mat-icon>drag_handle</mat-icon>
+        <mat-checkbox 
+          [checked]="isSelected(provider, 'available')"
+          (click)="$event.stopPropagation()"
+          (change)="toggleSelection(provider, 'available')"
+        ></mat-checkbox>
+      </div>
+    </div>
+  </div>
+
+
+</div>
+
+
+
+<!-- Spinner de carga -->
+<mat-spinner *ngIf="isLoading" diameter="50" class="loading-spinner"></mat-spinner>

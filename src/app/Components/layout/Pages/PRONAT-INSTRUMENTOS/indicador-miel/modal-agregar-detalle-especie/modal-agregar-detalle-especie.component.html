@@ -1,0 +1,89 @@
+<mat-dialog-content class="dialog-content">
+    <form [formGroup]="agregarEspecieForm" class="form-container">
+        <mat-card class="form-section">
+            <mat-card-header class="section-header-especie">
+                <!--
+                <mat-icon class="section-icon">location_on</mat-icon>
+                -->
+                <mat-card-title> {{tituloModal}} detalle de la especie {{datos.datosDetalleEspecie.especie.cDescEspeciesMeliponinos}}</mat-card-title>
+            </mat-card-header>
+            <mat-divider></mat-divider>
+            <mat-card-content class="form-row">
+                <div class="form-group">
+                    <mat-form-field appearance="fill">
+                        <mat-label>Nombre local de la especie</mat-label>
+                        <input matInput formControlName="cNombreEspecie" maxlength="100">
+                        <mat-icon matPrefix>text_format</mat-icon>
+                        <mat-error *ngIf="agregarEspecieForm.get('cNombreEspecie')?.hasError('required')">
+                            Campo requerido
+                        </mat-error>
+                        <mat-error *ngIf="agregarEspecieForm.get('cNombreEspecie')?.hasError('maxLength')">
+                            Máximo 150 caracteres
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div class="form-group">
+                    <mat-form-field appearance="fill">
+                        <mat-label>Tipo de caja</mat-label>
+                        <mat-select formControlName="iIdCaja" required>
+                            <mat-option *ngFor="let caja of datos.datosDetalleEspecie.cajas"
+                                [value]="caja.iIdTipoCaja">
+                                {{ caja.cDescTipoCaja }}
+                            </mat-option>
+                        </mat-select>
+                        <mat-icon matPrefix>inventory_2</mat-icon>
+                        <mat-error>Selecciona un tipo de caja</mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div class="form-group">
+                    <mat-form-field appearance="fill">
+                        <mat-label>Especifique tipo de caja</mat-label>
+                        <input matInput formControlName="cTipoCaja" maxlength="100">
+                        <mat-icon matPrefix>inventory_2</mat-icon>
+                        <mat-error *ngIf="agregarEspecieForm.get('cTipoCaja')?.hasError('required')">
+                            Campo requerido
+                        </mat-error>
+                        <mat-error *ngIf="agregarEspecieForm.get('cTipoCaja')?.hasError('maxLength')">
+                            Máximo 150 caracteres
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div class="form-group">
+                    <mat-form-field appearance="fill">
+                        <mat-label>¿Cuantas colonias tiene de la especie?</mat-label>
+                        <input matInput formControlName="iColoniasEspecie" type="number">
+                        <mat-icon matPrefix>hive</mat-icon>
+                        <mat-error *ngIf="agregarEspecieForm.get('iColoniasEspecie')?.hasError('required')">
+                            Valor requerido
+                        </mat-error>
+                    </mat-form-field>
+                </div>
+
+                <div class="form-group">
+                    <mat-form-field appearance="fill">
+                        <mat-label>¿Como obtuvo la primer colonia de esta especie?</mat-label>
+                        <mat-select formControlName="iIdPrimerColonia" required>
+                            <mat-option *ngFor="let colonia of datos.datosDetalleEspecie.primerColonia"
+                                [value]="colonia.iIdPrimerColonia">
+                                {{ colonia.cDescPrimerColonia }}
+                            </mat-option>
+                        </mat-select>
+                        <mat-icon matPrefix>emoji_nature</mat-icon>
+                        <mat-error>Selecciona una opción</mat-error>                        
+                    </mat-form-field>
+                </div>
+
+            </mat-card-content>
+
+        </mat-card>
+    </form>
+</mat-dialog-content>
+<mat-dialog-actions align="end" class="action-buttons">
+    <button mat-stroked-button type="button" (click)="cancelar()">Cancelar</button>
+    <button mat-raised-button color="primary" (click)="agregarEspecie()" [disabled]="agregarEspecieForm.invalid">
+        {{tituloBoton}}
+    </button>
+</mat-dialog-actions>

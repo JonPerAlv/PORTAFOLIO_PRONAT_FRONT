@@ -1,0 +1,31 @@
+/* seleccion-eca-modal.component.css */
+.modal-container {
+    padding: 20px;
+    width: 800px;
+    max-width: 95vw;
+  }
+  
+  .search-container {
+    margin-bottom: 20px;
+  }
+  
+  .table-container {
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+  
+  .loading-spinner {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+  }
+  
+  .no-results {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+  }
+  
+  .w-100 {
+    width: 100%;
+  }

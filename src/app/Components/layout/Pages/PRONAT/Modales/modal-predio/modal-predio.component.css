@@ -1,0 +1,191 @@
+﻿/* Estilos generales */
+/* Block removed: moved to global styles */
+.form-header {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.form-header h2 {
+  font-size: 28px;
+  font-weight: 500;
+  color: #2c3e50;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #7f8c8d;
+  font-size: 16px;
+  margin: 0;
+}
+
+.form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Secciones del formulario ahora en layout.css global (.form-section) */
+
+.section-header {
+  padding: 16px 24px;
+  background-color: #978969 !important;
+  color: black !important;
+}
+
+.section-header .mat-card-title {
+  font-size: 18px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  color: #34495e;
+}
+
+.section-icon {
+  margin-right: 12px;
+  color: black !important;
+}
+
+/* Filas y grupos de campos */
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 24px !important;
+}
+
+.form-group {
+  flex: 1 1 calc(33.333% - 20px);
+  min-width: 250px;
+}
+
+.form-group.double-width {
+  flex: 2 1 calc(66.666% - 20px);
+}
+
+/* Campos de formulario */
+.mat-form-field {
+  width: 100%;
+}
+
+.mat-form-field-appearance-fill .mat-form-field-flex {
+  background-color: rgba(0, 0, 0, 0.02);
+  border-radius: 4px;
+  padding: 0.5em 0.75em 0 0.75em !important;
+}
+
+.mat-form-field-appearance-fill .mat-form-field-infix {
+  padding: 0.5em 0 0.75em 0;
+}
+
+.mat-form-field-prefix .mat-icon,
+.mat-form-field-suffix .mat-icon {
+  font-size: 20px;
+  margin-right: 8px;
+  color: rgba(0, 0, 0, 0.54);
+}
+
+/* Botones de acción */
+.action-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.action-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  padding: 0 24px;
+  height: 44px;
+}
+
+/* Estilos para validación */
+.mat-error {
+  font-size: 12px;
+}
+
+.mat-form-field-invalid .mat-form-field-label {
+  color: #e74c3c;
+}
+
+.mat-form-field.mat-form-field-valid .mat-form-field-label {
+  color: #27ae60;
+}
+
+/* Animaciones y transiciones */
+.mat-form-field {
+  transition: all 0.3s ease;
+}
+
+/* Efecto de focus mejorado */
+.mat-form-field-appearance-fill.mat-focused .mat-form-field-flex {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
+/* Adaptación para móviles */
+@media (max-width: 768px) {
+
+  /* Block removed: moved to global styles */
+  /* Mejoras específicas para selectores */
+  .mat-select-panel {
+    max-height: 300px !important;
+  }
+
+  .mat-option {
+    padding: 0 16px !important;
+    height: 48px !important;
+    display: flex !important;
+    align-items: center;
+  }
+
+  /* Estilo para campos deshabilitados */
+  .mat-form-field-disabled .mat-form-field-flex {
+    background-color: rgba(0, 0, 0, 0.02);
+  }
+
+  .text-green {
+    color: green;
+  }
+
+  .text-red {
+    color: red;
+  }
+
+  /* Estilos para la tabla responsive */
+  /* Block removed: moved to global styles */
+  .full-width-table {
+    width: 100%;
+    min-width: 800px;
+    /* Ancho mínimo para evitar compresión */
+  }
+
+  .cell-content {
+    padding: 8px;
+    line-height: 1.5;
+  }
+
+  .cell-content div {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .actions-header {
+    width: 120px;
+  }
+
+  .actions-cell {
+    white-space: nowrap;
+  }
+
+  /* Estilos para pantallas pequeñas */
+  @media (max-width: 960px) {
+
+    /* Block removed: moved to global styles */
+    .cell-content div {
+      white-space: normal;
+    }
+  }
+}

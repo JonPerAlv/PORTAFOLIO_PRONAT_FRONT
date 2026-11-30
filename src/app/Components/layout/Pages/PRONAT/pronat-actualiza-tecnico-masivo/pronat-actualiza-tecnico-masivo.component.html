@@ -1,0 +1,78 @@
+﻿<div class="container">
+    <div class="page-header compact">
+        <h2>Actualización Masiva de Técnicos</h2>
+        <p class="subtitle">Cargue la plantilla correspondiente en la opción deseada.</p>
+    </div>
+
+    <div class="form-container">
+        <mat-card class="form-section">
+            <mat-card-header class="section-header-alt">
+        <mat-card-title>Carga masiva de técnicos</mat-card-title>
+        <mat-icon class="section-icon-right">group_add</mat-icon>
+            </mat-card-header>
+            <mat-divider></mat-divider>
+            <mat-card-content class="form-row">
+                <div class="form-group container-load">
+                    <div>
+                        <mat-label>Selecciona la plantailla</mat-label>
+                        <button class="mx-3" color="accent" type="button" mat-raised-button
+                            (click)="fileInput.click()">Buscar</button>
+                        <input hidden (change)="onFileChangeCarga($event)" #fileInput type="file" accept=".xlsx, .xls">
+                        <span class="file-name">{{selectedCargaFile?.name}}</span>
+                    </div>
+                    <div *ngIf="loading">
+                        <div class="text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="sr-only">Cargando...</span>
+                            </div>
+                            <p class="mt-2">{{textLoading}}</p>
+                        </div>
+                    </div>
+                    <div>
+                        <button (click)="guardarDatos()" mat-raised-button color="primary"
+                            [disabled]="!selectedCargaFile || loading" class="action-button">
+                            <mat-icon>save</mat-icon> Cargar
+                        </button>
+                    </div>
+                </div>
+            </mat-card-content>
+        </mat-card>
+
+
+        <mat-card class="form-section">
+            <mat-card-header class="section-header-alt">
+        <mat-card-title>Actualización de estatus masivo de técnicos</mat-card-title>
+        <mat-icon class="section-icon-right">how_to_reg</mat-icon>
+            </mat-card-header>
+            <mat-divider></mat-divider>
+            <mat-card-content class="form-row">
+                <div class="form-group container-load">
+                    <div>
+                        <mat-label>Selecciona la plantailla</mat-label>
+                        <button class="mx-3" color="accent" type="button" mat-raised-button
+                            (click)="fileInputActualizacion.click()">Buscar</button>
+                        <input hidden (change)="onFileChangeActualizacion($event)" #fileInputActualizacion type="file"
+                            accept=".xlsx, .xls">
+                        <span class="file-name">{{selectedActualizacionFile?.name}}</span>
+                    </div>
+                    <div *ngIf="loading2">
+                        <div class="text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="sr-only">Cargando...</span>
+                            </div>
+                            <p class="mt-2">{{textLoading2}}</p>
+                        </div>
+                    </div>
+                    <div>
+                        <button (click)="actualizaEstatusTecnico()" mat-raised-button color="primary"
+                            [disabled]="!selectedActualizacionFile || loading2" class="action-button">
+                            <mat-icon>save</mat-icon> Cargar
+                        </button>
+                    </div>
+                </div>
+            </mat-card-content>
+        </mat-card>
+
+    </div>
+
+</div>

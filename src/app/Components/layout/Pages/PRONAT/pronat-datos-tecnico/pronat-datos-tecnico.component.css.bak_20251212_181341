@@ -1,0 +1,477 @@
+/**
+ * PRONAT DATOS TÉCNICO - OPTIMIZADO
+ * Usa: cards.css, utilities.css, controls.css, tables.css, headers.css
+ * Colores institucionales: Guinda (#621132), Verde (#3E7E3E), Dorado (#978969)
+ */
+
+/* Headers ahora en headers.css global */
+
+/* ===== SECCIONES DEL FORMULARIO ===== */
+.form-section {
+  margin-bottom: 1.5rem;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.form-section:hover {
+  box-shadow: 0 8px 24px rgba(98, 17, 50, 0.12);
+  transform: translateY(-2px);
+}
+
+/* ===== SECTION HEADER ALTERNATIVO (texto negro, icono derecha) ===== */
+.section-header-alt {
+  background: linear-gradient(90deg, #978969 0%, #b8a87c 100%);
+  padding: 1rem 1.5rem;
+  margin: -16px -16px 1rem -16px;
+  border-bottom: 3px solid #621132;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 56px;
+}
+
+.section-header-alt mat-card-title {
+  color: #2c3e50;
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0;
+  padding: 0;
+  letter-spacing: 0.3px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  line-height: 1.4;
+}
+
+.section-icon-right {
+  color: #621132;
+  font-size: 26px;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+.section-header-alt:hover .section-icon-right {
+  transform: scale(1.1);
+}
+
+/* ===== ANCHO COMPLETO ===== */
+:host {
+  display: block;
+  width: 100%;
+}
+
+/* ===== FORM LAYOUT CON GRID RESPONSIVO ===== */
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  padding: 1.5rem !important;
+}
+
+.form-group {
+  position: relative;
+}
+
+.form-group.double-width {
+  grid-column: span 2;
+}
+
+/* ===== CAMPOS DE FORMULARIO MEJORADOS ===== */
+.mat-form-field {
+  width: 100%;
+}
+
+:host ::ng-deep .mat-form-field-appearance-fill .mat-form-field-flex {
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  padding: 0.75em !important;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+
+:host ::ng-deep .mat-form-field-appearance-fill.mat-focused .mat-form-field-flex {
+  background-color: white;
+  border-color: #621132;
+  box-shadow: 0 0 0 3px rgba(98, 17, 50, 0.1);
+}
+
+:host ::ng-deep .mat-form-field-appearance-fill.mat-form-field-invalid .mat-form-field-flex {
+  border-color: #dc3545;
+  background-color: rgba(220, 53, 69, 0.05);
+}
+
+:host ::ng-deep .mat-form-field-prefix .mat-icon,
+:host ::ng-deep .mat-form-field-suffix .mat-icon {
+  font-size: 20px;
+  margin-right: 8px;
+  color: #978969;
+}
+
+:host ::ng-deep .mat-form-field-label {
+  color: #6c757d;
+  font-weight: 500;
+}
+
+:host ::ng-deep .mat-focused .mat-form-field-label {
+  color: #621132 !important;
+}
+
+/* ===== VALIDATION ICONS ===== */
+.text-green {
+  color: #3E7E3E !important;
+}
+
+.text-red {
+  color: #dc3545 !important;
+}
+
+/* ===== BOTONES DE ACCIÓN MEJORADOS ===== */
+.action-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: linear-gradient(to top, rgba(0,0,0,0.02), transparent);
+  border-radius: 12px;
+}
+
+.action-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  padding: 0 28px;
+  height: 48px;
+  border-radius: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.action-button mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+/* ===== TABLAS DE LISTAS ===== */
+.list-actions {
+  padding: 1rem;
+  display: flex;
+  justify-content: flex-end;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.no-data {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #6c757d;
+}
+
+.no-data mat-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  color: #dee2e6;
+  margin-bottom: 1rem;
+}
+
+.no-data p {
+  font-size: 16px;
+  margin: 0;
+}
+
+.table-responsive {
+  overflow-x: auto;
+  border-radius: 0 0 12px 12px;
+}
+
+.full-width-table {
+  width: 100%;
+  background: white;
+}
+
+:host ::ng-deep .full-width-table th {
+  background: linear-gradient(135deg, #621132 0%, #8B1538 100%);
+  color: white;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  padding: 1rem;
+}
+
+:host ::ng-deep .full-width-table td {
+  padding: 1rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+:host ::ng-deep .full-width-table tr:hover td {
+  background-color: rgba(98, 17, 50, 0.03);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 992px) {
+  .form-row {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+  
+  .form-group.double-width {
+    grid-column: span 1;
+  }
+
+  .section-header-alt {
+    padding: 0.875rem 1.25rem;
+  }
+
+  .section-header-alt mat-card-title {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .section-header-alt {
+    padding: 0.75rem 1rem;
+    margin: -12px -12px 1rem -12px;
+  }
+
+  .section-header-alt mat-card-title {
+    font-size: 14px;
+  }
+
+  .section-icon-right {
+    font-size: 22px;
+    width: 22px;
+    height: 22px;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1rem !important;
+  }
+  
+  .section-header {
+    padding: 1rem !important;
+  }
+  
+  .section-header .mat-card-title {
+    font-size: 16px;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+    padding: 1rem;
+  }
+  
+  .action-button {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .list-actions {
+    padding: 0.75rem;
+  }
+  
+  .list-actions button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .form-header h2 {
+    font-size: 20px;
+  }
+  
+  .subtitle {
+    font-size: 14px;
+  }
+  
+  :host ::ng-deep .full-width-table th,
+  :host ::ng-deep .full-width-table td {
+    padding: 0.75rem 0.5rem;
+    font-size: 13px;
+  }
+}
+
+/* ===== ANIMACIONES Y EFECTOS ===== */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-section {
+  animation: slideIn 0.4s ease-out backwards;
+}
+
+.form-section:nth-child(1) { animation-delay: 0.1s; }
+.form-section:nth-child(2) { animation-delay: 0.2s; }
+.form-section:nth-child(3) { animation-delay: 0.3s; }
+.form-section:nth-child(4) { animation-delay: 0.4s; }
+.form-section:nth-child(5) { animation-delay: 0.5s; }
+.form-section:nth-child(6) { animation-delay: 0.6s; }
+
+/* ===== ESTADOS DE HOVER MEJORADOS ===== */
+:host ::ng-deep .mat-raised-button:not([disabled]) {
+  background: linear-gradient(135deg, #621132 0%, #8B1538 100%);
+  box-shadow: 0 4px 12px rgba(98, 17, 50, 0.3);
+}
+
+:host ::ng-deep .mat-raised-button:not([disabled]):hover {
+  background: linear-gradient(135deg, #8B1538 0%, #621132 100%);
+  box-shadow: 0 6px 16px rgba(98, 17, 50, 0.4);
+  transform: translateY(-2px);
+}
+
+:host ::ng-deep .mat-stroked-button {
+  border: 2px solid;
+  font-weight: 600;
+}
+
+:host ::ng-deep .mat-stroked-button:hover {
+  background-color: rgba(0, 0, 0, 0.04);
+  transform: translateY(-1px);
+}
+
+/* ===== ICONOS EN TABLAS ===== */
+:host ::ng-deep .mat-icon-button {
+  transition: all 0.2s ease;
+}
+
+:host ::ng-deep .mat-icon-button:hover {
+  transform: scale(1.1);
+}
+
+:host ::ng-deep .mat-icon-button[color="warn"]:hover {
+  background-color: rgba(220, 53, 69, 0.1);
+}
+
+/* ===== DISABLED STATES ===== */
+:host ::ng-deep .mat-form-field-disabled .mat-form-field-flex {
+  background-color: #e9ecef !important;
+  cursor: not-allowed;
+}
+
+:host ::ng-deep .mat-button[disabled],
+:host ::ng-deep .mat-raised-button[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ===== MEJORAS VISUALES ADICIONALES ===== */
+:host ::ng-deep .mat-divider {
+  border-top-color: rgba(98, 17, 50, 0.1) !important;
+}
+
+:host ::ng-deep .mat-select-arrow {
+  color: #978969;
+}
+
+:host ::ng-deep .mat-datepicker-toggle {
+  color: #978969;
+}
+
+/* ===== BADGE/CHIP STYLES ===== */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-badge.active {
+  background-color: rgba(62, 126, 62, 0.15);
+  color: #3E7E3E;
+}
+
+.status-badge.inactive {
+  background-color: rgba(220, 53, 69, 0.15);
+  color: #dc3545;
+}
+
+/* ===== LOADING STATE ===== */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(98, 17, 50, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.loading-content {
+  text-align: center;
+  color: white;
+}
+
+.loading-content mat-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ===== SCROLL SUAVE ===== */
+.form-section {
+  scroll-margin-top: 20px;
+}
+
+/* ===== MEJORAS DE ACCESIBILIDAD ===== */
+:focus-visible {
+  outline: 3px solid #621132;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Mejoras específicas para selectores */
+:host ::ng-deep .mat-select-panel {
+  max-height: 400px !important;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(98, 17, 50, 0.15);
+}
+
+:host ::ng-deep .mat-option {
+  padding: 0 16px !important;
+  height: 48px !important;
+  display: flex !important;
+  align-items: center;
+  transition: background-color 0.2s ease;
+}
+
+:host ::ng-deep .mat-option:hover {
+  background-color: rgba(98, 17, 50, 0.08) !important;
+}
+
+:host ::ng-deep .mat-option.mat-selected {
+  background-color: rgba(98, 17, 50, 0.12) !important;
+  color: #621132;
+  font-weight: 600;
+}

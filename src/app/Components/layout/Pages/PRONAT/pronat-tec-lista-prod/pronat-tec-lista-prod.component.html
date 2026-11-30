@@ -1,0 +1,161 @@
+﻿
+<div class="container">
+  <div class="page-header compact">
+    <div class="header-content">
+      <div class="header-text">
+        <h2>Padrón de Productores</h2>
+        <p class="subtitle">Listado y administración de Productores</p>
+      </div>
+      <div class="header-actions">
+        <button mat-raised-button class="btn-exportar" (click)="exportarCSV()"
+          [disabled]="dataSource.data.length === 0" matTooltip="Exportar a CSV">
+          <mat-icon>download</mat-icon>
+          Exportar CSV
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <mat-card class="filters-card-compact">
+    <mat-card-content>
+      <form [formGroup]="formularioBusqueda" class="compact-filters">
+        <div class="filters-row">
+          <mat-form-field appearance="outline" class="filter-field">
+            <mat-label>Estado</mat-label>
+            <mat-icon matPrefix>location_on</mat-icon>
+            <mat-select formControlName="iCveEntidadFederativa" (selectionChange)="cargarMunicipiosPorEstado()">
+              <mat-option value="">Todos</mat-option>
+              <mat-option *ngFor="let estado of lista_CatEntidadFederativa" [value]="estado.iCveEntidadFederativa">
+                {{ estado.cDescEntidadFederativa }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="filter-field">
+            <mat-label>Municipio</mat-label>
+            <mat-icon matPrefix>location_city</mat-icon>
+            <mat-select formControlName="iCveMunicipio" [disabled]="!formularioBusqueda.get('iCveEntidadFederativa')?.value">
+              <mat-option value="">Todos</mat-option>
+              <mat-option *ngFor="let municipio of lista_CatMunicipioFiltrados" [value]="municipio.iCveMunicipio">
+                {{ municipio.cDescMunicipio }}
+              </mat-option>
+              <mat-option *ngIf="lista_CatMunicipioFiltrados.length === 0" disabled>
+                {{ formularioBusqueda.get('iCveEntidadFederativa')?.value ? 'Cargando...' : 'Seleccione estado' }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="filter-field">
+            <mat-label>Nombre(s)</mat-label>
+            <mat-icon matPrefix>person</mat-icon>
+            <input matInput formControlName="cNombre" placeholder="Buscar por nombre" autocomplete="off">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="filter-field">
+            <mat-label>Primer Apellido</mat-label>
+            <mat-icon matPrefix>badge</mat-icon>
+            <input matInput formControlName="cPrimerApellido" placeholder="Buscar" autocomplete="off">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="filter-field">
+            <mat-label>CURP</mat-label>
+            <mat-icon matPrefix>fingerprint</mat-icon>
+            <input matInput formControlName="cCURP" placeholder="18 caracteres" maxlength="18"
+              (keypress)="soloLetrasNumeros($event)" autocomplete="off">
+          </mat-form-field>
+
+          <button type="button" mat-icon-button color="warn" (click)="limpiarFormulario()"
+            [disabled]="!formularioBusqueda.dirty" matTooltip="Limpiar filtros" class="filter-action-btn">
+            <mat-icon>clear</mat-icon>
+          </button>
+          <button type="button" mat-raised-button color="primary" (click)="cargarECAs()"
+            [disabled]="loading" class="search-btn filter-action-btn">
+            <mat-icon>search</mat-icon>
+            Buscar
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="table-card">
+    <mat-card-content class="table-section">
+      <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8">
+
+        <ng-container matColumnDef="iCveProductor">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>ID Productor</th>
+          <td mat-cell *matCellDef="let row">{{row.iCveProductor}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cCURP">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>CURP</th>
+          <td mat-cell *matCellDef="let row">{{row.cCURP}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cPrimerApellido">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Primer Apellido</th>
+          <td mat-cell *matCellDef="let row">{{row.cPrimerApellido || 'N/A'}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cSegundoApellido">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Segundo Apellido</th>
+          <td mat-cell *matCellDef="let row">{{row.cSegundoApellido || 'N/A'}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cNombre">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Nombre</th>
+          <td mat-cell *matCellDef="let row">{{row.cNombre || 'N/A'}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="ubicacion">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Ubicación</th>
+          <td mat-cell *matCellDef="let row">
+            <div class="location-info">
+              <mat-icon class="location-icon">location_on</mat-icon>
+              <span>{{row.cDescMunicipio || 'N/A'}}, {{row.cDescEntidadFederativa || 'N/A'}}</span>
+            </div>
+            <div class="small-text">{{row.cLocalidad_Comunidad || 'N/A'}}</div>
+          </td>
+        </ng-container>
+
+     
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef class="actions-header">Detalle</th>
+          <td mat-cell *matCellDef="let row" class="actions-cell">
+            <div class="action-buttons-container">
+              <button mat-mini-fab
+                      color="primary"
+                      (click)="viewProductorDetails(row.iCveProductor)"
+                      class="view-btn"
+                      aria-label="Ver detalles del productor">
+                <mat-icon>visibility</mat-icon>
+              </button>
+              <button mat-mini-fab
+                      color="warn"
+                      (click)="darBajaProductor(row.iCveProductor, row)"
+                      class="delete-btn"
+                      aria-label="Dar de baja productor"
+                      matTooltip="Dar de baja">
+                <mat-icon>delete_forever</mat-icon>
+              </button>
+            </div>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+
+      <mat-paginator [pageSizeOptions]="[5, 10, 20, 50]" showFirstLastButtons></mat-paginator>
+
+      <div *ngIf="loading" class="text-center mt-3">
+        <mat-spinner diameter="40"></mat-spinner>
+        <p>Cargando datos...</p>
+      </div>
+
+      <div *ngIf="!loading && dataSource.data.length === 0" class="text-center mt-3">
+        <p>No se encontraron ECAs registradas</p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

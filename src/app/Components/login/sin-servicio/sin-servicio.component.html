@@ -1,0 +1,26 @@
+<div class="bodylogin">
+  <mat-card class="loginCard">
+    <mat-card-content class="loginCard-content">
+      <form>
+        <img class="login-logo" src="assets/images/LOGO_0.png" alt="Logo PRONAT">
+        <h2 class="login-subtitle0">PRONAT</h2>
+        <h1 class="login-title">Plataforma de Registro para la Operación Nacional del Acompañamiento Técnico</h1>
+
+        <div class="mat-label">
+          La herramienta se encuentra fuera de servicio temporalmente.
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <div class="status-container">
+    <button mat-raised-button color="primary" (click)="verificarConexion(true)" [disabled]="isLoading">
+      Verificar Estatus
+    </button>
+    <div *ngIf="isLoading" class="loading">
+      <mat-spinner diameter="30"></mat-spinner>
+      <p class="status-message">Verificando conexión...</p>
+    </div>
+    <p *ngIf="statusMessage" class="status-message">{{ statusMessage }}</p>
+  </div>
+</div>

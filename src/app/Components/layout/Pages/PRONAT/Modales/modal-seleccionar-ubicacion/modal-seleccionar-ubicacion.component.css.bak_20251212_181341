@@ -1,0 +1,132 @@
+.location-selector-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.dialog-title {
+  padding: 0px 0px 0px;
+  margin: 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.dialog-body {
+  flex: 1;
+  min-height: auto; /* Cambiamos a auto */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.dialog-content {
+  flex: 1;
+  min-height: 0; /* Aplicamos min-height:0 aquí en su lugar */
+  position: relative;
+}
+
+.search-section {
+  padding: 0px 0px;
+  padding-top: 10px;
+  padding-bottom: 0px;
+    margin-bottom: 0px;
+  background: #f5f5f5;
+}
+
+.search-field {
+  width: 100%;
+}
+
+.search-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  color: #666;
+  font-size: 14px;
+}
+
+.static-instructions {
+  padding: 0px 24px;
+  background: #f8f8f8;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+}
+
+.map-container {
+  flex: 1;
+  position: relative;
+  
+  height: 100%;
+}
+
+#map-selector {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  width: 100%;
+}
+
+.dialog-actions {
+    margin-top: auto; /* Empuja las acciones hacia abajo */
+
+  border-top: 1px solid #e0e0e0;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.selection-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: auto;
+}
+
+.location-icon {
+  color: #d32f2f;
+}
+
+.coordinates-title {
+  font-size: 12px;
+  color: #666;
+}
+
+.coordinates-value {
+  font-weight: 500;
+  font-family: monospace;
+}
+
+.spacer {
+  flex: 1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .search-section, .static-instructions, .selection-info {
+    padding: 0px 0px;
+    padding-top: 10px;
+    padding-bottom: 0px;
+    margin-bottom: 0px;
+  }
+
+  .dialog-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .spacer {
+    display: none;
+  }
+}
+
+::ng-deep .mat-mdc-dialog-surface {
+  padding: 0 !important;
+}

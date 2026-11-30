@@ -1,0 +1,52 @@
+﻿<!-- Advertencia persistente -->
+<div *ngIf="showAdvertencia" class="alert alert-warning" style="margin-bottom: 16px;">
+  <mat-icon class="icon-sm" style="vertical-align: middle; margin-right: 8px;">warning</mat-icon>
+  {{ advertenciaMensaje }}
+</div>
+
+<!-- Filtros optimizados -->
+<div class="filters-section">
+  <!-- Filtro de Vista -->
+  <div class="filter-group">
+    <label for="tab-filter">Vista:</label>
+    <select id="tab-filter" [(ngModel)]="selectedTab">
+
+      <option value="region" *ngIf="usuario.iCveRol!=2 && this.usuario.iCveRol!=7">Región</option>
+      <option value="entidad">Entidad</option>
+      <option value="cuadrante" >Cuadrante</option>
+    </select>
+  </div>
+
+
+</div>
+
+
+
+<!-- Tabs con colores correctos -->
+<div class="tabs-section">
+    <div class="fancy-tab-group">
+        <div class="fancy-tab-labels">
+            <button class="fancy-tab region" [class.active]="selectedTab==='region'" *ngIf="usuario.iCveRol!=2 && this.usuario.iCveRol!=7"
+                (click)="selectedTab='region'">Región</button>
+            <button class="fancy-tab entidad" [class.active]="selectedTab==='entidad'" 
+                (click)="selectedTab='entidad'">Entidad</button>
+            <button class="fancy-tab cuadrante" [class.active]="selectedTab==='cuadrante'" 
+                (click)="selectedTab='cuadrante'">Cuadrante</button>
+
+        </div>
+        <div class="fancy-tab-content">
+            <ng-container *ngIf="selectedTab === 'region'">
+                <app-tab-region></app-tab-region>
+            </ng-container>
+            <ng-container *ngIf="selectedTab === 'entidad'">
+                <app-tab-entidad></app-tab-entidad>
+            </ng-container>
+            <ng-container *ngIf="selectedTab === 'cuadrante'">
+                <app-tab-cuadrante></app-tab-cuadrante>
+            </ng-container>
+
+        </div>
+    </div>
+</div>
+
+

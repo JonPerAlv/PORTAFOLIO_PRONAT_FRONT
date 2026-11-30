@@ -1,0 +1,83 @@
+﻿<div class="dashboard-container" *ngIf="!loading && data">
+  <div class="header">
+    <h1><i class="fas fa-tractor"></i> Panel del Técnico</h1>
+    <p>Resumen general de productores asignados</p>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon bg-primary">
+        <i class="fas fa-users"></i>
+      </div>
+      <div class="stat-info">
+        <h3>{{data.iTotalProductores}}</h3>
+        <p>Productores Activos</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon bg-success">
+        <i class="fas fa-check-circle"></i>
+      </div>
+      <div class="stat-info">
+        <h3>{{data.iProductoresVerificados}}</h3>
+        <p>Verificados</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon bg-info">
+        <i class="fas fa-seedling"></i>
+      </div>
+      <div class="stat-info">
+        <h3>{{data.iProductoresConAsignacion}}</h3>
+        <p>Con Asignación</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress-section">
+    <h3>Avance de la Meta (20% de productores con asignación)</h3>
+    <div class="progress-container">
+      <div class="progress-bar"
+        [style.width.%]="data.fPorcentajeMetaAlcanzado > 100 ? 100 : data.fPorcentajeMetaAlcanzado"
+        [ngClass]="getProgressColor(data.PorcentajeMetaAlcanzado)">
+        {{data.fPorcentajeMetaAlcanzado?.toFixed(0)}}%
+      </div>
+    </div>
+    <p class="meta-info">Meta: {{data.iMeta20Porciento}} productores ({{data.iTotalProductores * 0.2 | number:'1.0-0'}})
+    </p>
+  </div>
+
+  <div class="last-activities">
+    <div class="activity-card">
+      <i class="fas fa-calendar-check activity-icon"></i>
+      <div *ngIf="data.dFechaUltimaVerificacion; else noVerificacion">
+        <h4>Última Verificación</h4>
+        <p>{{data.dFechaUltimaVerificacion | date:'dd/MM/yyyy'}}</p>
+      </div>
+      <ng-template #noVerificacion>
+        <h4>Última Verificación</h4>
+        <p>No registrada</p>
+      </ng-template>
+    </div>
+
+    <div class="activity-card">
+      <i class="fas fa-calendar-alt activity-icon"></i>
+      
+
+      <div *ngIf="data.dFechaUltimaAsignacion; else noAsignacion">
+        <h4>Última Verificación</h4>
+        <p>{{data.dFechaUltimaAsignacion | date:'dd/MM/yyyy'}}</p>
+      </div>
+      <ng-template #noAsignacion>
+        <h4>Última Verificación</h4>
+        <p>No registrada</p>
+      </ng-template>
+    </div>
+  </div>
+</div>
+
+<div class="loading-spinner" *ngIf="loading">
+  <i class="fas fa-spinner fa-spin"></i> Cargando datos...
+</div>

@@ -1,0 +1,16 @@
+.map-container {
+  height: 100vh;
+  width: 100%;
+}
+
+.custom-icon {
+  background-color: #ff4757;
+  border-radius: 50%;
+  width: 40px; /* Aumentar el tamaño */
+  height: 40px; /* Aumentar el tamaño */
+  border: 2px solid white;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

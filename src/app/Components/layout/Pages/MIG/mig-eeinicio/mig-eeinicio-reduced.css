@@ -1,0 +1,186 @@
+/* ===== ESTILOS ESPECÍFICOS MIG EE INICIO ===== */
+
+/* Idéntico a NC, con ajustes menores para single-entity */
+.dashboard-section {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.dashboard-cards-container {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: nowrap;
+}
+
+.cultivo-summary-card {
+  flex: 0 0 250px;
+  min-width: 250px;
+  max-width: 250px;
+}
+
+.cultivo-entidad-card {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 1200px) {
+  .cultivo-summary-card {
+    flex: 0 0 280px;
+  }
+}
+
+@media (max-width: 992px) {
+  .dashboard-cards-container {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-cards-container {
+    flex-direction: column;
+  }
+  
+  .cultivo-summary-card,
+  .cultivo-entidad-card {
+    max-width: 100%;
+    width: 100%;
+    flex: 1 1 auto;
+  }
+}
+
+/* Tabla resumen */
+.resumen-table {
+  width: 100%;
+}
+
+/* Color chips para cultivos */
+/* Block removed: moved to global styles */
+/* Block removed: moved to global styles */
+/* Block removed: moved to global styles */
+/* Paleta de colores para cultivos */
+/* Block removed: moved to global styles */
+/* Tabla cruzada (cross-table) */
+.cross-table-container {
+  overflow-x: auto;
+  max-height: 600px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.cross-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cross-table .sticky-col {
+  position: sticky;
+  left: 0;
+  background: white;
+  z-index: 10;
+  box-shadow: 2px 0 4px rgba(0,0,0,0.05);
+}
+
+.cross-table .total-col {
+  position: sticky;
+  right: 0;
+  background: #f5f5f5;
+  font-weight: 600;
+  box-shadow: -2px 0 4px rgba(0,0,0,0.05);
+}
+
+.cross-cell-detail {
+  min-width: 100px;
+}
+
+.cell-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 0;
+}
+
+.metric-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+}
+
+.metric-icon {
+  font-size: 14px;
+}
+
+.productores-line { color: #4CAF50; }
+.ecas-line { color: #2196F3; }
+.tecnicos-line { color: #FF9800; }
+
+/* Header de sección cruzada */
+.cross-table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.cross-table-header h4 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #22304e;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Collapsible section */
+.section-collapsed {
+  display: none;
+}
+
+.expand-icon {
+  transition: transform 0.3s ease;
+}
+
+.expand-icon.expanded {
+  transform: rotate(180deg);
+}
+
+/* KPIs Grid Executive */
+.kpis-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+/* Filters grid */
+/* Block removed: moved to global styles */
+/* Summary cards layout */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+/* Mejoras de celdas resaltadas */
+.highlight-cell {
+  background-color: rgba(33, 150, 243, 0.1);
+  font-weight: 600;
+}
+
+.greyed-chip {
+  opacity: 0.4;
+}
+
+/* Table blocks */
+/* Block removed: moved to global styles */
+/* Block removed: moved to global styles */
+/* Block removed: moved to global styles */
+

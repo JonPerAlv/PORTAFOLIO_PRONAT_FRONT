@@ -1,0 +1,644 @@
+<div class="container">
+  <div class="form-header">
+    <h2>{{ modoEdicion ? 'Edición' : 'Nuevo' }} Productor</h2>
+    <p class="subtitle">{{ modoEdicion ? 'Modifique' : 'Complete' }} la información del productor</p>
+  </div>
+
+  <div *ngIf="bDatosVerificados !== undefined && modoEdicion"
+    [class]="bDatosVerificados ? 'badge-verificado' : 'badge-no-verificado'">
+    {{ bDatosVerificados ? 'Datos verificados ✅' : 'Datos no verificados ❌' }}
+  </div>
+
+  <!-- Formulario principal (solo datos del productor) -->
+  <form [formGroup]="productorForm" class="d-flex flex-column" style="gap: 1.5rem;">
+    <!-- Sección 1: Datos Personales -->
+    <mat-card class="form-section">
+      <mat-card-header class="section-header-alt">
+        <mat-card-title>Datos Personales</mat-card-title>
+        <mat-icon class="section-icon-right">badge</mat-icon>
+      </mat-card-header>
+      <mat-divider></mat-divider>
+      <mat-card-content class="form-row">
+        <!-- Sección de identificación básica -->
+        <div class="form-group">
+          <mat-form-field appearance="fill">
+            <mat-label>Primer Apellido</mat-label>
+            <mat-icon matPrefix>person</mat-icon>
+            <input pattern="[^*]+" matInput formControlName="cPrimerApellido" required>
+            <mat-error>Este campo es obligatorio</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-group">
+          <mat-form-field appearance="fill">
+            <mat-label>Segundo Apellido</mat-label>
+            <mat-icon matPrefix>person</mat-icon>
+            <input pattern="[^*]+" matInput formControlName="cSegundoApellido">
+          </mat-form-field>
+        </div>
+
+        <div class="form-group">
+          <mat-form-field appearance="fill">
+            <mat-label>Nombre(s)</mat-label>
+            <mat-icon matPrefix>person_outline</mat-icon>
+            <input pattern="[^*]+" matInput formControlName="cNombre" required>
+            <mat-error>Este campo es obligatorio</mat-error>
+          </mat-form-field>
+        </div>
+
+        <!-- CURP y sexo (juntos porque están relacionados) -->
+        <div class="form-group">
+          <mat-form-field appearance="fill" [color]="curpValida ? 'primary' : 'warn'">
+            <mat-label>CURP</mat-label>
+            <mat-icon matPrefix>fingerprint</mat-icon>
+            <input matInput formControlName="cCURP" required [readonly]="modoEdicion">
+            <mat-icon matSuffix *ngIf="productorForm.get('cCURP')?.touched"
+              [ngClass]="curpValida ? 'text-green' : 'text-red'">
+              {{ curpValida ? 'check_circle' : 'error' }}
+            </mat-icon>
+            <mat-error *ngIf="productorForm.get('cCURP')?.hasError('required')">
+              La CURP es obligatoria
+            </mat-error>
+            <mat-error
+              *ngIf="productorForm.get('cCURP')?.hasError('pattern') && !productorForm.get('cCURP')?.hasError('required') || !curpValida">
+              Formato de CURP inválido
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-group">
+          <mat-form-field appearance="fill">
+            <mat-label>Sexo en CURP</mat-label>
+            <mat-icon matPrefix>wc</mat-icon>
+            <mat-select formControlName="cSexo" required>
+              <mat-option *ngFor="let sexo of listaSexos" [value]="sexo.valor">
+                {{ sexo.descripcion }}
+              </mat-option>
+            </mat-select>
+            <mat-error>Seleccione un sexo</mat-error>
+          </mat-form-field>
+        </div>
+
+        <!-- Fecha de inicio -->
+        <div class="form-group">
+          <mat-form-field appearance="fill">
+            <mat-label>Fecha de Inicio</mat-label>
+            <input matInput [matDatepicker]="inicioPicker" formControlName="dFechaInicio" [max]="today">
+            <mat-datepicker-toggle matSuffix [for]="inicioPicker"></mat-datepicker-toggle>
+            <mat-datepicker #inicioPicker></mat-datepicker>
+          </mat-form-field>
+        </div>
+
+        <!-- Sección de datos indígenas (agrupados por relación) -->
+        <div class="form-group">
+          <mat-form-field appearance="fill">
+            <mat-label>Grupo Indígena</mat-label>
+            <mat-icon matPrefix>groups</mat-icon>
+            <mat-select formControlName="iCveGrupoIndigena">
+              <mat-option *ngFor="let grupo of listaGrupoIndigena" [value]="grupo.iCveGrupoIndigena">
+                {{ grupo.cDescGrupoIndigena }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="form-group">
+          <mat-form-field appearance="fill">
+            <mat-label>Lengua Indígena</mat-label>
+            <mat-icon matPrefix>language</mat-icon>
+            <mat-select formControlName="iCveLenguaIndigena">
+              <mat-option *ngFor="let lengua of listaLenguaIndigena" [value]="lengua.iCveLenguaIndigena">
+                {{ lengua.cDescLenguaIndigena }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="form-group">
+          <mat-form-field appearance="fill">
+            <mat-label>Tipo de Propiedad</mat-label>
+            <mat-icon matPrefix>home_work</mat-icon>
+            <mat-select formControlName="iCveRegimenAgrario">
+              <mat-option *ngFor="let lengua of listaRegimenAgrario" [value]="lengua.iCveRegimenAgrario">
+                {{ lengua.cDescRegimenAgrario }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+           <div class="form-group">
+          <mat-form-field appearance="fill">
+            <mat-label>Tipo de Comercializacion</mat-label>
+            <mat-icon matPrefix>home_work</mat-icon>
+            <mat-select formControlName="iCveTipoComercializacion">
+              <mat-option *ngFor="let tipo of listaTipoComercializacion" [value]="tipo.iCveTipoComercializacion">
+                {{ tipo.cDescTipoComercializacion }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <!-- Sección de estatus (solo en modo edición) -->
+        <div class="form-group" *ngIf="modoEdicion">
+          <mat-form-field appearance="fill">
+            <mat-label>Estatus</mat-label>
+            <mat-icon matPrefix>verified</mat-icon>
+            <mat-select formControlName="iCveEstatusOperacion">
+              <mat-option *ngFor="let estatus of listaEstatusOperacion" [value]="estatus.iCveEstatusOperacion">
+                {{ estatus.cDescEstatusOperacion }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <ng-container *ngIf="estatusSeleccionado === 6">
+            <mat-form-field appearance="fill">
+              <mat-label>Fecha de Baja</mat-label>
+              <input matInput [matDatepicker]="bajaPicker" formControlName="dFechaBaja">
+              <mat-datepicker-toggle matSuffix [for]="bajaPicker"></mat-datepicker-toggle>
+              <mat-datepicker #bajaPicker></mat-datepicker>
+            </mat-form-field>
+          </ng-container>
+        </div>
+
+        <!-- Checkboxes agrupados al final para características especiales -->
+        <div class="form-group checkbox-section">
+          <h4 class="checkbox-section-title">Características Adicionales</h4>
+          <div class="checkbox-group">
+            <div class="checkbox-wrapper">
+              <mat-checkbox formControlName="bCreditoCosechandoS" color="primary">
+                <span>Crédito Cosechando Soberanía</span>
+              </mat-checkbox>
+            </div>
+
+            <div class="checkbox-wrapper">
+              <mat-checkbox formControlName="bSemillaEspecial" color="primary">
+                <span>Semilla Certificada</span>
+              </mat-checkbox>
+            </div>
+
+            <div class="checkbox-wrapper">
+              <mat-checkbox formControlName="bProductorInovador" color="primary">
+                <span>Productor Innovador</span>
+              </mat-checkbox>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Sección 2: Datos de Ubicación -->
+    <mat-card class="form-section">
+      <mat-card-header class="section-header">
+        <mat-icon class="section-icon">agriculture</mat-icon>
+        <mat-card-title>Actividad Productiva Principal</mat-card-title>
+      </mat-card-header>
+      <mat-divider></mat-divider>
+      <mat-card-content class="form-row">
+        <div class="form-group">
+          <mat-form-field appearance="fill">
+            <mat-label>Estado</mat-label>
+            <mat-select formControlName="iCveEntidadFederativa" required>
+              <mat-option *ngFor="let estado of lista_CatEntidadFederativa" [value]="estado.iCveEntidadFederativa">
+                {{ estado.cDescEntidadFederativa }}
+              </mat-option>
+            </mat-select>
+            <mat-icon matPrefix>map</mat-icon>
+            <mat-error>Seleccione un estado</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-group">
+          <mat-form-field appearance="fill">
+            <mat-label>Municipio</mat-label>
+            <mat-select formControlName="iCveMunicipio" required
+              [disabled]="!productorForm.get('iCveEntidadFederativa')?.value">
+              <mat-option *ngFor="let municipio of lista_CatMunicipioFiltrados" [value]="municipio.iCveMunicipio">
+                {{ municipio.cDescMunicipio }}
+              </mat-option>
+              <mat-option *ngIf="lista_CatMunicipioFiltrados.length === 0" disabled>
+                {{ productorForm.get('iCveEntidadFederativa')?.value ? 'Cargando municipios...' : 'Seleccione primero un
+                estado' }}
+              </mat-option>
+            </mat-select>
+            <mat-icon matPrefix>location_city</mat-icon>
+            <mat-error>Seleccione un municipio</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-group double-width">
+          <mat-form-field appearance="fill">
+            <mat-label>Localidad/Comunidad</mat-label>
+            <input matInput formControlName="cLocalidad_Comunidad" required>
+            <mat-icon matPrefix>home</mat-icon>
+            <mat-error>Este campo es obligatorio</mat-error>
+          </mat-form-field>
+        </div>
+      </mat-card-content>
+      <mat-card-content class="form-row">
+        <div class="form-group">
+          <mat-form-field appearance="fill">
+            <mat-label>Categoría Cultivo</mat-label>
+            <mat-select formControlName="iCveCategoriaCultivo" (selectionChange)="cargarCultivosPorCategoria()"
+              required>
+              <mat-option *ngFor="let categoria of lista_CatCategoriaCultivo" [value]="categoria.iCveCategoriaCultivo">
+                {{ categoria.cDescCategoriaCultivo }}
+              </mat-option>
+            </mat-select>
+            <mat-icon matPrefix>grass</mat-icon>
+            <mat-error>Seleccione una categoría</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-group">
+          <mat-form-field appearance="fill">
+            <mat-label>Cultivo Sistema</mat-label>
+            <mat-select formControlName="iCveCultivoSistema" required
+              [disabled]="!productorForm.get('iCveCategoriaCultivo')?.value">
+              <mat-option *ngFor="let cultivo of lista_CatCultivoSistemaFiltrados" [value]="cultivo.iCveCultivoSistema">
+                {{ cultivo.cDescCultivoSistema }}
+              </mat-option>
+              <mat-option *ngIf="lista_CatCultivoSistemaFiltrados.length === 0" disabled>
+                Seleccione primero una categoría
+              </mat-option>
+            </mat-select>
+            <mat-icon matPrefix>spa</mat-icon>
+            <mat-error>Seleccione un cultivo</mat-error>
+          </mat-form-field>
+        </div>
+
+
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Sección 2.1: Datos de Ubicación -->
+    <!-- <mat-card class="form-section">
+      <mat-card-header class="section-header">
+        <mat-icon class="section-icon">location_on</mat-icon>
+        <mat-card-title>Domicilio Particular</mat-card-title>
+      </mat-card-header>
+      <mat-divider></mat-divider>
+      <mat-card-content class="form-row">
+        <div class="form-group">
+          <mat-form-field appearance="fill">
+            <mat-label>Estado</mat-label>
+            <mat-select formControlName="iCveEntidadFederativa_Part" required>
+              <mat-option *ngFor="let estado of lista_CatEntidadFederativa_Part" [value]="estado.iCveEntidadFederativa">
+                {{ estado.cDescEntidadFederativa }}
+              </mat-option>
+            </mat-select>
+            <mat-icon matPrefix>map</mat-icon>
+            <mat-error>Seleccione un estado</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-group">
+          <mat-form-field appearance="fill">
+            <mat-label>Municipio</mat-label>
+            <mat-select formControlName="iCveMunicipio_Part" required
+              [disabled]="!productorForm.get('iCveEntidadFederativa_Part')?.value">
+              <mat-option *ngFor="let municipio of lista_CatMunicipioFiltrados_Part" [value]="municipio.iCveMunicipio">
+                {{ municipio.cDescMunicipio }}
+              </mat-option>
+              <mat-option *ngIf="lista_CatMunicipioFiltrados_Part.length === 0" disabled>
+                {{ productorForm.get('iCveEntidadFederativa_Part')?.value ? 'Cargando municipios...' : 'Seleccione
+                primero un
+                estado' }}
+              </mat-option>
+            </mat-select>
+            <mat-icon matPrefix>location_city</mat-icon>
+            <mat-error>Seleccione un municipio</mat-error>
+          </mat-form-field>
+        </div>
+
+
+      </mat-card-content>
+    </mat-card>
+-->
+
+
+
+    <!-- Sección 3: Información de Registro (solo lectura en edición) -->
+    <mat-card class="form-section" *ngIf="modoEdicion">
+      <mat-card-header class="section-header">
+        <mat-icon class="section-icon">history</mat-icon>
+        <mat-card-title>Información de Registro</mat-card-title>
+      </mat-card-header>
+      <mat-divider></mat-divider>
+      <mat-card-content class="form-row">
+        <div class="form-group">
+          <mat-form-field appearance="fill">
+            <mat-label>Fecha de Registro</mat-label>
+            <input matInput [value]="productorForm.get('dFechaRegistro')?.value | date:'dd/MM/yyyy'" readonly>
+            <mat-icon matPrefix>event</mat-icon>
+          </mat-form-field>
+        </div>
+
+        <div class="form-group">
+          <mat-form-field appearance="fill">
+            <mat-label>Última Actualización</mat-label>
+            <input matInput [value]="productorForm.get('dFechaUltimaActualizacion')?.value | date:'dd/MM/yyyy'"
+              readonly>
+            <mat-icon matPrefix>update</mat-icon>
+          </mat-form-field>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+
+  </form>
+
+  <!-- Sección de Predios (FUERA del formulario principal) -->
+  <mat-card class="form-section" *ngIf="modoEdicion">
+    <mat-card-header class="section-header">
+      <mat-icon class="section-icon">landscape</mat-icon>
+      <mat-card-title>Predio Asignado</mat-card-title>
+    </mat-card-header>
+    <mat-divider></mat-divider>
+    <mat-card-content>
+      <div class="list-actions">
+        <button mat-raised-button color="primary" (click)="abrirModalPredio()" type="button"
+          [disabled]="listaPredios.length >= 1">
+          <mat-icon>add</mat-icon> Agregar Predio
+        </button>
+      </div>
+
+      <div class="no-data" *ngIf="listaPredios.length === 0">
+        <mat-icon>info</mat-icon>
+        <p>No hay predios asignados a este productor</p>
+      </div>
+
+      <div class="table-responsive mat-elevation-z8" *ngIf="listaPredios.length > 0">
+        <table mat-table [dataSource]="listaPredios" class="full-width-table">
+          <!-- Columnas principales -->
+          <ng-container matColumnDef="ubicacion">
+            <th mat-header-cell *matHeaderCellDef> Ubicación </th>
+            <td mat-cell *matCellDef="let predio">
+              <div class="cell-content">
+                <div><strong>Estado:</strong> {{predio.cDescEntidadFederativa}}</div>
+                <div><strong>Municipio:</strong> {{predio.cDescMunicipio}}</div>
+                <div><strong>Localidad:</strong> {{predio.cLocalidad_Comunidad}}</div>
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="cultivo">
+            <th mat-header-cell *matHeaderCellDef> Cultivo </th>
+            <td mat-cell *matCellDef="let predio">
+              <div class="cell-content">
+                <div><strong>Categoría:</strong> {{predio.cDescCategoriaCultivo}}</div>
+                <div><strong>Sistema:</strong> {{predio.cDescCultivoSistema}}</div>
+                <div><strong>Régimen:</strong> {{predio.cDescRegimenHidrico}}</div>
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="superficie">
+            <th mat-header-cell *matHeaderCellDef> Superficie </th>
+            <td mat-cell *matCellDef="let predio">
+              <div class="cell-content">
+                <div>{{predio.fSuperficie | number:'1.2-2'}} ha</div>
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="coordenadas">
+            <th mat-header-cell *matHeaderCellDef> Coordenadas </th>
+            <td mat-cell *matCellDef="let predio">
+              <div class="cell-content">
+                <div><strong>Lat:</strong> {{predio.fLatitud | number:'1.6-6'}}</div>
+                <div><strong>Lon:</strong> {{predio.fLongitud | number:'1.6-6'}}</div>
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="contacto">
+            <th mat-header-cell *matHeaderCellDef> Contacto </th>
+            <td mat-cell *matCellDef="let predio">
+              <div class="cell-content">
+                <div>{{predio.cTelefono || 'Sin teléfono'}}</div>
+                <div><small>Actualizado: {{predio.dFechaUltimaActualizacion | date:'dd/MM/yyyy'}}</small></div>
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="acciones">
+            <th mat-header-cell *matHeaderCellDef class="actions-header"> Acciones </th>
+            <td mat-cell *matCellDef="let predio" class="actions-cell">
+              <button mat-icon-button color="primary" (click)="editarPredio(predio)" type="button"
+                matTooltipPosition="above">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button mat-icon-button color="warn" (click)="eliminarPredio(predio)" type="button"
+                [disabled]="PermisosEdicion===false" matTooltipPosition="above" *ngIf="listaPredios.length > 1">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row
+            *matHeaderRowDef="['ubicacion', 'cultivo', 'superficie', 'coordenadas', 'contacto', 'acciones']"></tr>
+          <tr mat-row
+            *matRowDef="let row; columns: ['ubicacion', 'cultivo', 'superficie', 'coordenadas', 'contacto', 'acciones'];">
+          </tr>
+        </table>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Sección Programas (FUERA del formulario principal) -->
+  <mat-card class="form-section" *ngIf="modoEdicion">
+    <mat-card-header class="section-header">
+      <mat-icon class="section-icon">swap_horiz</mat-icon>
+      <mat-card-title>Programas de Pertenencia</mat-card-title>
+    </mat-card-header>
+    <mat-divider></mat-divider>
+    <mat-card-content>
+      <div class="list-actions">
+        <button mat-raised-button color="primary" (click)="abrirModalPrograma()" type="button">
+          <mat-icon>add</mat-icon> Agregar Programa
+        </button>
+      </div>
+
+      <div class="no-data" *ngIf="listaProgramas.length === 0">
+        <mat-icon>info</mat-icon>
+        <p>No hay programas registrados para este productor</p>
+      </div>
+
+
+
+
+
+
+      <div class="table-responsive mat-elevation-z8" *ngIf="listaProgramas.length > 0">
+        <table mat-table [dataSource]="listaProgramas" class="full-width-table">
+          <ng-container matColumnDef="cDescProgramaPertenencia">
+            <th mat-header-cell *matHeaderCellDef> Programa </th>
+            <td mat-cell *matCellDef="let programa">
+              <div class="cell-content">
+                <div><strong>Programa:</strong> {{programa.cDescProgramaPertenencia}}</div>
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="dFechaInicio">
+            <th mat-header-cell *matHeaderCellDef> dFechaInicio </th>
+            <td mat-cell *matCellDef="let programa">
+              <div class="cell-content">
+                <div> {{programa.dFechaInicio | date:'dd/MM/yyyy'}}</div>
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="dFechaFin">
+            <th mat-header-cell *matHeaderCellDef> dFechaFin </th>
+            <td mat-cell *matCellDef="let programa">
+              <div class="cell-content">
+                <div>{{programa.dFechaFin | date:'dd/MM/yyyy'}}</div>
+              </div>
+            </td>
+          </ng-container>
+
+
+          <ng-container matColumnDef="bActivo">
+            <th mat-header-cell *matHeaderCellDef> Activo </th>
+            <td mat-cell *matCellDef="let programa">
+              <div class="cell-content">
+                <div><strong>Estado:</strong> {{programa.bActivo ? 'Activo' : 'Inactivo'}}</div>
+              </div>
+            </td>
+          </ng-container>
+
+
+
+          <ng-container matColumnDef="dFechaUltimaActualizacion">
+            <th mat-header-cell *matHeaderCellDef> dFechaUltimaActualizacion </th>
+            <td mat-cell *matCellDef="let programa">
+              <div class="cell-content">
+                <div><small>Actualizado: {{programa.dFechaUltimaActualizacion | date:'dd/MM/yyyy'}}</small></div>
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="acciones">
+            <th mat-header-cell *matHeaderCellDef class="actions-header"> Acciones </th>
+            <td mat-cell *matCellDef="let programa" class="actions-cell">
+              <button mat-icon-button color="primary" (click)="editarPrograma(programa)" type="button"
+                >
+                <mat-icon>edit</mat-icon>
+              </button>
+
+              <button mat-icon-button color="warn" (click)="eliminarPrograma(programa)" type="button"
+                [disabled]="PermisosEdicion===false"
+                *ngIf="listaProgramas.length > 1">
+                <mat-icon>delete</mat-icon>
+              </button>
+
+
+            </td>
+          </ng-container>
+
+          <tr mat-header-row
+            *matHeaderRowDef="['cDescProgramaPertenencia', 'dFechaInicio', 'dFechaFin', 'bActivo', 'acciones']"></tr>
+          <tr mat-row
+            *matRowDef="let row; columns: ['cDescProgramaPertenencia', 'dFechaInicio', 'dFechaFin', 'bActivo', 'acciones'];">
+          </tr>
+        </table>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="form-section" *ngIf="modoEdicion">
+    <mat-card-header class="section-header">
+      <mat-icon class="section-icon">school</mat-icon>
+      <mat-card-title>ECA Asignada</mat-card-title>
+    </mat-card-header>
+    <mat-divider></mat-divider>
+    <mat-card-content>
+
+
+      <div class="no-data" *ngIf="listaECA.length === 0">
+        <mat-icon>info</mat-icon>
+        <p>No hay ecas asignados a este productor</p>
+
+        <button mat-raised-button color="primary" (click)="abrirseleccioneca()" type="button">
+          <mat-icon>add</mat-icon> Seleccionar ECA
+        </button>
+      </div>
+
+      <div class="table-responsive mat-elevation-z8" *ngIf="listaECA.length > 0">
+        <table mat-table [dataSource]="listaECA" class="full-width-table">
+          <!-- Columnas principales -->
+          <ng-container matColumnDef="ubicacion">
+            <th mat-header-cell *matHeaderCellDef> Ubicación </th>
+            <td mat-cell *matCellDef="let eca">
+              <div class="cell-content">
+                <div><strong>Estado:</strong> {{eca.cDescEntidadFederativa}}</div>
+                <div><strong>Municipio:</strong> {{eca.cDescMunicipio}}</div>
+                <div><strong>Localidad:</strong> {{eca.cLocalidad_Comunidad}}</div>
+              </div>
+            </td>
+          </ng-container>
+
+
+
+          <ng-container matColumnDef="cCveECA_SADER">
+            <th mat-header-cell *matHeaderCellDef> Clave ECA </th>
+            <td mat-cell *matCellDef="let eca">
+              <div class="cell-content">
+                <div>{{eca.cCveECA_SADER }}</div>
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="coordenadas">
+            <th mat-header-cell *matHeaderCellDef> Coordenadas </th>
+            <td mat-cell *matCellDef="let eca">
+              <div class="cell-content">
+                <div><strong>Lat:</strong> {{eca.fLatitud | number:'1.6-6'}}</div>
+                <div><strong>Lon:</strong> {{eca.fLongitud | number:'1.6-6'}}</div>
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="acciones">
+            <th mat-header-cell *matHeaderCellDef class="actions-header" style="text-align: center;"> Acciones </th>
+            <td mat-cell *matCellDef="let eca" class="actions-cell" style="text-align: center;">
+              <button mat-icon-button color="warn" (click)="EliminarRelacionECA(eca)" type="button"
+                [disabled]="PermisosEdicion===false">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+
+          <tr mat-header-row *matHeaderRowDef="['ubicacion',  'cCveECA_SADER', 'coordenadas', 'acciones']"></tr>
+          <tr mat-row *matRowDef="let row; columns: ['ubicacion',  'cCveECA_SADER', 'coordenadas',  'acciones'];"></tr>
+        </table>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Botones de acción fuera del form -->
+  <div class="action-buttons">
+    <button type="button" mat-stroked-button color="accent" (click)="validarCampos()" class="action-button">
+      <mat-icon>touch_app</mat-icon> Validar Campos
+    </button>
+    <!-- Botón Dar de Baja: visible solo en edición y habilitado si estatus = 5 (Activo) -->
+    <button type="button" mat-stroked-button color="warn" (click)="darDeBajaProductor()" class="action-button"
+      *ngIf="modoEdicion" [disabled]="estatusSeleccionado !== 5">
+      <mat-icon>person_remove</mat-icon> Baja Productor
+    </button>
+    <button type="button" mat-stroked-button color="warn" (click)="VerificarDatosProductor()" class="action-button"
+      *ngIf="modoEdicion" [disabled]="PermisosEdicion===false">
+      <mat-icon>task_alt</mat-icon> Verificar
+    </button>
+    <button type="button" mat-stroked-button color="basic" (click)="cancelarEdicion()" class="action-button">
+      <mat-icon>cancel</mat-icon> Cancelar
+    </button>
+    <button type="button" mat-raised-button color="primary" (click)="guardarDatos()"
+      [disabled]="!puedeGuardar"
+      class="action-button">
+      <mat-icon>save</mat-icon> {{ modoEdicion ? 'Guardar Cambios' : 'Crear Productor' }}
+    </button>
+  </div>
+</div>

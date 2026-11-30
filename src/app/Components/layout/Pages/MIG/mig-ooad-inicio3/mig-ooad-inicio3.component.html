@@ -1,0 +1,254 @@
+<div class="container compact-form">
+  <h2 class="text-center mb-3">Edición de Datos del Productor</h2>
+
+  <form>
+    <!-- Sección 1: Datos de la ECA -->
+    <mat-card class="mb-3">
+      <mat-card-header class="TituloCard">
+        <mat-card-title>ESTATUS EN LA ECA</mat-card-title>
+      </mat-card-header>
+      <mat-card-content class="compact-row">
+        <div class="compact-field">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Estatus</mat-label>
+            <mat-select>
+              <mat-option value="Activo" selected>Activo</mat-option>
+              <mat-option value="Baja">Baja</mat-option>
+              <mat-option value="Suspendido">Suspendido</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="compact-field">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Fecha Inicio</mat-label>
+            <input matInput value="15/03/2022">
+            <mat-datepicker-toggle matSuffix></mat-datepicker-toggle>
+          </mat-form-field>
+        </div>
+
+        <div class="compact-field">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Fecha Baja</mat-label>
+            <input matInput value="N/A">
+            <mat-datepicker-toggle matSuffix></mat-datepicker-toggle>
+          </mat-form-field>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Sección 2: Datos del Productor -->
+    <mat-card class="mb-3">
+      <mat-card-header class="TituloCard">
+        <mat-card-title>DATOS PERSONALES</mat-card-title>
+      </mat-card-header>
+      <mat-card-content class="compact-row">
+        <div class="compact-field">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Apellido Paterno</mat-label>
+            <input matInput value="González">
+          </mat-form-field>
+        </div>
+
+        <div class="compact-field">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Apellido Materno</mat-label>
+            <input matInput value="López">
+          </mat-form-field>
+        </div>
+
+        <div class="compact-field">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Nombre(s)</mat-label>
+            <input matInput value="Juan Carlos">
+          </mat-form-field>
+        </div>
+
+        <div class="compact-field">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Género</mat-label>
+            <mat-select>
+              <mat-option value="Masculino" selected>Masculino</mat-option>
+              <mat-option value="Femenino">Femenino</mat-option>
+              <mat-option value="Otro">Otro</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="compact-field">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>CURP</mat-label>
+            <input matInput value="GOLJ800101HDFRPN01">
+          </mat-form-field>
+        </div>
+
+        <div class="compact-field">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Teléfono</mat-label>
+            <input matInput value="5512345678" type="tel">
+          </mat-form-field>
+        </div>
+
+        <div class="compact-field">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Programa</mat-label>
+            <mat-select>
+              <mat-option value="1" selected>Producción para el Bienestar</mat-option>
+              <mat-option value="2">Fertilizantes</mat-option>
+              <mat-option value="3">Precios de Garantía</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Sección 3: Ubicación del Productor -->
+    <mat-card class="mb-3">
+      <mat-card-header class="TituloCard">
+        <mat-card-title>UBICACIÓN</mat-card-title>
+      </mat-card-header>
+      <mat-card-content class="compact-row">
+        <div class="compact-field">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Estado</mat-label>
+            <mat-select>
+              <mat-option value="09" selected>CDMX</mat-option>
+              <mat-option value="15">México</mat-option>
+              <mat-option value="11">Guanajuato</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="compact-field">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Municipio</mat-label>
+            <mat-select>
+              <mat-option value="09015" selected>Cuauhtémoc</mat-option>
+              <mat-option value="09010">Álvaro Obregón</mat-option>
+              <mat-option value="09005">G. A. Madero</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="compact-field">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Localidad</mat-label>
+            <mat-select>
+              <mat-option value="090150001" selected>Centro</mat-option>
+              <mat-option value="090150002">Alameda</mat-option>
+              <mat-option value="090150003">Juárez</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="compact-field">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Ciclo</mat-label>
+            <mat-select>
+              <mat-option value="Anual" selected>Anual</mat-option>
+              <mat-option value="Otoño-Invierno">O-I</mat-option>
+              <mat-option value="Primavera-Verano">P-V</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Sección 4: Información del Predio -->
+    <mat-card class="mb-3">
+      <mat-card-header class="TituloCard">
+        <mat-card-title>INFORMACIÓN DEL PREDIO</mat-card-title>
+      </mat-card-header>
+      <mat-card-content class="compact-row">
+        <div class="compact-field">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Estado Predio</mat-label>
+            <mat-select>
+              <mat-option value="15" selected>México</mat-option>
+              <mat-option value="09">CDMX</mat-option>
+              <mat-option value="11">Guanajuato</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="compact-field">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Municipio Predio</mat-label>
+            <mat-select>
+              <mat-option value="15001" selected>Acambay</mat-option>
+              <mat-option value="15002">Acolman</mat-option>
+              <mat-option value="15003">Aculco</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="compact-field">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Localidad Predio</mat-label>
+            <mat-select>
+              <mat-option value="150010001" selected>Acambay</mat-option>
+              <mat-option value="150010002">Detiña</mat-option>
+              <mat-option value="150010003">Doxhicho</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="compact-field">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Superficie (ha)</mat-label>
+            <input matInput value="5.5" type="number">
+          </mat-form-field>
+        </div>
+
+        <div class="compact-field">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Cultivo</mat-label>
+            <mat-select>
+              <mat-option value="1" selected>Maíz</mat-option>
+              <mat-option value="2">Frijol</mat-option>
+              <mat-option value="3">Trigo</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="compact-field">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Régimen</mat-label>
+            <mat-select>
+              <mat-option value="Riego" selected>Riego</mat-option>
+              <mat-option value="Temporal">Temporal</mat-option>
+              <mat-option value="Mixto">Mixto</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="compact-field">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Sup. Transición (ha)</mat-label>
+            <input matInput value="3.2" type="number">
+          </mat-form-field>
+        </div>
+
+        <div class="compact-field full-width">
+          <mat-form-field appearance="outline" floatLabel="always">
+            <mat-label>Coordenadas</mat-label>
+            <input matInput value="19.4326, -99.1332">
+            <button mat-icon-button matSuffix matTooltip="Obtener ubicación">
+              <mat-icon>location_on</mat-icon>
+            </button>
+          </mat-form-field>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Botones de acción -->
+    <div class="action-buttons">
+      <button type="button" mat-raised-button color="warn">
+        <mat-icon>cancel</mat-icon> Cancelar
+      </button>
+        <button type="button" mat-raised-button color="primary" (click)="guardarDatos()">
+        <mat-icon>save</mat-icon> Guardar
+      </button>
+    </div>
+  </form>
+</div>

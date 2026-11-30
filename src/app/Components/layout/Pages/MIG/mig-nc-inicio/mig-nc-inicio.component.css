@@ -1,0 +1,741 @@
+/**
+ * COMPONENTE: mig-nc-inicio
+ * Optimizado: 2025-12-11
+ * Estilos globales usados: cards.css, filters.css, utilities.css, controls.css, tables.css
+ * Reducción: ~1000 líneas eliminadas (duplicados en globales)
+ */
+
+/* ===== AJUSTES ESPECÍFICOS DEL COMPONENTE ===== */
+
+/* Chart Container Override */
+.chart-container {
+  height: 320px;
+  min-height: 300px;
+}
+
+/* Botones específicos */
+/* Block removed: moved to global styles */
+/* Block removed: moved to global styles */
+.reporte-btns-area {
+  display: flex;
+  gap: 16px;
+  margin: 24px 0 16px 0;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Overlay específico */
+/* Overlay styles moved to global utilities (assets/styles/utilities.css) */
+
+/* Dashboard sections específicos */
+.dashboard-section {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.dashboard-cards-container {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: nowrap;
+}
+
+.cultivo-summary-card {
+  flex: 0 0 350px;
+  min-width: 350px;
+  max-width: 350px;
+  border: 2px solid #e8eaf6;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08) !important;
+}
+
+.cultivo-entidad-card {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Header filters compactos */
+.header-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.header-filter {
+  width: 44px;
+  min-width: 44px;
+  margin-top: 2px;
+}
+
+.header-filter .mat-mdc-form-field-infix {
+  padding: 0 4px;
+  min-height: 28px;
+}
+
+.header-filter .mat-mdc-select-trigger {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.header-filter .mat-mdc-select-arrow {
+  display: none;
+}
+
+.header-filter .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+/* Block removed: moved to global styles */
+:host ::ng-deep .cdk-overlay-pane .header-select-panel {
+  min-width: 260px;
+}
+
+/* ===== COLORES DE CULTIVOS ESPECÍFICOS ===== */
+.cultivo-selected {
+  font-weight: 700 !important;
+  padding: 8px !important;
+  border-radius: 6px !important;
+  transition: all 0.2s ease !important;
+}
+
+.cultivo-selected.cell-color-0 {
+  background-color: rgba(33, 150, 243, 0.12) !important;
+  border-left: 4px solid #2196F3 !important;
+}
+
+.cultivo-selected.cell-color-1 {
+  background-color: rgba(76, 175, 80, 0.12) !important;
+  border-left: 4px solid #4CAF50 !important;
+}
+
+.cultivo-selected.cell-color-2 {
+  background-color: rgba(244, 67, 54, 0.12) !important;
+  border-left: 4px solid #F44336 !important;
+}
+
+.cultivo-selected.cell-color-3 {
+  background-color: rgba(255, 152, 0, 0.12) !important;
+  border-left: 4px solid #FF9800 !important;
+}
+
+.cultivo-selected.cell-color-4 {
+  background-color: rgba(156, 39, 176, 0.12) !important;
+  border-left: 4px solid #9C27B0 !important;
+}
+
+.cultivo-selected.cell-color-5 {
+  background-color: rgba(0, 188, 212, 0.12) !important;
+  border-left: 4px solid #00BCD4 !important;
+}
+
+.cultivo-selected.cell-color-6 {
+  background-color: rgba(121, 85, 72, 0.12) !important;
+  border-left: 4px solid #795548 !important;
+}
+
+.cultivo-selected.cell-color-7 {
+  background-color: rgba(233, 30, 99, 0.12) !important;
+  border-left: 4px solid #E91E63 !important;
+}
+
+.cultivo-selected.cell-color-8 {
+  background-color: rgba(96, 125, 139, 0.12) !important;
+  border-left: 4px solid #607D8B !important;
+}
+
+.cultivo-selected.cell-color-9 {
+  background-color: rgba(205, 220, 57, 0.12) !important;
+  border-left: 4px solid #CDDC39 !important;
+}
+
+.cultivo-selected.cell-color-10 {
+  background-color: rgba(255, 87, 34, 0.12) !important;
+  border-left: 4px solid #FF5722 !important;
+}
+
+.cultivo-selected.cell-color-11 {
+  background-color: rgba(0, 150, 136, 0.12) !important;
+  border-left: 4px solid #009688 !important;
+}
+
+/* Text colors */
+.cultivo-selected.cell-color-0 span { color: #1976D2 !important; }
+.cultivo-selected.cell-color-1 span { color: #388E3C !important; }
+.cultivo-selected.cell-color-2 span { color: #D32F2F !important; }
+.cultivo-selected.cell-color-3 span { color: #F57C00 !important; }
+.cultivo-selected.cell-color-4 span { color: #7B1FA2 !important; }
+.cultivo-selected.cell-color-5 span { color: #0097A7 !important; }
+.cultivo-selected.cell-color-6 span { color: #5D4037 !important; }
+.cultivo-selected.cell-color-7 span { color: #C2185B !important; }
+.cultivo-selected.cell-color-8 span { color: #455A64 !important; }
+.cultivo-selected.cell-color-9 span { color: #9E9D24 !important; }
+.cultivo-selected.cell-color-10 span { color: #E64A19 !important; }
+.cultivo-selected.cell-color-11 span { color: #00796B !important; }
+
+/* Chips para cultivos */
+/* Block removed: moved to global styles */
+/* Block removed: moved to global styles */
+/* Block removed: moved to global styles */
+/* Color variants for chips */
+/* Block removed: moved to global styles */
+.dot-color-0 { background: #2196F3; }
+.dot-color-1 { background: #4CAF50; }
+.dot-color-2 { background: #F44336; }
+.dot-color-3 { background: #FF9800; }
+.dot-color-4 { background: #9C27B0; }
+.dot-color-5 { background: #00BCD4; }
+.dot-color-6 { background: #795548; }
+.dot-color-7 { background: #E91E63; }
+.dot-color-8 { background: #607D8B; }
+.dot-color-9 { background: #bcbd22; }
+.dot-color-10 { background: #aec7e8; }
+.dot-color-11 { background: #c49c94; }
+
+/* ===== EXECUTIVE DASHBOARD STYLES ===== */
+.executive-dashboard {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 2rem .5rem 2rem .5rem;
+  margin-bottom: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.dashboard-header h2 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #22304e;
+  margin: 0 0 8px 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.dashboard-header .subtitle {
+  font-size: 16px;
+  color: #5f6368;
+  font-weight: 400;
+}
+
+/* Filter chips override */
+.filter-chips {
+  max-height: 270px;
+}
+
+/* Chip con icono */
+/* Block removed: moved to global styles */
+/* Block removed: moved to global styles */
+/* Block removed: moved to global styles */
+/* Estado gris para no seleccionados */
+/* Block removed: moved to global styles */
+/* Block removed: moved to global styles */
+/* Chip colors for executive cultivos */
+/* Block removed: moved to global styles */
+/* KPI Section: Grid de 2 columnas */
+.kpi-section {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.kpi-card {
+  background: white;
+  border-radius: 16px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 2px solid #e8eaf6;
+  border-left: 4px solid;
+}
+
+.kpi-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+.kpi-primary { border-left-color: #5470c6; }
+.kpi-success { border-left-color: #91cc75; }
+.kpi-warning { border-left-color: #fac858; }
+.kpi-info { border-left-color: #ee6666; }
+
+.kpi-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.kpi-primary .kpi-icon {
+  background: linear-gradient(135deg, #5470c6 0%, #3d5db8 100%);
+}
+
+.kpi-success .kpi-icon {
+  background: linear-gradient(135deg, #91cc75 0%, #73a857 100%);
+}
+
+.kpi-warning .kpi-icon {
+  background: linear-gradient(135deg, #fac858 0%, #f5a623 100%);
+}
+
+.kpi-info .kpi-icon {
+  background: linear-gradient(135deg, #ee6666 0%, #d9534f 100%);
+}
+
+.kpi-icon mat-icon {
+  color: white;
+  font-size: 32px;
+  width: 32px;
+  height: 32px;
+}
+
+.kpi-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.kpi-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #5f6368;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.kpi-value {
+  font-size: 32px;
+  font-weight: 700;
+  color: #22304e;
+  line-height: 1;
+}
+
+.kpi-detail {
+  font-size: 11px;
+  color: #9e9e9e;
+  margin-top: 4px;
+  font-style: italic;
+}
+
+/* Charts Section */
+.charts-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.chart-card-exec {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  min-height: 400px;
+}
+
+.chart-header-exec {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #e8eaf6;
+}
+
+.chart-header-exec h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #22304e;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chart-header-exec mat-icon {
+  color: #5470c6;
+}
+
+.chart-container-exec {
+  height: 340px;
+  width: 100%;
+}
+
+/* Cross Table Section */
+.cross-table-section {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.cross-table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #e8eaf6;
+}
+
+.cross-table-header h4 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #22304e;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cross-table-container {
+  overflow-x: auto;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.cross-table-container-cultivo {
+  overflow-x: auto;
+  overflow-y: auto;
+}
+
+.cross-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+}
+
+.cross-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #f5f7fa;
+}
+
+.cross-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  color: #22304e;
+  text-transform: uppercase;
+  font-size: 12px;
+  border-bottom: 2px solid #e0e0e0;
+  background: #f5f7fa;
+  white-space: nowrap;
+}
+
+.cross-table td {
+  padding: 10px 16px;
+  border-bottom: 1px solid #f0f0f0;
+  color: #5f6368;
+}
+
+.cross-table tbody tr:hover td {
+  background: #f9fafb;
+}
+
+.cross-table .sticky-col {
+  position: sticky;
+  left: 0;
+  background: white;
+  z-index: 5;
+  font-weight: 600;
+  color: #22304e;
+  box-shadow: 2px 0 4px rgba(0, 0, 0, 0.05);
+}
+
+.cross-table thead .sticky-col {
+  background: #f5f7fa;
+  z-index: 15;
+}
+
+.cross-table tbody tr:hover .sticky-col {
+  background: #f9fafb;
+}
+
+.cross-table .total-col {
+  font-weight: 700;
+  background: #fafafa;
+  color: #22304e;
+}
+
+.cross-table .highlight-cell {
+  color: #5470c6;
+  font-weight: 600;
+}
+
+/* Cell breakdown styles */
+.cross-cell-detail {
+  padding: 4px 8px !important;
+  vertical-align: middle;
+}
+
+.cell-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.metric-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 0;
+}
+
+.metric-icon {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.metric-value {
+  font-weight: 500;
+}
+
+.productores-line { color: #fac858; }
+.ecas-line { color: #91cc75; }
+.tecnicos-line { color: #5470c6; }
+
+.empty-indicator {
+  color: #ccc;
+  font-size: 14px;
+}
+
+.total-col .cell-breakdown {
+  background: #fafafa;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+/* Chart controls */
+.chart-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.chart-controls .small-field {
+  width: 140px;
+}
+
+.toggle-group {
+  display: flex;
+  gap: 8px;
+}
+
+.hint-filter {
+  font-size: 12px;
+  color: #555;
+  font-style: italic;
+}
+
+/* Filter section overrides */
+/* Block removed: moved to global styles */
+.resumen-productores-table {
+  width: 100%;
+}
+
+.summary-table-simple {
+  width: 100%;
+}
+
+/* Estilos para tabla de resumen de cultivos */
+.resumen-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.resumen-table thead tr {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.resumen-table thead th {
+  padding: 12px 16px;
+  font-weight: 600;
+  text-align: left;
+  border: none;
+}
+
+.resumen-table tbody tr {
+  border-bottom: 1px solid #e0e0e0;
+  transition: background-color 0.2s ease;
+}
+
+.resumen-table tbody tr:hover {
+  background-color: #f5f7fa;
+}
+
+.resumen-table tbody td {
+  padding: 12px 16px;
+  border: none;
+}
+
+::ng-deep .filter-chips .mat-mdc-standard-chip .mdc-evolution-chip__graphic {
+  display: none !important;
+}
+  
+/* Block removed: moved to global styles */
+/* Compact KPI for sidebar */
+.kpi-card { padding: 0.75rem !important; gap: 0.6rem !important; border-left-width: 3px !important; }
+.kpi-icon { width: 42px !important; height: 42px !important; }
+.kpi-icon mat-icon { font-size: 22px !important; width: 22px !important; height: 22px !important; }
+.kpi-label { font-size: 10px !important; margin-bottom: 2px !important; }
+.kpi-value { font-size: 20px !important; }
+.kpi-detail { font-size: 10px !important; }
+
+/* Clickable metrics */
+.metric-line.clickable-metric { 
+  cursor: pointer; 
+  transition: all 0.2s ease; 
+  border-radius: 3px; 
+  padding: 2px 4px; 
+  margin: -2px -4px; 
+}
+
+.clickable-metric:hover { 
+  background-color: rgba(0, 0, 0, 0.05); 
+  transform: scale(1.05); 
+}
+
+.clickable-metric.productores-line:hover { background-color: rgba(250, 200, 88, 0.15); }
+.clickable-metric.ecas-line:hover { background-color: rgba(145, 204, 117, 0.15); }
+.clickable-metric.tecnicos-line:hover { background-color: rgba(84, 112, 198, 0.15); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1200px) {
+  .cultivo-summary-card {
+    flex: 0 0 300px;
+    min-width: 300px;
+    max-width: 300px;
+  }
+  
+  .charts-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 992px) {
+  .dashboard-cards-container {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .executive-dashboard {
+    padding: 1rem;
+  }
+
+  .dashboard-header h2 {
+    font-size: 24px;
+  }
+
+  .dashboard-cards-container {
+    flex-direction: column;
+  }
+  
+  .cultivo-summary-card,
+  .cultivo-entidad-card {
+    max-width: 100%;
+    width: 100%;
+    flex: 1 1 auto;
+  }
+
+  .kpi-section {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .kpi-card {
+    flex-direction: row;
+    padding: 1rem;
+  }
+
+  .kpi-icon {
+    width: 48px !important;
+    height: 48px !important;
+  }
+
+  .kpi-icon mat-icon {
+    font-size: 24px !important;
+    width: 24px !important;
+    height: 24px !important;
+  }
+
+  .cross-table-container-cultivo {
+    max-width: calc(100vw - 2rem);
+  }
+
+  .cross-table-section {
+    padding: 1rem;
+    overflow-x: auto;
+  }
+
+  .cross-table-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .cross-table-header h4 {
+    font-size: 16px;
+  }
+
+  .cross-table-header button,
+  .cross-table-header mat-form-field {
+    width: 100%;
+    margin-left: 0 !important;
+  }
+
+  .hint-filter {
+    font-size: 0.85rem;
+  }
+
+  .hint-filter mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+
+  .resumen-productores-table {
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 576px) {
+  .kpi-section {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .kpi-card {
+    flex-direction: row;
+  }
+
+  .cultivo-summary-card {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
+
+

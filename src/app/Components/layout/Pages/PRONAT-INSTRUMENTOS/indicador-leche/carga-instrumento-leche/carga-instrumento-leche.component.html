@@ -1,0 +1,1621 @@
+<div class="container">
+    <div class="page-header compact">
+        <div class="header-content">
+            <div class="header-text">
+                <h2>
+                    <img src="assets/icons/cultivos/leche.svg" alt="Leche" class="cultivo-icon-title">
+                    Indicador Leche
+                </h2>
+                <p class="subtitle">Cargue la información solicitada</p>
+            </div>
+            <div class="header-actions">
+                <button
+                    [disabled]="instrumentoForm.invalid || loading || estatusInstrumento === 4 || estatusInstrumento === 3"
+                    mat-raised-button color="primary" type="button" (click)="guardarDatos()">
+                    <mat-icon>save</mat-icon>
+                    Guardar
+                </button>
+                <button *ngIf="false" [disabled]="loading || estatusInstrumento === 4 || estatusInstrumento === 3"
+                    mat-raised-button color="accent" type="button" (click)="completarInstrumento()">
+                    <mat-icon>check_circle</mat-icon>
+                    Completar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alerta de instrumento completado -->
+    <mat-card *ngIf="estatusInstrumento === 3"
+        style="background-color: #e8f5e9; border-left: 4px solid #4caf50; margin: 20px; padding: 16px;">
+        <mat-card-content style="display: flex; align-items: center; padding: 0;">
+            <mat-icon
+                style="margin-right: 10px; color: #4caf50; font-size: 32px; width: 32px; height: 32px;">check_circle</mat-icon>
+            <div>
+                <strong style="font-size: 16px; color: #2e7d32;">INSTRUMENTO CONCLUIDO</strong>
+                <p style="margin: 4px 0 0 0; color: #2e7d32;">Este instrumento no puede ser modificado porque ha sido
+                    concluido.</p>
+            </div>
+        </mat-card-content>
+    </mat-card>
+
+    <form [formGroup]="instrumentoForm" (ngSubmit)="guardarDatos()" class="form-container">
+        <div *ngIf="loading">
+            <div class="text-center">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="sr-only">Cargando...</span>
+                </div>
+                <p class="mt-2">Obteniendo catálogos</p>
+            </div>
+        </div>
+        <mat-accordion class="example-headers-align" multi>
+            <div formGroupName="datosInstrumento">
+                <!-- I. DATOS GENERALES-->
+                <mat-expansion-panel class="mb-1" [disabled]="loading">
+                    <mat-expansion-panel-header class="panel-section-header">
+                        <mat-icon class="section-icon me-3">article_person</mat-icon>
+                        <mat-panel-title>I. DATOS GENERALES</mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <mat-card-content class="form-row">
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Técnico</mat-label>
+                                <input matInput formControlName="cTecnico" readonly>
+                                <mat-icon matPrefix>person</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>CURP Técnico</mat-label>
+                                <input matInput formControlName="cCURPTecnico" readonly>
+                                <mat-icon matPrefix>person</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Productor</mat-label>
+                                <input matInput formControlName="cProductor" readonly>
+                                <mat-icon matPrefix>person</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>CURP Productor</mat-label>
+                                <input matInput formControlName="cCURPProductor" readonly>
+                                <mat-icon matPrefix>person</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Región</mat-label>
+                                <input matInput formControlName="cRegion" readonly>
+                                <mat-icon matPrefix>south_america</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Entidad</mat-label>
+                                <input matInput formControlName="cEstado" readonly>
+                                <mat-icon matPrefix>map</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Municipio</mat-label>
+                                <input matInput formControlName="cMunicipio" readonly>
+                                <mat-icon matPrefix>location_city</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Localidad</mat-label>
+                                <input matInput formControlName="cLocalidad" readonly>
+                                <mat-icon matPrefix>home</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>ECA</mat-label>
+                                <input matInput formControlName="cEca" readonly>
+                                <mat-icon matPrefix>school</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+                        <!--
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Ubicación del predio</mat-label>
+                                <input matInput formControlName="cUbicacion" readonly>
+                                
+                                <mat-icon matPrefix>place</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Régimen de propiedad</mat-label>
+                                <input matInput formControlName="cRegimenPropiedad" readonly>
+                                
+                                <mat-icon matPrefix>real_estate_agent</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Superficie total (Ha)</mat-label>
+                                <input matInput formControlName="fSuperficie" readonly>
+                                
+                                <mat-icon matPrefix>straighten</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+                        -->
+
+
+
+
+                    </mat-card-content>
+                </mat-expansion-panel>
+            </div>
+            <div formGroupName="instrumentoLeche">
+                <!-- II. DATOS DE LA UNIDAD DE PRODUCCION-->
+                <mat-expansion-panel class="mb-1" [disabled]="loading">
+                    <mat-expansion-panel-header class="panel-section-header">
+                        <mat-icon class="section-icon me-3">compost</mat-icon>
+                        <mat-panel-title>II. DATOS DE LA UNIDAD DE PRODUCCION</mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <mat-card-content class="form-row">
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Fecha de captura</mat-label>
+                                <input pattern="[^*]+" matInput [matDatepicker]="pickerFechaCaptura"
+                                    formControlName="dFechaCaptura">
+                                <mat-datepicker-toggle matSuffix [for]="pickerFechaCaptura"></mat-datepicker-toggle>
+                                <mat-datepicker #pickerFechaCaptura></mat-datepicker>
+                                <mat-icon matPrefix>event</mat-icon>
+                                <mat-error>Ingrese una fecha válida</mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Clima</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">ac_unit</mat-icon>
+                                <mat-select formControlName="iIdClima">
+                                    <mat-option *ngFor="let clima of lista_CatClimas" [value]="clima.iIdClima">
+                                        {{ clima.cDescClima }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Sistema productivo</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">360</mat-icon>
+                                <mat-select formControlName="iIdSistemaProductivo">
+                                    <mat-option *ngFor="let sistema of lista_CatSistemaProductivo"
+                                        [value]="sistema.iIdSistProd">
+                                        {{ sistema.cDescSistProd }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Régimen de propiedad</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">house</mat-icon>
+                                <mat-select formControlName="iIdRegimenPropiedad">
+                                    <mat-option *ngFor="let regimen of lista_CatRegimenPropiedad"
+                                        [value]="regimen.iIdRegimenPropiedad">
+                                        {{ regimen.cDescRegimenPropiedad }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Régimen de agrario</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">grass</mat-icon>
+                                <mat-select formControlName="iIdRegimenAgrario">
+                                    <mat-option *ngFor="let regimen of lista_CatRegimenAgrario"
+                                        [value]="regimen.iIdRegimenAgrarioLeche">
+                                        {{ regimen.cDescRegimenAgrarioLeche }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Sistema de alimentación</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">pets</mat-icon>
+                                <mat-select formControlName="iIdSistemaAlimentacion">
+                                    <mat-option *ngFor="let alim of lista_CatSistemaAlimentacion"
+                                        [value]="alim.iIdSistemaAlimentacion">
+                                        {{ alim.cDescSistemaAlimentacion }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Superficie destinada a la producción de forrajes (ha)</mat-label>
+                                <input matInput formControlName="fSuperficieForraje" type="number" >
+                                <mat-icon matPrefix>request_page</mat-icon>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('fSuperficieForraje')?.hasError('invalidFormat') ">
+                                    Indica solo dos decimales
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('fSuperficieForraje')?.hasError('max') ">
+                                    Cantidad incorrecta
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Superficie destinada al pastoreo directo (ha)</mat-label>
+                                <input matInput formControlName="fSuperficiePastoreo" type="number">
+                                <mat-icon matPrefix>request_page</mat-icon>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('fSuperficiePastoreo')?.hasError('invalidFormat') ">
+                                    Indica solo dos decimales
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('fSuperficiePastoreo')?.hasError('max') ">
+                                    Cantidad incorrecta
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Superficie destinada a cultivos no forrajeros (ha)</mat-label>
+                                <input matInput formControlName="fSuperficieCultivos" type="number" inputmode="numeric">
+                                <mat-icon matPrefix>request_page</mat-icon>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('fSuperficieCultivos')?.hasError('invalidFormat') ">
+                                    Indica solo dos decimales
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('fSuperficieCultivos')?.hasError('max') ">
+                                    Cantidad incorrecta
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                    </mat-card-content>
+                </mat-expansion-panel>
+                <!-- III. INVENTARIO-->
+                <mat-expansion-panel class="mb-1" [disabled]="loading">
+                    <mat-expansion-panel-header class="panel-section-header">
+                        <mat-icon class="section-icon me-3">inventory</mat-icon>
+                        <mat-panel-title>III. INVENTARIO</mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <mat-card-content class="form-row">
+
+
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Total de Cabezas de Ganado</mat-label>
+                                <input matInput formControlName="iTotalCabezas" maxlength="2" type="number">
+                                <mat-icon matPrefix>gite</mat-icon>
+                                <mat-error *ngIf="instrumentoLeche.get('iTotalCabezas')?.hasError('integerOnly') ">
+                                    El porcentaje debe ser un número entero
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoLeche.get('iTotalCabezas')?.hasError('integerRange')">
+                                    Indica una cantidad entre 3 y 100
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>No. Vacas en Ordeña</mat-label>
+                                <input matInput formControlName="iVacasOrdena" maxlength="2" type="number">
+                                <mat-icon matPrefix>gite</mat-icon>
+                                <mat-error *ngIf="instrumentoLeche.get('iVacasOrdena')?.hasError('integerOnly') ">
+                                    El porcentaje debe ser un número entero
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoLeche.get('iVacasOrdena')?.hasError('integerRange')">
+                                    Indica una cantidad entre 3 y 100
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>No. Vacas Secas</mat-label>
+                                <input matInput formControlName="iVacasSecas" maxlength="2" type="number">
+                                <mat-icon matPrefix>gite</mat-icon>
+                                <mat-error *ngIf="instrumentoLeche.get('iVacasSecas')?.hasError('integerOnly') ">
+                                    El porcentaje debe ser un número entero
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoLeche.get('iVacasSecas')?.hasError('integerRange')">
+                                    Indica una cantidad entre 1 y 100
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>No. Vaquillas</mat-label>
+                                <input matInput formControlName="iVaquillas" maxlength="2" type="number">
+                                <mat-icon matPrefix>gite</mat-icon>
+                                <mat-error *ngIf="instrumentoLeche.get('iVaquillas')?.hasError('integerOnly') ">
+                                    El porcentaje debe ser un número entero
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoLeche.get('iVaquillas')?.hasError('integerRange')">
+                                    Indica una cantidad entre 1 y 100
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>No becerros menores de 1 año</mat-label>
+                                <input matInput formControlName="iBecerrosMenos1Ano" maxlength="2" type="number">
+                                <mat-icon matPrefix>gite</mat-icon>
+                                <mat-error *ngIf="instrumentoLeche.get('iBecerrosMenos1Ano')?.hasError('integerOnly') ">
+                                    El porcentaje debe ser un número entero
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoLeche.get('iBecerrosMenos1Ano')?.hasError('integerRange')">
+                                    Indica una cantidad entre 1 y 100
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>No becerras menores de 1 año</mat-label>
+                                <input matInput formControlName="iBecerrasMenos1Ano" maxlength="2" type="number">
+                                <mat-icon matPrefix>gite</mat-icon>
+                                <mat-error *ngIf="instrumentoLeche.get('iBecerrasMenos1Ano')?.hasError('integerOnly') ">
+                                    El porcentaje debe ser un número entero
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoLeche.get('iBecerrasMenos1Ano')?.hasError('integerRange')">
+                                    Indica una cantidad entre 1 y 100
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>No. de toreres</mat-label>
+                                <input matInput formControlName="iToreres" maxlength="2" type="number">
+                                <mat-icon matPrefix>gite</mat-icon>
+                                <mat-error *ngIf="instrumentoLeche.get('iToreres')?.hasError('notInteger')">
+                                    Ingresa solo números enteros
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('iToreres')?.hasError('max') ">
+                                    Cantidad incorrecta
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>No. de sementales</mat-label>
+                                <input matInput formControlName="iSementales" maxlength="2" type="number">
+                                <mat-icon matPrefix>gite</mat-icon>
+                                <mat-error *ngIf="instrumentoLeche.get('iSementales')?.hasError('notInteger')">
+                                    Ingresa solo números enteros
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('iSementales')?.hasError('max') ">
+                                    Cantidad incorrecta
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Razas existente en el hato</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">diversity_2</mat-icon>
+                                <mat-select formControlName="iIdRazasHato">
+                                    <mat-option *ngFor="let raza of lista_CatRazasHato" [value]="raza.iIdRazasHato">
+                                        {{ raza.cDescRazasHato }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+
+
+
+
+
+
+
+
+
+                    </mat-card-content>
+                </mat-expansion-panel>
+                <!-- IV. PARAMETROS PRODUCTIVOS-->
+                <mat-expansion-panel class="mb-1" [disabled]="loading">
+                    <mat-expansion-panel-header class="panel-section-header">
+                        <mat-icon class="section-icon me-3">filter_list</mat-icon>
+                        <mat-panel-title>IV. PARÁMETROS PRODUCTIVOS Y DE CALIDAD DE LECHE</mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <mat-card-content class="form-row">
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>PL (L/V/d)</mat-label>
+                                <input matInput formControlName="iPl" maxlength="2" type="number">
+                                <mat-icon matPrefix>gite</mat-icon>
+                                <mat-error *ngIf="instrumentoLeche.get('iPl')?.hasError('integerOnly') ">
+                                    El PL debe ser un número entero
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoLeche.get('iPl')?.hasError('integerRange')">
+                                    Indica el PL entre 5 y 50
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Producción de Leche por hato/dia</mat-label>
+                                <input matInput formControlName="iProdLecheHato" maxlength="2" type="number">
+                                <mat-icon matPrefix>villa</mat-icon>
+                                <mat-error *ngIf="instrumentoLeche.get('iProdLecheHato')?.hasError('notInteger')">
+                                    Ingresa solo números enteros
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('iProdLecheHato')?.hasError('max') ">
+                                    Cantidad incorrecta
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group-full">
+                            <input type="checkbox" class="form-check-input me-2" formControlName="bRecibePagoCalidad"
+                                id="bRecibePagoCalidadId">
+                            <label class="form-check-label" for="bRecibePagoCalidadId">Los siguientes parámetros
+                                aplican sólo para productores que reciben pago por calidad de Leche</label>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label> Grasa (g/L)</mat-label>
+                                <input matInput formControlName="iGrasas" maxlength="2" type="number">
+                                <mat-icon matPrefix>gite</mat-icon>
+                                <mat-error *ngIf="instrumentoLeche.get('iGrasas')?.hasError('integerOnly') ">
+                                    La grasa debe ser un número entero
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoLeche.get('iGrasas')?.hasError('integerRange')">
+                                    Indica una cantidad entre 20 y 50
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label> Proteína (g/L)</mat-label>
+                                <input matInput formControlName="iProteinas" maxlength="2" type="number">
+                                <mat-icon matPrefix>egg</mat-icon>
+                                <mat-error *ngIf="instrumentoLeche.get('iProteinas')?.hasError('integerOnly') ">
+                                    La proteína debe ser un número entero
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoLeche.get('iProteinas')?.hasError('integerRange')">
+                                    Indica una cantidad entre 20 y 50
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label> Sólidos Totales (%)</mat-label>
+                                <input matInput formControlName="iSolidosTotales" maxlength="2" type="number">
+                                <mat-icon matPrefix>percent</mat-icon>
+                                <mat-error *ngIf="instrumentoLeche.get('iSolidosTotales')?.hasError('integerOnly') ">
+                                    El porcentaje debe ser un número entero
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoLeche.get('iSolidosTotales')?.hasError('integerRange')">
+                                    Indica una cantidad entre 10 y 18
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label> Células Somáticas (CCS/mL)</mat-label>
+                                <input matInput formControlName="iCelulasSomaticas" maxlength="2" type="number">
+                                <mat-icon matPrefix>grain</mat-icon>
+                                <mat-error *ngIf="instrumentoLeche.get('iCelulasSomaticas')?.hasError('integerOnly') ">
+                                    Las células somáticas debe ser un número entero
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoLeche.get('iCelulasSomaticas')?.hasError('integerRange')">
+                                    Indica una cantidad entre 10000 y 2000000
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label> Reductasa (min)</mat-label>
+                                <input matInput formControlName="iReductasa" maxlength="2" type="number">
+                                <mat-icon matPrefix>gite</mat-icon>
+                                <mat-error *ngIf="instrumentoLeche.get('iReductasa')?.hasError('integerOnly') ">
+                                    Las reductasa debe ser un número entero
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoLeche.get('iReductasa')?.hasError('integerRange')">
+                                    Indica una cantidad entre 30 y 180
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group-full">
+                            <input type="checkbox" class="form-check-input me-2" formControlName="bEntregaLecheQuesero"
+                                id="bEntregaLecheQueseroId">
+                            <label class="form-check-label" for="bEntregaLecheQueseroId">Los siguientes parámetros
+                                aplica
+                                sólo para productores que entregan leche a queseros</label>
+                        </div>
+
+                        <!--
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label> Acidez</mat-label>
+                                <input matInput formControlName="iAcidez" maxlength="2" type="number">
+                                <mat-icon matPrefix>gite</mat-icon>
+                                <mat-error *ngIf="instrumentoLeche.get('iAcidez')?.hasError('integerOnly') ">
+                                    La acidez debe ser un número entero
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoLeche.get('iAcidez')?.hasError('integerRange')">
+                                    Indica una cantidad entre 5 y 50
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label> Densidad</mat-label>
+                                <input matInput formControlName="iDensidad" maxlength="2" type="number">
+                                <mat-icon matPrefix>gite</mat-icon>
+                                <mat-error *ngIf="instrumentoLeche.get('iDensidad')?.hasError('integerOnly') ">
+                                    La densidad debe ser un número entero
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoLeche.get('iDensidad')?.hasError('integerRange')">
+                                    Indica una cantidad entre 5 y 50
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                    -->
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label> % de vacas con mastitis/mes</mat-label>
+                                <input matInput formControlName="iPorcentajeVacasMastitis" maxlength="2" type="number">
+                                <mat-icon matPrefix>percent</mat-icon>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('iPorcentajeVacasMastitis')?.hasError('integerOnly') ">
+                                    El porcentaje debe ser un número entero
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('iPorcentajeVacasMastitis')?.hasError('integerRange')">
+                                    Indica una cantidad entre 5 y 50
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group-full">
+                            <input type="checkbox" class="form-check-input me-2" formControlName="bDobleProposito"
+                                id="bDoblePropositoId">
+                            <label class="form-check-label" for="bDoblePropositoId">Parámetros reproductivos y
+                                productivos doble propósito</label>
+                        </div>
+
+                        <!--
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label> No. Servicios por concepción</mat-label>
+                                <input matInput formControlName="iServiciosConcepcion" maxlength="2" type="number">
+                                <mat-icon matPrefix>gite</mat-icon>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('iServiciosConcepcion')?.hasError('integerOnly') ">
+                                    Los servicios deben ser un número entero
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('iServiciosConcepcion')?.hasError('integerRange')">
+                                    Indica una cantidad entre 2 y 3
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label> % de gestación</mat-label>
+                                <input matInput formControlName="iPorcentajeGestacion" maxlength="2" type="number">
+                                <mat-icon matPrefix>percent</mat-icon>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('iPorcentajeGestacion')?.hasError('integerOnly') ">
+                                    El porcentaje deben ser un número entero
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('iPorcentajeGestacion')?.hasError('integerRange')">
+                                    Indica una cantidad entre 3 y 100
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                        -->
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label> % de pariciones</mat-label>
+                                <input matInput formControlName="iPorcentajePariciones" maxlength="2" type="number">
+                                <mat-icon matPrefix>percent</mat-icon>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('iPorcentajePariciones')?.hasError('integerOnly') ">
+                                    El porcentaje deben ser un número entero
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('iPorcentajePariciones')?.hasError('integerRange')">
+                                    Indica una cantidad entre 3 y 100
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label> Dias abiertos</mat-label>
+                                <input matInput formControlName="iDiasAbiertos" maxlength="2" type="number">
+                                <mat-icon matPrefix>view_day</mat-icon>
+                                <mat-error *ngIf="instrumentoLeche.get('iDiasAbiertos')?.hasError('integerOnly') ">
+                                    Los días deben ser un número entero
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoLeche.get('iDiasAbiertos')?.hasError('integerRange')">
+                                    Indica una cantidad entre 1 y 450
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label> Intervalo entre partos</mat-label>
+                                <input matInput formControlName="iInterrvaloPartos" maxlength="2" type="number">
+                                <mat-icon matPrefix>timer</mat-icon>
+                                <mat-error *ngIf="instrumentoLeche.get('iInterrvaloPartos')?.hasError('integerOnly') ">
+                                    Los días deben ser un número entero
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoLeche.get('iInterrvaloPartos')?.hasError('integerRange')">
+                                    Indica una cantidad entre 1 y 450
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label> Edad al destete</mat-label>
+                                <input matInput formControlName="iEdadDestete" maxlength="2" type="number">
+                                <mat-icon matPrefix>18_up_rating</mat-icon>
+                                <mat-error *ngIf="instrumentoLeche.get('iEdadDestete')?.hasError('integerOnly') ">
+                                    Los edad debe ser un número entero
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoLeche.get('iEdadDestete')?.hasError('integerRange')">
+                                    Indica una cantidad entre 1 y 100
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label> Peso al destete</mat-label>
+                                <input matInput formControlName="fPesoDestete" maxlength="2" type="number">
+                                <mat-icon matPrefix>monitor_weight</mat-icon>
+                                <mat-error *ngIf="instrumentoLeche.get('fPesoDestete')?.hasError('invalidFormat') ">
+                                    Indica solo dos decimales
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoLeche.get('fPesoDestete')?.hasError('rangeDecimal')">
+                                    Indica el peso entre 1 y 100
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('fPesoDestete')?.hasError('max') ">
+                                    Cantidad incorrecta
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+
+                        <div class="form-group-full">
+                            <input type="checkbox" class="form-check-input me-2" formControlName="bLecheriaFamiliar"
+                                id="bLecheriaFamiliarId">
+                            <label class="form-check-label" for="bLecheriaFamiliarId">Parámetros reproductivos lechería
+                                familiar</label>
+                        </div>
+
+                        <!--
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label> No. Servicios por concepción</mat-label>
+                                <input matInput formControlName="iServiciosConcepcionFam" maxlength="2" type="number">
+                                <mat-icon matPrefix>gite</mat-icon>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('iServiciosConcepcionFam')?.hasError('integerOnly') ">
+                                    Los servicios deben ser un número entero
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('iServiciosConcepcionFam')?.hasError('integerRange')">
+                                    Indica una cantidad entre 2 y 3
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                        -->
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label> % de gestación</mat-label>
+                                <input matInput formControlName="iPorcentajeGestacionFam" maxlength="2" type="number">
+                                <mat-icon matPrefix>percent</mat-icon>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('iPorcentajeGestacionFam')?.hasError('integerOnly') ">
+                                    El porcentaje deben ser un número entero
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('iPorcentajeGestacionFam')?.hasError('integerRange')">
+                                    Indica una cantidad entre 3 y 100
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label> % de pariciones</mat-label>
+                                <input matInput formControlName="iPorcentajeParicionesFam" maxlength="2" type="number">
+                                <mat-icon matPrefix>percent</mat-icon>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('iPorcentajeParicionesFam')?.hasError('integerOnly') ">
+                                    El porcentaje deben ser un número entero
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('iPorcentajeParicionesFam')?.hasError('integerRange')">
+                                    Indica una cantidad entre 3 y 100
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label> Dias abiertos</mat-label>
+                                <input matInput formControlName="iDiasAbiertosFam" maxlength="2" type="number">
+                                <mat-icon matPrefix>view_day</mat-icon>
+                                <mat-error *ngIf="instrumentoLeche.get('iDiasAbiertosFam')?.hasError('integerOnly') ">
+                                    Los días deben ser un número entero
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoLeche.get('iDiasAbiertosFam')?.hasError('integerRange')">
+                                    Indica una cantidad entre 1 y 450
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label> Intervalo entre partos</mat-label>
+                                <input matInput formControlName="iInterrvaloPartosFam" maxlength="2" type="number">
+                                <mat-icon matPrefix>timer</mat-icon>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('iInterrvaloPartosFam')?.hasError('integerOnly') ">
+                                    Los días deben ser un número entero
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('iInterrvaloPartosFam')?.hasError('integerRange')">
+                                    Indica una cantidad entre 1 y 450
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+
+                    </mat-card-content>
+                </mat-expansion-panel>
+                <!-- V. COSTOS DE PRODUCCIÓN-->
+                <mat-expansion-panel class="mb-1" [disabled]="loading">
+                    <mat-expansion-panel-header class="panel-section-header">
+                        <mat-icon class="section-icon me-3">attach_money</mat-icon>
+                        <mat-panel-title>V. COSTOS DE PRODUCCIÓN</mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <mat-card-content class="form-row">
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Cantidad de leche producida UPP (l)</mat-label>
+                                <input matInput formControlName="fIngresoNetoUPP" type="number" [attr.maxlength]="10">
+                                <mat-icon matPrefix>request_page</mat-icon>
+                                <mat-error *ngIf="instrumentoLeche.get('fIngresoNetoUPP')?.hasError('invalidFormat') ">
+                                    Indica solo dos decimales
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('fIngresoNetoUPP')?.hasError('max') ">
+                                    Cantidad incorrecta
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Cantidad de leche vendida UPP (l)</mat-label>
+                                <input matInput formControlName="fCantidadLecheVendidaUPP" type="number">
+                                <mat-icon matPrefix>request_page</mat-icon>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('fCantidadLecheVendidaUPP')?.hasError('invalidFormat') ">
+                                    Indica solo dos decimales
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('fCantidadLecheVendidaUPP')?.hasError('max') ">
+                                    Cantidad incorrecta
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Ingresos totales $</mat-label>
+                                <input matInput formControlName="fIngresoTotal" type="number">
+                                <mat-icon matPrefix>request_page</mat-icon>
+                                <mat-error *ngIf="instrumentoLeche.get('fIngresoTotal')?.hasError('invalidFormat') ">
+                                    Indica solo dos decimales
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('fIngresoTotal')?.hasError('max') ">
+                                    Cantidad incorrecta
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Costos totales $</mat-label>
+                                <input matInput formControlName="fCostosTotales" type="number">
+                                <mat-icon matPrefix>request_page</mat-icon>
+                                <mat-error *ngIf="instrumentoLeche.get('fCostosTotales')?.hasError('invalidFormat') ">
+                                    Indica solo dos decimales
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('fCostosTotales')?.hasError('max') ">
+                                    Cantidad incorrecta
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Ingreso por litro de leche ($/l)</mat-label>
+                                <input matInput formControlName="fIngresoLitroLeche" type="number">
+                                <mat-icon matPrefix>request_page</mat-icon>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('fIngresoLitroLeche')?.hasError('invalidFormat') ">
+                                    Indica solo dos decimales
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('fIngresoLitroLeche')?.hasError('max') ">
+                                    Cantidad incorrecta
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Costo por litro de leche ($/l)</mat-label>
+                                <input matInput formControlName="fCostoLitroLeche" type="number">
+                                <mat-icon matPrefix>request_page</mat-icon>
+                                <mat-error *ngIf="instrumentoLeche.get('fCostoLitroLeche')?.hasError('invalidFormat') ">
+                                    Indica solo dos decimales
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('fCostoLitroLeche')?.hasError('max') ">
+                                    Cantidad incorrecta
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Ingreso neto po Litro de Leche ($)</mat-label>
+                                <input matInput formControlName="fIngresoNetoLitroLeche" type="number">
+                                <mat-icon matPrefix>request_page</mat-icon>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('fIngresoNetoLitroLeche')?.hasError('invalidFormat') ">
+                                    Indica solo dos decimales
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('fIngresoNetoLitroLeche')?.hasError('max') ">
+                                    Cantidad incorrecta
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+
+                        <!--
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Leche vendida al año (litros totales) L</mat-label>
+                                <input matInput formControlName="fIngresoTotal" type="number">
+                                <mat-icon matPrefix>request_page</mat-icon>
+                                <mat-error *ngIf="instrumentoLeche.get('fIngresoTotal')?.hasError('notInteger') ">
+                                    Ingresa solo números enteros
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Indice CASI %</mat-label>
+                                <input matInput formControlName="iIndiceCASI" type="number">
+                                <mat-icon matPrefix>percent</mat-icon>
+                                <mat-error *ngIf="instrumentoLeche.get('iIndiceCASI')?.hasError('notInteger') ">
+                                    Ingresa solo números enteros
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                        -->
+
+                    </mat-card-content>
+
+                </mat-expansion-panel>
+
+                <!-- VI. DESTINO DE LA PRODUCCIÓN-->
+                <mat-expansion-panel class="mb-1" [disabled]="loading">
+                    <mat-expansion-panel-header class="panel-section-header">
+                        <mat-icon class="section-icon me-3">airline_stops</mat-icon>
+                        <mat-panel-title>VI. DESTINO DE LA PRODUCCIÓN</mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <mat-card-content class="form-row">
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Canal de comercialización (% de venta)</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">compare_arrows</mat-icon>
+                                <mat-select formControlName="iIdCanalComercializacion">
+                                    <mat-option *ngFor="let canal of lista_CatCanalComercializacion"
+                                        [value]="canal.iIdCanalComercializacion">
+                                        {{ canal.cDescCanalComercializacion }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Especificar Empresa u otro</mat-label>
+                                <input matInput formControlName="cEspecificarCanalComer" type="text" maxlength="100">
+                                <mat-icon matPrefix>add_home_work</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Tipo de Leche</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">soup_kitchen</mat-icon>
+                                <mat-select formControlName="iIdTipoLeche">
+                                    <mat-option *ngFor="let tipoLeche of lista_CatTipoLeche"
+                                        [value]="tipoLeche.iIdTipoLeche">
+                                        {{ tipoLeche.cDescTipoLeche }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Precio de venta por canal de comercialización</mat-label>
+                                <input matInput formControlName="fPrecioVentaCanalComer" type="number">
+                                <mat-icon matPrefix>request_page</mat-icon>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('fPrecioVentaCanalComer')?.hasError('invalidFormat') ">
+                                    Indica solo dos decimales
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('fPrecioVentaCanalComer')?.hasError('max') ">
+                                    Cantidad incorrecta
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Litros entregados de acuerdo con el canal de comercialización</mat-label>
+                                <input matInput formControlName="fLitrosCanalComer" maxlength="2" type="number">
+                                <mat-icon matPrefix>oil_barrel</mat-icon>
+                                <mat-error *ngIf="instrumentoLeche.get('fLitrosCanalComer')?.hasError('invalidFormat')">
+                                    Indica solo dos decimales
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('fLitrosCanalComer')?.hasError('max') ">
+                                    Cantidad incorrecta
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Otros ingresos</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">request_quote</mat-icon>
+                                <mat-select formControlName="iIdOtrosIngresos">
+                                    <mat-option *ngFor="let otroIngreso of lista_CatOtrosIngresos"
+                                        [value]="otroIngreso.iIdOtrosIngresos">
+                                        {{ otroIngreso.cDescOtrosIngresos }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+
+                    </mat-card-content>
+                </mat-expansion-panel>
+
+                <!-- VII. Seguiminto de Adopciones a nivel de ECA-->
+                <mat-expansion-panel class="mb-1" [disabled]="loading">
+                    <mat-expansion-panel-header class="panel-section-header">
+                        <mat-icon class="section-icon me-3">arrow_forward</mat-icon>
+                        <mat-panel-title>VII. SEGUIMIENTO DE ADOPCIONES A NIVEL DE UNIDAD DE PRODUCCIÓN</mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <mat-card-content class="form-row justify-content-center">
+                        <div class="table-responsive ">
+                            <div class="mb-1 d-flex justify-content-end">
+                                <button mat-raised-button color="primary" class="" type="button"
+                                    (click)="agregarPractica($event)"
+                                    [disabled]="estatusInstrumento === 4 || estatusInstrumento === 3 || loading">
+                                    <mat-icon>add_circle</mat-icon> Agregar Práctica
+                                </button>
+                            </div>
+                            <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8">
+
+                                <ng-container matColumnDef="cDescPracticaLeche">
+                                    <th mat-header-cell *matHeaderCellDef mat-sort-header>PRACTICA</th>
+                                    <td mat-cell *matCellDef="let row">{{row.iIdPracticaNavigation.cDescPracticaLeche}}
+                                    </td>
+                                </ng-container>
+
+                                <ng-container matColumnDef="cDescMes">
+                                    <th mat-header-cell *matHeaderCellDef mat-sort-header>MES</th>
+                                    <td mat-cell *matCellDef="let row">{{row.iIdMesNavigation.cDescMes}}</td>
+                                </ng-container>
+
+
+
+                                <ng-container matColumnDef="actions">
+                                    <th mat-header-cell *matHeaderCellDef class="actions-header">Acciones
+                                    </th>
+                                    <td mat-cell *matCellDef="let row" class="actions-cell">
+                                        <div class="d-flex">
+                                            <button mat-mini-fab type="button"
+                                                [disabled]="estatusInstrumento === 4 || estatusInstrumento === 3 || loading"
+                                                (click)="editarPractica(row)" color="primary mx-1">
+                                                <mat-icon>edit</mat-icon>
+                                            </button>
+                                            <button mat-mini-fab type="button"
+                                                [disabled]="estatusInstrumento === 4 || estatusInstrumento === 3 || loading"
+                                                (click)="eliminarPractica(row)" color="primary">
+                                                <mat-icon>delete</mat-icon>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </ng-container>
+
+                                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                            </table>
+                        </div>
+
+                    </mat-card-content>
+                </mat-expansion-panel>
+                <!-- VIII. DIAGNOSTICO-->
+                <mat-expansion-panel class="mb-1" [disabled]="loading">
+                    <mat-expansion-panel-header class="panel-section-header">
+                        <mat-icon class="section-icon me-3">troubleshoot</mat-icon>
+                        <mat-panel-title>VIII. DIAGNOSTICO DX</mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <mat-card-content class="form-row">
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>GÉNERO</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">female</mat-icon>
+                                <mat-select formControlName="iIdGenero">
+                                    <mat-option *ngFor="let genero of lista_CatGenero" [value]="genero.iIdGenero">
+                                        {{ genero.cDescGenero }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>EDAD</mat-label>
+                                <input matInput formControlName="iEdad" type="number">
+                                <mat-icon matPrefix>18_up_rating</mat-icon>
+                                <mat-error *ngIf="instrumentoLeche.get('iEdad')?.hasError('integerOnly') ">
+                                    La edad debe ser un número entero
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoLeche.get('iEdad')?.hasError('integerRange')">
+                                    Indica una cantidad entre 1 y 100
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>No. AÑOS ESCOLARIDAD</mat-label>
+                                <input matInput formControlName="iEscolaridad" type="number">
+                                <mat-icon matPrefix>school</mat-icon>
+                                <mat-error *ngIf="instrumentoLeche.get('iEscolaridad')?.hasError('integerOnly') ">
+                                    Los años deben ser un número entero
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoLeche.get('iEscolaridad')?.hasError('integerRange')">
+                                    Indica una cantidad entre 1 y 10
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>ASOCIACIÓN/ORGANIZACIÓN</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">business</mat-icon>
+                                <mat-select formControlName="iIdAsociacion">
+                                    <mat-option *ngFor="let aso of lista_CatAsociacion" [value]="aso.iIdAsociacion">
+                                        {{ aso.cDescAsociacion }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>NOMBRE DE ASOC./ORGANIZACIÓN</mat-label>
+                                <input matInput formControlName="cNombreAsociacion" type="text" maxlength="100">
+                                <mat-icon matPrefix>business</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>ACTIVIDAD EXTRA UPP</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">home_work</mat-icon>
+                                <mat-select formControlName="iIdActividadExtra">
+                                    <mat-option *ngFor="let act of lista_CatActividadExtra"
+                                        [value]="act.iIdActividadExtra">
+                                        {{ act.cDescActividadExtra }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>ESPECIFIQUE NOMBRE ACTIVIDAD</mat-label>
+                                <input matInput formControlName="cOtraActividad" type="text" maxlength="100">
+                                <mat-icon matPrefix>add_home_work</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>SUPERFICIE TOTAL PARA LA PRODUCCIÓN DE FORRAJES </mat-label>
+                                <input matInput formControlName="iSuperficieTotalForraje" type="number">
+                                <mat-icon matPrefix>texture</mat-icon>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('iSuperficieTotalForraje')?.hasError('integerOnly') ">
+                                    La superficie debe ser un número entero
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('iSuperficieTotalForraje')?.hasError('integerRange')">
+                                    Indica una cantidad entre 0 y 50
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>SUPERFICIE DE PASTOREO DIRECTO HA </mat-label>
+                                <input matInput formControlName="iSuperficiePastoreo" type="number">
+                                <mat-icon matPrefix>texture</mat-icon>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('iSuperficiePastoreo')?.hasError('integerOnly') ">
+                                    La superficie debe ser un número entero
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('iSuperficiePastoreo')?.hasError('integerRange')">
+                                    Indica una cantidad entre 0 y 50
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>SUPERFICIE DE FORRAJES DE CORTE HA </mat-label>
+                                <input matInput formControlName="iSuperficieForrajeCorte" type="number">
+                                <mat-icon matPrefix>texture</mat-icon>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('iSuperficieForrajeCorte')?.hasError('integerOnly') ">
+                                    La superficie debe ser un número entero
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('iSuperficieForrajeCorte')?.hasError('integerRange')">
+                                    Indica una cantidad entre 0 y 50
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>SISTEMA DE PASTOREO</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">grass</mat-icon>
+                                <mat-select formControlName="iIdSistemaPastoreo">
+                                    <mat-option *ngFor="let sistema of lista_CatSistemaPastoreo"
+                                        [value]="sistema.iIdSistemaPastoreo">
+                                        {{ sistema.cDescSistemaPastoreo }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>PRODUCTOS COMERCIALIZADOS EN LA UPP </mat-label>
+                                <mat-icon matPrefix class="form-field-icon">corporate_fare</mat-icon>
+                                <mat-select multiple formControlName="iIdProducto">
+                                    <mat-option *ngFor="let prod of lista_CatProducto" [value]="prod.iIdProducto">
+                                        {{ prod.cDescProducto }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>TIPO DE ORDEÑADORA </mat-label>
+                                <mat-icon matPrefix class="form-field-icon">gite</mat-icon>
+                                <mat-select formControlName="iIdTipoOrdenadora">
+                                    <mat-option *ngFor="let tipoOrdena of lista_CatTipoOrdenadora"
+                                        [value]="tipoOrdena.iIdTipoOrdenadora">
+                                        {{ tipoOrdena.cDescTipoOrdenadora }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>ESPECIFIQUE ORDEÑADORA</mat-label>
+                                <input matInput formControlName="cOtraOrdenadora" type="text">
+                                <mat-icon matPrefix>gite</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Tipo de Ordeña</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">gite</mat-icon>
+                                <mat-select formControlName="iIdTipoOrdena">
+                                    <mat-option *ngFor="let tipoOrdena of lista_CatTipoOrdena"
+                                        [value]="tipoOrdena.iIdTipoOrdena">
+                                        {{ tipoOrdena.cDescTipoOrdena }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>TIPO DE INFRAESTRUCTURA CON LA QUE CUENTA </mat-label>
+                                <mat-icon matPrefix class="form-field-icon">foundation</mat-icon>
+                                <mat-select multiple formControlName="iIdInfraestructura">
+                                    <mat-option *ngFor="let infra of lista_CatInfraestructura"
+                                        [value]="infra.iIdInfraestructura">
+                                        {{ infra.cDescInfraestructura }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>FUENTES DE AGUA AGRICULTURA </mat-label>
+                                <mat-icon matPrefix class="form-field-icon">water_damage</mat-icon>
+                                <mat-select formControlName="iIdFuenteAguaAgr">
+                                    <mat-option *ngFor="let agr of lista_CatFuenteAguaAgr"
+                                        [value]="agr.iIdFuenteAguaAgr">
+                                        {{ agr.cDescFuenteAguaAgr }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>FUENTES DE AGUA GANADERÍA </mat-label>
+                                <mat-icon matPrefix class="form-field-icon">water_damage</mat-icon>
+                                <mat-select formControlName="iIdFuenteAguaGan">
+                                    <mat-option *ngFor="let gan of lista_CatFuenteAguaGan"
+                                        [value]="gan.iIdFuenteAguaGan">
+                                        {{ gan.cDescFuenteAguaGan }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group d-flex">
+                            <input type="checkbox" class="form-check-input me-2" formControlName="bTanqueEnfriamiento"
+                                id="bTanqueEnfriamientoId">
+                            <label class="form-check-label" for="bTanqueEnfriamientoId">TANQUE ENFRIAM.</label>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>CAPACIDAD (LTS) </mat-label>
+                                <input matInput formControlName="fCapacidadTanque" type="number">
+                                <mat-icon matPrefix>propane_tank</mat-icon>
+                                <mat-error *ngIf="instrumentoLeche.get('fCapacidadTanque')?.hasError('invalidFormat') ">
+                                    Indica solo dos decimales
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoLeche.get('fCapacidadTanque')?.hasError('max') ">
+                                    Cantidad incorrecta
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>TENENCIA DEL TANQUE DE ENFRIAMIENTO</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">gas_meter</mat-icon>
+                                <mat-select formControlName="iIdTenenciaTanque">
+                                    <mat-option *ngFor="let tenencia of lista_CatTenenciaTanque"
+                                        [value]="tenencia.iIdTenenciaTanque">
+                                        {{ tenencia.cDescTenenciaTanque }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>IDENTIFICACIÓN DE ANIMALES</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">bug_report</mat-icon>
+                                <mat-select formControlName="iIdIdentificacionAnimales">
+                                    <mat-option *ngFor="let animales of lista_CatIdentificacionAnimales"
+                                        [value]="animales.iIdIdentificacionAnimales">
+                                        {{ animales.cDescIdentificacionAnimales }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>TIPO DE REGISTRO</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">app_registration</mat-icon>
+                                <mat-select multiple formControlName="iIdTipoRegistro">
+                                    <mat-option *ngFor="let registro of lista_CatTipoRegistro"
+                                        [value]="registro.iIdTipoRegistro">
+                                        {{ registro.cDescTipoRegistro }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>QUIEN INSEMINA</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">nature_people</mat-icon>
+                                <mat-select formControlName="iIdQuienInsemina">
+                                    <mat-option *ngFor="let insemina of lista_CatQuienInsemina"
+                                        [value]="insemina.iIdQuienInsemina">
+                                        {{ insemina.cDescQuienInsemina }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group d-flex">
+                            <input type="checkbox" class="form-check-input me-2" formControlName="bRealizaEmpadre"
+                                id="bRealizaEmpadreId">
+                            <label class="form-check-label" for="bRealizaEmpadreId">REALIZA EMPADRE</label>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>TIPO DE EMPADRE</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">nature_people</mat-icon>
+                                <mat-select formControlName="iIdRealizaEmpadre">
+                                    <mat-option *ngFor="let empadre of lista_CatRealizaEmpadre"
+                                        [value]="empadre.iIdRealizaEmpadre">
+                                        {{ empadre.cDescRealizaEmpadre }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group d-flex">
+                            <input type="checkbox" class="form-check-input me-2" formControlName="bDeteccionEstros"
+                                id="bDeteccionEstrosId">
+                            <label class="form-check-label" for="bDeteccionEstrosId">DETECCIÓN DE ESTROS</label>
+                        </div>
+
+                        <div class="form-group d-flex">
+                            <input type="checkbox" class="form-check-input me-2" formControlName="bSincronizacionEstros"
+                                id="bSincronizacionEstrosId">
+                            <label class="form-check-label" for="bSincronizacionEstrosId">SINCRONIZACIÓN DE
+                                ESTROS</label>
+                        </div>
+
+                        <div class="form-group d-flex">
+                            <input type="checkbox" class="form-check-input me-2" formControlName="bDiagnosticoGestacion"
+                                id="bDiagnosticoGestacionId">
+                            <label class="form-check-label" for="bDiagnosticoGestacionId">DIAGNÓSTICO DE
+                                GESTACIÓN</label>
+                        </div>
+
+                        <div class="form-group d-flex">
+                            <input type="checkbox" class="form-check-input me-2"
+                                formControlName="bSuministraSuplementacion" id="bSuministraSuplementacionId">
+                            <label class="form-check-label" for="bSuministraSuplementacionId">SUMINISTRA
+                                SUMPLEMENTACIÓN</label>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>TIPO DE SUPLEMENTACIÓN</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">gite</mat-icon>
+                                <mat-select multiple formControlName="iIdTipoSuplementacion">
+                                    <mat-option *ngFor="let suple of lista_CatTipoSuplementacion"
+                                        [value]="suple.iIdTipoSuplementacion">
+                                        {{ suple.cDescTipoSuplementacion }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group d-flex">
+                            <input type="checkbox" class="form-check-input me-2"
+                                formControlName="bProporcionaAlimentacion" id="bProporcionaAlimentacionId">
+                            <label class="form-check-label" for="bProporcionaAlimentacionId">PROPORCIONA ALIMENTACIÓN DE
+                                ACUERDO AL NIVEL DE PRODUCCIÓN EN LAS VACAS DE ORDEÑA</label>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>PRINCIPALES ENFERMEDADES Y/O TRASTORNOS</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">coronavirus</mat-icon>
+                                <mat-select multiple formControlName="iIdEnfermedadTrastorno">
+                                    <mat-option *ngFor="let enfermedad of lista_CatEnfermedadTrastorno"
+                                        [value]="enfermedad.iIdEnfermedadTrastorno">
+                                        {{ enfermedad.cDescEnfermedadTrastorno }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group d-flex">
+                            <input type="checkbox" class="form-check-input me-2" formControlName="bAplicaCalendario"
+                                id="bAplicaCalendarioId">
+                            <label class="form-check-label" for="bAplicaCalendarioId">APLICA CALENDARIO DE VACUNACIÓN Y
+                                DESPARASITACIÓN</label>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>PRÁCTICAS DE RUTINA DE ORDEÑA</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">air</mat-icon>
+                                <mat-select multiple formControlName="iIdPracticaOrdena">
+                                    <mat-option *ngFor="let practica of lista_CatPracticaOrdena"
+                                        [value]="practica.iIdPracticaOrdena">
+                                        {{ practica.cDescPracticaOrdena }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>DIAGNÓSTICO DE MASTITIS</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">monitor_heart</mat-icon>
+                                <mat-select multiple formControlName="iIdDiagnosticoMastitis">
+                                    <mat-option *ngFor="let diag of lista_CatDiagnosticoMastitis"
+                                        [value]="diag.iIdDiagnosticoMastitis">
+                                        {{ diag.cDescDiagnosticoMastitis }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>CAUSAS DE DESECHO DE ANIMALES EN EDAD PRODUCTIVA</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">compost</mat-icon>
+                                <mat-select multiple formControlName="iIdCausaDesecho">
+                                    <mat-option *ngFor="let causas of lista_CatCausaDesecho"
+                                        [value]="causas.iIdCausaDesecho">
+                                        {{ causas.cDescCausaDesecho }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>UTILIZA BIOINSUMOS</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">biotech</mat-icon>
+                                <mat-select formControlName="iIdBioinsumos">
+                                    <mat-option *ngFor="let bioinsumos of lista_CatBioinsumos"
+                                        [value]="bioinsumos.iIdBioinsumos">
+                                        {{ bioinsumos.cDescBioinsumos }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Participa en campañas zoosanitarias</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">clean_hands</mat-icon>
+                                <mat-select formControlName="iIdCampanasZoosanitarias">
+                                    <mat-option *ngFor="let campana of lista_CatCampanasZoosanitarias"
+                                        [value]="campana.iIdCampanasZoosanitarias">
+                                        {{ campana.cDescCampanasZoosanitarias }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Reproducción</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">transgender</mat-icon>
+                                <mat-select formControlName="iIdMetodoReproduccion">
+                                    <mat-option *ngFor="let repro of lista_CatMetodoReproduccion"
+                                        [value]="repro.iIdMetodoReproduccion">
+                                        {{ repro.cDescMetodoReproduccion }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+
+
+                    </mat-card-content>
+                </mat-expansion-panel>
+            </div>
+        </mat-accordion>
+
+        <div class="form-actions">
+            <button
+                [disabled]="!instrumentoForm.invalid || loading || estatusInstrumento === 4 || estatusInstrumento === 3"
+                mat-raised-button color="yellow" type="button" (click)="editarDatos()">
+                <mat-icon>edit_note</mat-icon>
+                Editar
+            </button>
+            <button
+                [disabled]="instrumentoForm.invalid || loading || estatusInstrumento === 4 || estatusInstrumento === 3"
+                mat-raised-button color="primary" type="button" (click)="guardarDatos()">
+                <mat-icon>save</mat-icon>
+                Guardar
+            </button>
+            <button [disabled]="loading || estatusInstrumento === 4 || estatusInstrumento === 3" mat-raised-button
+                color="accent" type="button" (click)="completarInstrumento()">
+                <mat-icon>check_circle</mat-icon>
+                Finalizar
+            </button>
+        </div>
+    </form>
+</div>

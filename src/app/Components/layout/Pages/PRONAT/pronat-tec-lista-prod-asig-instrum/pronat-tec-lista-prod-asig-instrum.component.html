@@ -1,0 +1,345 @@
+﻿<div class="container">
+  <div class="page-header compact">
+    <div class="header-content">
+      <div class="header-text">
+        <h2>Padrón de Productores Instrumento</h2>
+        <p class="subtitle">Selección de Productores para implementación de Instrumento</p>
+      </div>
+      <div class="header-actions">
+        <button mat-raised-button class="btn-exportar" (click)="exportarCSV()">
+          <mat-icon>download</mat-icon>
+          Exportar CSV
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <mat-card class="filter-panel">
+
+    <!-- ═══ BANDA PERIODO — eje principal de la página ═══ -->
+    <div class="periodo-band">
+      <div class="periodo-band__left">
+        <span class="periodo-band__eyebrow">PERIODO</span>
+        <mat-form-field appearance="outline" class="periodo-band__selector">
+          <mat-label>Periodo / Ciclo</mat-label>
+          <mat-select [(value)]="selectedPeriodoProgramacionId" (selectionChange)="cargarListaProductores()">
+            <mat-option [value]="null" disabled>— Seleccione un periodo —</mat-option>
+            <mat-option *ngFor="let p of periodosProgramacion" [value]="p.iCveInstrumentoProgramacion">
+              <span class="periodo-option" [class.periodo-inactivo]="!p.bActivo">
+                <span class="periodo-status-dot" [class.active]="p.bActivo" [class.inactive]="!p.bActivo" aria-hidden="true"></span>
+                <span class="periodo-text">
+                  <strong>{{p.iAnio}}</strong> — {{getNombreMes(p.iMes)}}
+                  <span class="periodo-cultivo">{{p.cDescCultivoSistema || 'Varios'}}</span>
+                </span>
+              </span>
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="periodo-band__right">
+        <ng-container *ngIf="selectedPeriodoObject; else noperiodo">
+          <span class="pmeta pmeta--cultivo">
+            <mat-icon>spa</mat-icon>
+            {{ selectedPeriodoObject.cDescCultivoSistema || 'Varios cultivos' }}
+          </span>
+          <span class="pmeta pmeta--active" *ngIf="selectedPeriodoObject.bActivo">
+            <mat-icon>radio_button_checked</mat-icon>Activo
+          </span>
+          <span class="pmeta pmeta--inactive" *ngIf="!selectedPeriodoObject.bActivo">
+            <mat-icon>lock_outline</mat-icon>Solo consulta
+          </span>
+          <span class="pmeta pmeta--limit" *ngIf="selectedPeriodoObject.iLimiteAsignaciones != null">
+            <mat-icon>people</mat-icon>
+            {{ totalInstrumentosNoCancelados }}&thinsp;/&thinsp;{{ selectedPeriodoObject.iLimiteAsignaciones }}
+            <span class="pmeta__sub">asignados</span>
+          </span>
+          <span class="pmeta pmeta--nolimit" *ngIf="selectedPeriodoObject.iLimiteAsignaciones == null">
+            <mat-icon>all_inclusive</mat-icon>Sin límite
+          </span>
+          <span class="pmeta pmeta--deadline" *ngIf="selectedPeriodoObject.dFechaLimiteCaptura">
+            <mat-icon>event_busy</mat-icon>
+            Cierra {{ selectedPeriodoObject.dFechaLimiteCaptura | date:'dd/MM/yy' }}
+          </span>
+        </ng-container>
+        <ng-template #noperiodo>
+          <span class="pmeta pmeta--hint">
+            <mat-icon>info_outline</mat-icon>
+            Seleccione un periodo para cargar el listado de productores
+          </span>
+        </ng-template>
+      </div>
+    </div>
+
+    <!-- ═══ FILTROS DE BÚSQUEDA ═══ -->
+    <div class="filter-search-divider"></div>
+    <form [formGroup]="formularioBusqueda" class="filter-search-form">
+      <div class="filters-row">
+
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>Estado</mat-label>
+          <mat-select formControlName="iCveEntidadFederativa" (selectionChange)="cargarMunicipiosPorEstado()">
+            <mat-option value="">Todos</mat-option>
+            <mat-option *ngFor="let estado of lista_CatEntidadFederativa" [value]="estado.iCveEntidadFederativa">
+              {{ estado.cDescEntidadFederativa }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>Municipio</mat-label>
+          <mat-select formControlName="iCveMunicipio"
+            [disabled]="!formularioBusqueda.get('iCveEntidadFederativa')?.value">
+            <mat-option value="">Todos</mat-option>
+            <mat-option *ngFor="let municipio of lista_CatMunicipioFiltrados" [value]="municipio.iCveMunicipio">
+              {{ municipio.cDescMunicipio }}
+            </mat-option>
+            <mat-option *ngIf="lista_CatMunicipioFiltrados.length === 0" disabled>
+              {{ formularioBusqueda.get('iCveEntidadFederativa')?.value ? 'Cargando...' : 'Seleccione estado' }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>Nombre(s)</mat-label>
+          <input matInput formControlName="cNombre" placeholder="Buscar por nombre" autocomplete="off">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>Primer Apellido</mat-label>
+          <input matInput formControlName="cPrimerApellido" placeholder="Buscar" autocomplete="off">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>CURP</mat-label>
+          <input matInput formControlName="cCURP" placeholder="18 caracteres" maxlength="18"
+            (keypress)="soloLetrasNumeros($event)" autocomplete="off">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>Cultivo</mat-label>
+          <mat-select formControlName="iCveCultivoFiltro">
+            <mat-option [value]="null">Todos</mat-option>
+            <mat-option *ngFor="let cultivo of lista_CultivosCompleto" [value]="cultivo.iCveCultivoSistema">
+              {{ cultivo.cDescCultivoSistema }}
+            </mat-option>
+            <mat-option *ngIf="lista_CultivosCompleto.length === 0" disabled>Cargando cultivos...</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>Estatus Asignación</mat-label>
+          <mat-select formControlName="iCveEstatusAsignacionFiltro">
+            <mat-option [value]="null">Todos</mat-option>
+            <mat-option [value]="1">Inicial</mat-option>
+            <mat-option [value]="2">En Proceso</mat-option>
+            <mat-option [value]="3">Concluido</mat-option>
+            <mat-option [value]="4">Cancelado</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <div class="filter-search-actions filter-action-btn">
+          <button type="button" mat-stroked-button (click)="limpiarFormulario()">
+            <mat-icon>clear_all</mat-icon>
+            Limpiar
+          </button>
+          <button type="button" mat-raised-button color="primary" (click)="loadData()" [disabled]="loading">
+            <mat-icon>search</mat-icon>
+            Buscar
+          </button>
+        </div>
+
+      </div>
+    </form>
+
+  </mat-card>
+
+  <div style="position:relative;">
+ 
+    
+    <!-- KPIs por estatus -->
+    <div class="kpi-section kpi-mini">
+      <div class="kpi-card-mini kpi-inicial">
+        <mat-icon class="kpi-icon-mini">fiber_new</mat-icon>
+        <div class="kpi-content-mini">
+          <div class="kpi-label-mini">Inicial</div>
+          <div class="kpi-value-mini">{{ contadorInicial }}</div>
+        </div>
+      </div>
+      <div class="kpi-card-mini kpi-proceso">
+        <mat-icon class="kpi-icon-mini">autorenew</mat-icon>
+        <div class="kpi-content-mini">
+          <div class="kpi-label-mini">En Proceso</div>
+          <div class="kpi-value-mini">{{ contadorEnProceso }}</div>
+        </div>
+      </div>
+      <div class="kpi-card-mini kpi-concluido">
+        <mat-icon class="kpi-icon-mini">check_circle</mat-icon>
+        <div class="kpi-content-mini">
+          <div class="kpi-label-mini">Concluido</div>
+          <div class="kpi-value-mini">{{ contadorConcluido }}</div>
+        </div>
+      </div>
+      <div class="kpi-card-mini kpi-cancelado">
+        <mat-icon class="kpi-icon-mini">block</mat-icon>
+        <div class="kpi-content-mini">
+          <div class="kpi-label-mini">Cancelado</div>
+          <div class="kpi-value-mini">{{ contadorCancelado }}</div>
+        </div>
+      </div>
+    </div>
+    
+    <div *ngIf="loading" class="overlay-loading">
+      <div class="overlay-content">
+        <mat-progress-spinner diameter="48" mode="indeterminate" color="accent"></mat-progress-spinner>
+        <div class="overlay-text">Cargando resumen...</div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Historial de Asignaciones -->
+  <mat-card class="history-card" *ngIf="instrumentosAsignadosPorFecha.length > 0">
+    <mat-card-content>
+      <div class="kpi-detail">
+        <h4>
+          <mat-icon>calendar_today</mat-icon>
+          Historial de Asignaciones
+        </h4>
+        <div class="fecha-list">
+          <mat-expansion-panel *ngFor="let grupo of instrumentosAsignadosPorFecha" class="fecha-panel">
+            <mat-expansion-panel-header>
+              <mat-panel-title>
+                <mat-icon class="fecha-icon">event</mat-icon>
+                {{grupo.fecha | date:'dd/MM/yyyy'}}
+                <span class="badge-count">{{grupo.cantidad}}</span>
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            <div class="productores-list">
+              <div *ngFor="let productor of grupo.productores; let i = index" class="productor-item">
+                <mat-icon class="productor-icon">person</mat-icon>
+                <span>{{i + 1}}. {{productor}}</span>
+              </div>
+            </div>
+          </mat-expansion-panel>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="table-section">
+    <mat-card-content>
+      <div class="table-responsive">
+        <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8">
+
+          <ng-container matColumnDef="iCveProductor">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>ID Productor</th>
+            <td mat-cell *matCellDef="let row">{{row.iCveProductor}}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="cCURP">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>CURP</th>
+            <td mat-cell *matCellDef="let row">{{row.cCURP}}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="cPrimerApellido">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Primer Apellido</th>
+            <td mat-cell *matCellDef="let row">{{row.cPrimerApellido || 'N/A'}}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="cSegundoApellido">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Segundo Apellido</th>
+            <td mat-cell *matCellDef="let row">{{row.cSegundoApellido || 'N/A'}}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="cNombre">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Nombre</th>
+            <td mat-cell *matCellDef="let row">{{row.cNombre || 'N/A'}}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="ubicacion">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Ubicación</th>
+            <td mat-cell *matCellDef="let row">
+              <div class="location-info">
+                <mat-icon class="location-icon">location_on</mat-icon>
+                <span>{{row.cDescMunicipio || 'N/A'}}, {{row.cDescEntidadFederativa || 'N/A'}}</span>
+              </div>
+              <div class="small-text">{{row.cLocalidad_Comunidad || 'N/A'}}</div>
+            </td>
+          </ng-container>
+
+          <!-- Cultivo del Predio Column -->
+          <ng-container matColumnDef="cultivo">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Cultivo</th>
+            <td mat-cell *matCellDef="let row">
+              <div *ngIf="row.bSinPredio === 1" style="color: red; font-weight: bold;">
+                <mat-icon style="vertical-align: middle; font-size: 18px;">warning</mat-icon>
+                SIN PREDIO
+              </div>
+               <div *ngIf="row.bSinPredio === 0" style="display: flex; align-items: center; gap: 8px;">
+               <img [src]="getCultivoIcon(row.cCultivoSistemaPredio)" 
+                 alt="Icono cultivo" 
+                 style="width: 24px; height: 24px; object-fit: contain;"
+                 onerror="this.src='assets/icons/cultivos/default.svg'">
+               <span style="font-weight: 500;">{{row.cDescCultivoSistemaPredio || row.cCultivoSistemaPredio || 'N/A'}}</span>
+                </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="cAsignadoEnCiclo">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Asignación</th>
+            <td mat-cell *matCellDef="let row" class="text-nowrap">
+              <span [ngClass]="{
+                'badge-active': row.iCveCatEstatusAsignacion === 1 || row.iCveCatEstatusAsignacion === 2,
+                'badge-completed': row.iCveCatEstatusAsignacion === 3,
+                'badge-inactive': !row.iCveCatEstatusAsignacion || row.iCveCatEstatusAsignacion === 0,
+                'badge-canceled': row.iCveCatEstatusAsignacion === 4
+              }">
+                {{row.cAsignadoEnCiclo || 'Sin Asignar'}}
+              </span>
+            </td>
+          </ng-container>
+
+          <!-- Actions Column -->
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef class="actions-header">Acciones</th>
+            <td mat-cell *matCellDef="let row" class="actions-cell">
+              <div class="action-buttons-container">
+                <!-- Botón de Asignar (Solo si no tiene asignación). Oculto si periodo inactivo salvo roles 0/6 -->
+                <button mat-mini-fab *ngIf="(!row.iCveCatEstatusAsignacion || row.iCveCatEstatusAsignacion === 0) && (selectedPeriodoObject?.bActivo || usuarioRol === 0 || usuarioRol === 6) && puedeSeguirAsignando()" 
+                  (click)="openAssignmentDialog(row)"
+                  class="assign-btn" [disabled]="PermisosEdicion===false"
+                  matTooltip="Asignar a instrumento"
+                  aria-label="Asignar productor">
+                  <mat-icon>person_add</mat-icon>
+                </button>
+                <!-- Si no puede asignar por límite, mostrar tooltip informativo (solo para técnicos) -->
+                <button mat-mini-fab *ngIf="(!row.iCveCatEstatusAsignacion || row.iCveCatEstatusAsignacion === 0) && (selectedPeriodoObject?.bActivo || usuarioRol === 0 || usuarioRol === 6) && !puedeSeguirAsignando() && usuarioRol !== 0 && usuarioRol !== 6"
+                  class="assign-btn disabled"
+                  matTooltip="Límite de asignaciones alcanzado"
+                  aria-label="Asignar productor"
+                  (click)="mostrarAlertaLimite()">
+                  <mat-icon>person_add</mat-icon>
+                </button>
+              </div>
+            </td>
+          </ng-container>
+
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      </div>
+
+      <mat-paginator [pageSizeOptions]="[5, 10, 20, 50]" showFirstLastButtons></mat-paginator>
+
+      <div *ngIf="loading" class="text-center mt-3">
+        <mat-spinner diameter="40"></mat-spinner>
+        <p>Cargando datos...</p>
+      </div>
+
+      <div *ngIf="!loading && dataSource.data.length === 0" class="text-center mt-3">
+        <p>No se encontraron productores</p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

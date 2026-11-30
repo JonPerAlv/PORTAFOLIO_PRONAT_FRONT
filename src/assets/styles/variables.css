@@ -1,0 +1,92 @@
+/**
+ * ============================================================================
+ * VARIABLES CSS - COLORES Y CONFIGURACIÓN GENERAL
+ * ============================================================================
+ */
+
+:root {
+    /* Colores Primarios - Gobierno de México */
+    --color-guinda-primary: #611232;
+    --color-guinda-dark: #400C21;
+    --color-guinda-light: #956176;
+    --color-guinda-lighter: #CAB0BA;
+    --color-guinda-lightest: #BFAEB5;
+
+    /* Colores Secundarios */
+    --color-dorado: #CBB291;
+    --color-dorado-dark: #433B30;
+    --color-dorado-light: #dbd5b3;
+    --color-beige: #f5f5dc;
+    --color-beige-light: #FFF9ED;
+
+    /* Colores PRONAT */
+    --color-verde-institucional: #5F796F;
+    --color-verde-light: #DBE1DF;
+    --color-verde-dark: #245e41;
+
+    /* Colores Neutros */
+    --color-blanco: #ffffff;
+    --color-gris-100: #f8f9fa;
+    --color-gris-200: #e9ecef;
+    --color-gris-300: #dee2e6;
+    --color-gris-400: #ced4da;
+    --color-gris-500: #adb5bd;
+    --color-gris-600: #6c757d;
+    --color-gris-700: #495057;
+    --color-gris-800: #343a40;
+    --color-gris-900: #212529;
+    --color-negro: #000000;
+
+    /* Colores de Estado */
+    --color-exito: #28a745;
+    --color-advertencia: #ffc107;
+    --color-error: #dc3545;
+    --color-info: #17a2b8;
+
+    /* Tipografía */
+    --font-family-primary: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-family-secondary: Arial, sans-serif;
+
+    /* Tamaños de Fuente */
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 1.875rem;
+
+    /* Pesos de Fuente */
+    --font-weight-light: 300;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    /* Espaciado */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+
+    /* Bordes */
+    --border-radius-sm: 0.25rem;
+    --border-radius-md: 0.5rem;
+    --border-radius-lg: 0.75rem;
+    --border-radius-full: 9999px;
+
+    /* Sombras */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+    /* Transiciones */
+    --transition-fast: 150ms ease;
+    --transition-base: 250ms ease;
+
+    /* Z-index */
+    --z-dropdown: 1000;
+    --z-fixed: 1030;
+    --z-modal: 1050;
+}

@@ -1,0 +1,14 @@
+/* Cambia el fondo del mat-list-option seleccionado a beige */
+::ng-deep .mat-list-option.mat-selected:not(.mat-list-option-disabled),
+::ng-deep .mat-list-option.cdk-focused:not(.mat-list-option-disabled),
+::ng-deep .mat-list-option.cdk-program-focused:not(.mat-list-option-disabled),
+::ng-deep .mat-list-option:active:not(.mat-list-option-disabled),
+::ng-deep .mat-list-option:hover:not(.mat-list-option-disabled) {
+  background: #f5f5dc !important; /* beige */
+  color: #3e3ee1 !important;
+}
+
+/* Opcional: mejora contraste del texto seleccionado */
+::ng-deep .mat-list-option.mat-selected .mat-line {
+  color: #9d3636 !important;
+}

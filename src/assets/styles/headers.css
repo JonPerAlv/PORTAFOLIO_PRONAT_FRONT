@@ -1,0 +1,407 @@
+/**
+ * HEADERS GLOBALES - PRONAT/SADER
+ * Headers de página reutilizables con diseño institucional
+ * Colores: Guinda (#621132), Dorado (#978969), Verde (#3E7E3E)
+ */
+
+/* ===== PAGE HEADER - Principal ===== */
+.page-header {
+  background: linear-gradient(135deg, #621132 0%, #8B1538 100%);
+  padding: 1.5rem 2rem;
+  margin: -24px -24px 2rem -24px;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 4px 12px rgba(98, 17, 50, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.page-header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 250px;
+  height: 250px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.page-header h1,
+.page-header h2 {
+  font-size: 24px;
+  font-weight: 600;
+  color: white;
+  margin: 0 0 4px 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  letter-spacing: 0.3px;
+  line-height: 1.3;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Ícono de cultivo en títulos */
+.cultivo-icon-title {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: 0.95;
+}
+
+.page-header.compact .cultivo-icon-title {
+  width: 28px;
+  height: 28px;
+}
+
+.page-header .subtitle {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+  margin: 0;
+  font-weight: 300;
+  line-height: 1.4;
+}
+
+/* ===== PAGE HEADER - Compacto ===== */
+.page-header.compact {
+  padding: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.page-header.compact h1,
+.page-header.compact h2 {
+  font-size: 20px;
+  margin-bottom: 0;
+}
+
+.page-header.compact .subtitle {
+  font-size: 13px;
+}
+
+/* ===== HEADER CONTENT - Layout Flex ===== */
+.page-header .header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.page-header .header-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.page-header .header-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.page-header .header-actions button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ===== SECTION HEADER - Secciones de Formulario ===== */
+.section-header {
+  background: linear-gradient(90deg, #978969 0%, #b8a87c 100%);
+  padding: 0.875rem 1.25rem;
+  margin: -16px -16px 1rem -16px;
+  border-bottom: 3px solid #621132;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.section-header .section-icon {
+  color: white;
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+}
+
+.section-header mat-card-title {
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+  padding: 0;
+  letter-spacing: 0.3px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== SECTION HEADER ALT - Secciones con texto negro e icono derecha ===== */
+.section-header-alt {
+  background: linear-gradient(90deg, #978969 0%, #b8a87c 100%);
+  padding: 1rem 1.5rem;
+  margin: -16px -16px 1rem -16px;
+  border-bottom: 3px solid #621132;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 56px;
+}
+
+.section-header-alt mat-card-title {
+  color: #2c3e50;
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0;
+  padding: 0;
+  letter-spacing: 0.3px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  line-height: 1.4;
+}
+
+.section-icon-right {
+  color: #621132;
+  font-size: 26px;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+.section-header-alt:hover .section-icon-right {
+  transform: scale(1.1);
+}
+
+/* ===== MODULE HEADER - Separadores de Módulos ===== */
+.module-header {
+  background: linear-gradient(135deg, #621132 0%, #7d1540 100%);
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 8px rgba(98, 17, 50, 0.12);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-left: 4px solid #978969;
+}
+
+.module-header mat-icon {
+  color: #978969;
+  font-size: 28px;
+  width: 28px;
+  height: 28px;
+}
+
+.module-header h3 {
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+  flex: 1;
+  letter-spacing: 0.3px;
+}
+
+.module-header .badge {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ===== BREADCRUMB HEADER - Con navegación ===== */
+.breadcrumb-header {
+  background: white;
+  padding: 1rem 1.5rem;
+  border-bottom: 2px solid #621132;
+  margin: -24px -24px 1.5rem -24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.breadcrumb-header .breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.breadcrumb-header .breadcrumb-item {
+  color: #666;
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.breadcrumb-header .breadcrumb-item:hover {
+  color: #621132;
+}
+
+.breadcrumb-header .breadcrumb-separator {
+  color: #ccc;
+  margin: 0 0.25rem;
+}
+
+.breadcrumb-header .breadcrumb-current {
+  color: #621132;
+  font-weight: 600;
+}
+
+.breadcrumb-header .actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .page-header {
+    padding: 1.25rem 1.5rem;
+    margin: -16px -16px 1.5rem -16px;
+  }
+
+  .page-header h1,
+  .page-header h2 {
+    font-size: 20px;
+  }
+
+  .page-header .subtitle {
+    font-size: 13px;
+  }
+
+  .page-header::before {
+    width: 180px;
+    height: 180px;
+  }
+
+  .section-header {
+    padding: 0.75rem 1rem;
+    margin: -12px -12px 1rem -12px;
+  }
+
+  .section-header mat-card-title {
+    font-size: 15px;
+  }
+
+  .section-header .section-icon {
+    font-size: 22px;
+    width: 22px;
+    height: 22px;
+  }
+
+  .module-header {
+    padding: 0.875rem 1.25rem;
+  }
+
+  .module-header h3 {
+    font-size: 16px;
+  }
+
+  .module-header mat-icon {
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+  }
+
+  .breadcrumb-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0.875rem 1rem;
+  }
+
+  .breadcrumb-header .actions {
+    width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .page-header {
+    padding: 1rem 1rem;
+    margin: -12px -12px 1.25rem -12px;
+  }
+
+  .page-header h1,
+  .page-header h2 {
+    font-size: 18px;
+  }
+
+  .page-header .subtitle {
+    font-size: 12px;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+
+  .section-header mat-card-title {
+    font-size: 14px;
+  }
+
+  .module-header {
+    padding: 0.75rem 1rem;
+    flex-wrap: wrap;
+  }
+
+  .module-header h3 {
+    font-size: 15px;
+    width: 100%;
+  }
+
+  .module-header .badge {
+    margin-left: auto;
+  }
+}
+
+/* ===== VARIANTES DE COLOR ===== */
+.page-header.verde {
+  background: linear-gradient(135deg, #3E7E3E 0%, #4a9a4a 100%);
+}
+
+.page-header.dorado {
+  background: linear-gradient(135deg, #978969 0%, #b8a87c 100%);
+}
+
+.module-header.verde {
+  background: linear-gradient(135deg, #3E7E3E 0%, #4a9a4a 100%);
+  border-left-color: #978969;
+}
+
+.module-header.dorado {
+  background: linear-gradient(135deg, #978969 0%, #b8a87c 100%);
+  border-left-color: #621132;
+}
+
+/* ===== ESTADOS ESPECIALES ===== */
+.page-header.with-icon {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-align: left;
+}
+
+.page-header.with-icon mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.page-header.with-icon .header-content {
+  flex: 1;
+}
+
+@media (max-width: 576px) {
+  .page-header.with-icon mat-icon {
+    font-size: 36px;
+    width: 36px;
+    height: 36px;
+  }
+}

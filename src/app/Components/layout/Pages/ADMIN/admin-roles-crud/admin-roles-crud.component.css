@@ -1,0 +1,35 @@
+::ng-deep .permisos-modal {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+::ng-deep .permisos-modal .table {
+  margin-bottom: 0;
+}
+
+::ng-deep .permisos-modal .table thead th {
+  font-weight: 600;
+  font-size: 12px;
+  text-align: center;
+  vertical-align: middle;
+  background-color: #f8f9fa;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+::ng-deep .permisos-modal .table tbody td {
+  font-size: 12px;
+  vertical-align: middle;
+  text-align: center;
+  padding: 8px 4px;
+}
+
+::ng-deep .permisos-modal .table tbody td:first-child,
+::ng-deep .permisos-modal .table tbody td:nth-child(2) {
+  text-align: left;
+}
+
+::ng-deep .permisos-modal .material-icons {
+  font-size: 18px;
+  vertical-align: middle;
+}

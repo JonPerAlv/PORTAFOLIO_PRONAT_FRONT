@@ -1,0 +1,409 @@
+<div class="map-container">
+  <div id="map-cuadrante"></div>
+
+  <!-- Botón flotante para cerrar controles, arriba a la izquierda del panel -->
+  <div *ngIf="showFloatingControls" style="position:absolute;top:30px;left:30px;z-index:1099;min-width:220px;max-width:360px;background:rgba(255,255,255,0.95);box-shadow:0 2px 8px rgba(0,0,0,0.18);border-radius:10px;padding:10px 12px;">
+    <button mat-mini-fab color="warn" style="position:absolute;top:-22px;left:-22px;z-index:1101;" (click)="showFloatingControls = false">
+      <mat-icon>close</mat-icon>
+    </button>
+    <div class="coordinates-display" style="font-size:13px;margin-bottom:6px;">
+      <mat-icon style="font-size:18px;vertical-align:middle;">location_on</mat-icon>
+      <span>{{ coordinatesText }}</span>
+    </div>
+
+    <!-- Busqueda SIEMPRE visible -->
+    <div class="search-container">
+      <mat-form-field appearance="outline" class="search-field" style="width:100%;">
+        <mat-label>Buscar dirección en México</mat-label>
+        <input matInput [(ngModel)]="searchQuery" (keyup.enter)="buscarUbicacion()"
+          placeholder="Ej. Av. Reforma 222, CDMX">
+        <button mat-icon-button matSuffix (click)="buscarUbicacion()" [disabled]="isSearching || !searchQuery.trim()"
+          matTooltip="Buscar ubicación">
+          <mat-icon>search</mat-icon>
+        </button>
+      </mat-form-field>
+
+      <div *ngIf="isSearching" class="search-loading">
+        <mat-spinner diameter="20"></mat-spinner>
+        <span>Buscando ubicación...</span>
+      </div>
+    </div>
+
+    <div class="action-buttons" style="display:flex;gap:6px;margin-bottom:6px;">
+      <button mat-raised-button color="primary" (click)="searchInArea()" [disabled]="isSearching" style="flex:1;min-width:0;">
+        <mat-icon>search</mat-icon>
+        Buscar en área
+      </button>
+      <button mat-stroked-button color="primary" (click)="resetMapView()" [disabled]="isSearching" style="flex:1;min-width:0;">
+        <mat-icon>refresh</mat-icon>
+        Reiniciar
+      </button>
+    </div>
+
+    <!-- Panel de información de centro/zoom/totales SIEMPRE visible -->
+    <div class="stats-preview" *ngIf="totalProductores > 0 || totalECAS > 0">
+      <!-- Productores -->
+      <div class="stat-item">
+        <div class="stat-icon productor-icon">
+          <mat-icon>person</mat-icon>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Productores</span>
+          <span class="stat-value">{{ totalProductores }}</span>
+          <div class="gender-stats">
+            <span class="gender-stat male">
+              <mat-icon>male</mat-icon> {{ totalProductoresHombres }}
+            </span>
+            <span class="gender-stat female">
+              <mat-icon>female</mat-icon> {{ totalProductoresMujeres }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ECAs -->
+      <div class="stat-item">
+        <div class="stat-icon eca-icon">
+          <mat-icon>business</mat-icon>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">ECAs</span>
+          <span class="stat-value">{{ totalECAS }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botón flotante para abrir controles, solo si están ocultos -->
+  <button *ngIf="!showFloatingControls" mat-mini-fab color="primary" class="toggle-floating-controls-btn" style="position:absolute;top:12px;left:12px;z-index:1100;"
+    (click)="showFloatingControls = true">
+    <mat-icon>search</mat-icon>
+  </button>
+</div>
+
+<div class="data-container">
+  <div class="data-section" *ngIf="listaProductores.length > 0">
+    <div class="section-header">
+      <h2>
+        <mat-icon>people</mat-icon>
+        Productores ({{ filteredProductores.length }})
+      </h2>
+      <button mat-mini-fab color="primary" (click)="downloadProductoresCSV()" [disabled]="!filteredProductores.length"
+        matTooltip="Descargar Productores CSV">
+        <mat-icon>download</mat-icon>
+      </button>
+    </div>
+    
+    <!-- Filters - Grid Layout -->
+    <div class="filter-grid">
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label>Sexo</mat-label>
+        <mat-select multiple [(ngModel)]="filtroSexoProductor">
+          <mat-option value="Hombre">Hombre</mat-option>
+          <mat-option value="Mujer">Mujer</mat-option>
+        </mat-select>
+      </mat-form-field>
+      
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label>Categoría</mat-label>
+        <mat-select multiple [(ngModel)]="filtroCategoriaProductor">
+          <mat-option *ngFor="let cat of categoriasProductor" [value]="cat">{{ cat }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+      
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label>Cultivo</mat-label>
+        <mat-select multiple [(ngModel)]="filtroCultivoProductor">
+          <mat-option *ngFor="let cul of cultivosProductor" [value]="cul">{{ cul }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+      
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label>Buscar CURP</mat-label>
+        <input matInput [(ngModel)]="filtroCurpProductor" placeholder="CURP">
+      </mat-form-field>
+      
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label>Entidad Federativa</mat-label>
+        <mat-select multiple [(ngModel)]="filtroEntidadProductor" (selectionChange)="updateMunicipiosProductor()">
+          <mat-option *ngFor="let ent of entidadesFederativas" [value]="ent">{{ ent }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+      
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label>Municipio</mat-label>
+        <mat-select multiple [(ngModel)]="filtroMunicipioProductor">
+          <mat-option *ngFor="let mun of municipiosProductor" [value]="mun">{{ mun }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+      
+      <!-- Botones de filtrar -->
+      <div class="filter-buttons">
+        <button mat-raised-button color="primary" (click)="aplicarFiltrosProductor()" [disabled]="isFiltering">
+          <mat-icon>filter_alt</mat-icon> Aplicar Filtros
+        </button>
+        <button mat-stroked-button (click)="limpiarFiltrosProductor()" [disabled]="isFiltering">
+          <mat-icon>clear</mat-icon> Limpiar Filtros
+        </button>
+      </div>
+    </div>
+    
+    <!-- Indicador de progreso -->
+    <div *ngIf="isFiltering" class="filter-progress">
+      <mat-progress-bar [mode]="filterProgress > 0 ? 'determinate' : 'indeterminate'" [value]="filterProgress"></mat-progress-bar>
+      <span>Filtrando datos de productores... puede tardar unos segundos</span>
+      <span *ngIf="filterProgress > 0">{{ filterProgress }}% completado</span>
+    </div>
+    
+    <!-- Mensaje de advertencia -->
+    <div *ngIf="!isFiltering && filterWarning" class="filter-message warning">
+      <mat-icon>warning</mat-icon>
+      <span>{{ filterWarning }}</span>
+    </div>
+    
+    <!-- Mensaje de error -->
+    <div *ngIf="!isFiltering && filterError" class="filter-message error">
+      <mat-icon>error</mat-icon>
+      <span>{{ filterError }}</span>
+    </div>
+    
+    <mat-paginator [length]="filteredProductores.length" [pageSize]="pageSizeProd" [pageIndex]="pageIndexProd"
+      [pageSizeOptions]="[10, 25, 50, 100]" (page)="onPageChangeProd($event)">
+    </mat-paginator>
+    
+    <div class="table-container">
+      <!-- Buscador Productores -->
+      <div style="display:flex; align-items:center; gap:8px; margin: 6px 0 10px 0;">
+        <mat-form-field appearance="outline" style="flex:1;">
+          <mat-label>Buscar en tabla de productores</mat-label>
+          <input matInput [(ngModel)]="filtroTextoProductor" (keyup.enter)="aplicarFiltrosProductor()" placeholder="Escribe y presiona Enter">
+          <button *ngIf="filtroTextoProductor" mat-icon-button matSuffix (click)="filtroTextoProductor=''; aplicarFiltrosProductor()" matTooltip="Limpiar texto">
+            <mat-icon>clear</mat-icon>
+          </button>
+        </mat-form-field>
+        <button mat-stroked-button (click)="aplicarFiltrosProductor()" [disabled]="isFiltering">
+          <mat-icon>search</mat-icon>
+          Buscar
+        </button>
+      </div>
+
+      <!-- Tabla Productores -->
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Entidad Federativa</th>
+            <th>Municipio</th>
+            <th>Productor</th>
+            <th>Sexo</th>
+            <th>Categoría</th>
+            <th>Cultivo</th>
+            <th>Latitud</th>
+            <th>Longitud</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let prod of pagedFilteredProductores">
+            <td>{{ prod.cDescEntidadFederativa || 'N/D' }}</td>
+            <td>{{ prod.cDescMunicipio || 'N/D' }}</td>
+            <td>
+              {{ prod.cCURP || 'N/D' }}
+<!-- {{ prod.cPrimerApellido }} {{ prod.cSegundoApellido }} {{ prod.cNombre }} -->
+
+            </td>
+            <td>
+              <span class="gender-badge" [class.male]="prod.cSexo === 'Hombre'" [class.female]="prod.cSexo === 'Mujer'">
+                {{ prod.cSexo || 'N/D' }}
+              </span>
+            </td>
+            <td>{{ prod.cDescCategoriaCultivo || 'N/D' }}</td>
+            <td>{{ prod.cDescCultivoSistema || 'N/D' }}</td>
+            <td title="Latitud completa: {{ prod.flatitud }}">{{ prod.flatitud | number:'1.8-8' }}</td>
+            <td title="Longitud completa: {{ prod.flongitud }}">{{ prod.flongitud | number:'1.8-8' }}</td>
+            <td>
+              <button mat-icon-button color="accent" (click)="centrarEnProductor(prod)" matTooltip="Ver en mapa">
+                <mat-icon>my_location</mat-icon>
+              </button>
+              <button mat-icon-button color="primary" (click)="verDetalleProductor(prod)" matTooltip="Ver detalle del productor">
+                <mat-icon>visibility</mat-icon>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="data-section" *ngIf="listaECAS.length > 0">
+    <div class="section-header">
+      <h2>
+        <mat-icon>business</mat-icon>
+        ECAs ({{ filteredECAS.length }})
+      </h2>
+      <button mat-mini-fab color="primary" (click)="downloadECASCSV()" [disabled]="!filteredECAS.length"
+        matTooltip="Descargar ECAs CSV">
+        <mat-icon>download</mat-icon>
+      </button>
+    </div>
+    
+    <!-- Filters - Grid Layout -->
+    <div class="filter-grid">
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label>Categoría</mat-label>
+        <mat-select multiple [(ngModel)]="filtroCategoriaECA">
+          <mat-option *ngFor="let cat of categoriasECA" [value]="cat">{{ cat }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+      
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label>Cultivo</mat-label>
+        <mat-select multiple [(ngModel)]="filtroCultivoECA">
+          <mat-option *ngFor="let cul of cultivosECA" [value]="cul">{{ cul }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+      
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label>Entidad Federativa</mat-label>
+        <mat-select multiple [(ngModel)]="filtroEntidadECA" (selectionChange)="updateMunicipiosECA()">
+          <mat-option *ngFor="let ent of entidadesFederativas" [value]="ent">{{ ent }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+      
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label>Municipio</mat-label>
+        <mat-select multiple [(ngModel)]="filtroMunicipioECA">
+          <mat-option *ngFor="let mun of municipiosECA" [value]="mun">{{ mun }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+      
+      <!-- Botones de filtrar para ECAs -->
+      <div class="filter-buttons">
+        <button mat-raised-button color="primary" (click)="aplicarFiltrosECA()" [disabled]="isFilteringECA">
+          <mat-icon>filter_alt</mat-icon> Aplicar Filtros
+        </button>
+        <button mat-stroked-button (click)="limpiarFiltrosECA()" [disabled]="isFilteringECA">
+          <mat-icon>clear</mat-icon> Limpiar Filtros
+        </button>
+      </div>
+    </div>
+    
+    <!-- Indicador de progreso ECAs -->
+    <div *ngIf="isFilteringECA" class="filter-progress">
+      <mat-progress-bar [mode]="filterProgress > 0 ? 'determinate' : 'indeterminate'" [value]="filterProgress"></mat-progress-bar>
+      <span>Filtrando ECAs... por favor espere</span>
+      <span *ngIf="filterProgress > 0">{{ filterProgress }}% completado</span>
+    </div>
+    
+    <!-- Mensaje informativo para ECAs -->
+    <div *ngIf="!isFilteringECA && filterWarning" class="filter-message warning">
+      <mat-icon>info</mat-icon>
+      <span>{{ filterWarning }}</span>
+    </div>
+    
+    <!-- Mensaje de error ECAs -->
+    <div *ngIf="!isFilteringECA && filterError" class="filter-message error">
+      <mat-icon>error</mat-icon>
+      <span>{{ filterError }}</span>
+    </div>
+    
+    <mat-paginator [length]="filteredECAS.length" [pageSize]="pageSizeEca" [pageIndex]="pageIndexEca"
+      [pageSizeOptions]="[10, 25, 50, 100]" (page)="onPageChangeEca($event)">
+    </mat-paginator>
+
+    <div class="table-container">
+      <!-- Buscador ECAs -->
+      <div style="display:flex; align-items:center; gap:8px; margin: 6px 0 10px 0;">
+        <mat-form-field appearance="outline" style="flex:1;">
+          <mat-label>Buscar en tabla de ECAs</mat-label>
+          <input matInput [(ngModel)]="filtroTextoECA" (keyup.enter)="aplicarFiltrosECA()" placeholder="Escribe y presiona Enter">
+          <button *ngIf="filtroTextoECA" mat-icon-button matSuffix (click)="filtroTextoECA=''; aplicarFiltrosECA()" matTooltip="Limpiar texto">
+            <mat-icon>clear</mat-icon>
+          </button>
+        </mat-form-field>
+        <button mat-stroked-button (click)="aplicarFiltrosECA()" [disabled]="isFilteringECA">
+          <mat-icon>search</mat-icon>
+          Buscar
+        </button>
+      </div>
+
+      <!-- Tabla ECAS -->
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Entidad Federativa</th>
+            <th>Municipio</th>
+            <th>Clave ECA</th>
+            <th>Nombre</th>
+            <th>Categoría</th>
+            <th>Cultivo</th>
+            <th>Latitud</th>
+            <th>Longitud</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let eca of pagedFilteredECAS">
+            <td>{{ eca.cDescEntidadFederativa || 'N/D' }}</td>
+            <td>{{ eca.cDescMunicipio || 'N/D' }}</td>
+            <td>{{ eca.cCveECA_SADER || 'N/D' }}</td>
+            <td>{{ eca.cNombreECA || 'N/D' }}</td>
+            <td>{{ eca.cDescCategoriaCultivo || 'N/D' }}</td>
+            <td>{{ eca.cDescCultivoSistema || 'N/D' }}</td>
+            <td title="Latitud completa: {{ eca.flatitud }}">{{ eca.flatitud | number:'1.8-8' }}</td>
+            <td title="Longitud completa: {{ eca.flongitud }}">{{ eca.flongitud | number:'1.8-8' }}</td>
+            <td>
+              <button mat-icon-button color="accent" (click)="centrarEnECA(eca)" matTooltip="Ver en mapa">
+                <mat-icon>my_location</mat-icon>
+              </button>
+           
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="loading-overlay" *ngIf="isSearching">
+  <div class="loading-content">
+    <mat-progress-spinner diameter="60" mode="determinate" [value]="loadingProgress"></mat-progress-spinner>
+    <h3>{{ loadingMessage }}</h3>
+    <div class="progress-details">
+      <p *ngIf="loadingProgress < 50">Obteniendo datos del servidor...</p>
+      <p *ngIf="loadingProgress >= 50 && loadingProgress < 80">Procesando información...</p>
+      <p *ngIf="loadingProgress >= 80">Renderizando en el mapa...</p>
+      <p class="progress-value">{{ loadingProgress }}% completado</p>
+    </div>
+    <div class="counters" *ngIf="listaProductores.length > 0 || listaECAS.length > 0">
+      <div class="counter-item" *ngIf="listaProductores.length > 0">
+        <mat-icon>person</mat-icon>
+        <span>{{ listaProductores.length }} productores</span>
+      </div>
+      <div class="counter-item" *ngIf="listaECAS.length > 0">
+        <mat-icon>business</mat-icon>
+        <span>{{ listaECAS.length }} ECAs</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Overlay de filtrado de productores -->
+<div class="loading-overlay" *ngIf="showFilterOverlay">
+  <div class="loading-content">
+    <mat-progress-spinner diameter="60" [mode]="filterProgress >= 20 ? 'determinate' : 'indeterminate'" [value]="filterProgress"></mat-progress-spinner>
+  <h3>{{ filterOverlayTitle }}</h3>
+    <div class="progress-details">
+      <p *ngIf="filterProgress === 0">Preparando filtros...</p>
+      <p *ngIf="filterProgress > 0 && filterProgress < 100">Procesando datos... puede tardar unos segundos</p>
+      <p *ngIf="filterProgress > 0" class="progress-value">{{ filterProgress }}% completado</p>
+    </div>
+    <div class="counters" *ngIf="listaProductores.length > 0">
+      <div class="counter-item">
+        <mat-icon>person</mat-icon>
+        <span>{{ listaProductores.length }} productores en área</span>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Fondo para bloquear interacción -->
+</div>

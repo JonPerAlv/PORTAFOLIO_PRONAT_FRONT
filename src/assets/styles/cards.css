@@ -1,0 +1,287 @@
+/**
+ * ============================================================================
+ * ESTILOS GLOBALES PARA CARDS Y CONTENEDORES - OPTIMIZADO
+ * ============================================================================
+ * Estilos reutilizables para tarjetas, stats cards, chart cards, etc.
+ */
+
+/* ===== STATS CARDS (KPI CARDS) ===== */
+.stats-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stats-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+.stats-card .icon,
+.stats-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 1rem;
+  color: white;
+  background: var(--color-guinda-primary);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.stats-icon mat-icon,
+.stats-card .icon mat-icon {
+  font-size: 28px;
+  width: 28px;
+  height: 28px;
+}
+
+.stats-content {
+  flex: 1;
+}
+
+.stats-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-gris-700);
+  text-transform: uppercase;
+  margin: 0 0 4px 0;
+}
+
+.stats-value,
+.stat-value {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--color-gris-900);
+  margin: 0;
+}
+
+.stats-description,
+.stat-label {
+  font-size: 12px;
+  color: var(--color-gris-600);
+  margin: 4px 0 0 0;
+}
+
+/* Stats card con border lateral */
+.stat-card {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  border-radius: 12px;
+  border-left: 5px solid;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+}
+
+.stat-icon {
+  margin-right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  color: white;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Colores de fondo para iconos */
+.bg-blue { background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%); }
+.bg-green { background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%); }
+.bg-red { background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%); }
+.bg-purple { background: linear-gradient(135deg, #9c27b0 0%, #7b1fa2 100%); }
+.bg-orange { background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%); }
+.bg-teal { background: linear-gradient(135deg, #009688 0%, #00796b 100%); }
+
+/* Colores de borde */
+.border-blue { border-color: #2196f3; }
+.border-green { border-color: #4caf50; }
+.border-red { border-color: #f44336; }
+.border-purple { border-color: #9c27b0; }
+.border-orange { border-color: #ff9800; }
+.border-teal { border-color: #009688; }
+
+/* ===== CHART CARDS ===== */
+.chart-card,
+.chart-card-exec {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  height: 100%;
+  min-height: 400px;
+}
+
+.chart-header {
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chart-header h5 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-gris-900);
+  margin: 0;
+}
+
+.chart-container {
+  height: 320px;
+  width: 100%;
+  min-height: 300px;
+}
+
+/* ===== TABLE CARDS ===== */
+.table-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  height: 100%;
+  overflow: hidden;
+}
+
+.table-card mat-card-content {
+  padding: 0;
+}
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 1.5rem 0 1.5rem;
+}
+
+.table-header h5 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-gris-900);
+  margin: 0;
+}
+
+/* ===== PAGE CARDS ===== */
+.page-card {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* ===== CONTAINER GENERAL ===== */
+.container {
+  padding: 24px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* Contenedor específico para dashboards */
+.dashboard-container {
+  padding: 1.5rem;
+  margin: 0 0 0 0;
+}
+
+/* ===== RESUMEN STATS CONTAINER ===== */
+.resumen-stats-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+/* ===== SECTION CARDS ===== */
+.dashboard-section {
+  margin-bottom: 2rem;
+}
+
+.dashboard-cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ===== CULTIVO SUMMARY CARD ===== */
+.cultivo-summary-card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1200px) {
+  .resumen-stats-container {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+  
+  .chart-container {
+    height: 280px;
+  }
+}
+
+@media (max-width: 992px) {
+  .stats-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .stats-icon,
+  .stats-card .icon {
+    margin-right: 0;
+    margin-bottom: 1rem;
+  }
+  
+  .dashboard-cards-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .table-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  
+  .chart-card,
+  .chart-card-exec {
+    min-height: 320px;
+  }
+  
+  .chart-container {
+    height: 240px;
+  }
+  
+  .resumen-stats-container {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 576px) {
+  .container,
+  .dashboard-container {
+    padding: 16px;
+  }
+  
+  .stats-card,
+  .stat-card,
+  .chart-card,
+  .table-card {
+    padding: 1rem;
+  }
+}

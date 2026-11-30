@@ -1,0 +1,407 @@
+:host {
+  display: block;
+
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f7f9fc;
+  min-height: 100vh;
+  box-sizing: border-box;
+
+  margin: 0 auto;
+}
+
+/* Grid principal optimizado */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+/* Sección de estadísticas - más compacta */
+.stats-section {
+  grid-column: span 12;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* Cards de estadísticas optimizadas */
+.stats-card {
+  background: #fff;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  padding: 0.75rem;
+  position: relative;
+  padding-left: 2.75rem;
+  min-height: 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.stats-card .icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 14px;
+}
+
+/* Colores para iconos */
+.productor-icon { background-color: #2a9d8f; }
+.eca-icon { background-color: #e76f51; }
+.relaciones-icon { background-color: #264653; }
+.promedio-icon { background-color: #f4a261; }
+
+.stats-card h3 {
+  font-size: 0.85rem;
+  margin: 0 0 0.25rem 0;
+  color: #555;
+  font-weight: 600;
+}
+
+.stats-card p {
+  font-size: 1.25rem;
+  margin: 0;
+  font-weight: 700;
+  color: #333;
+}
+
+/* Sección de género compacta */
+.gender-section {
+  grid-column: span 12;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.gender-card {
+  background: #fff;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  padding: 0.75rem;
+  text-align: center;
+}
+
+.gender-card img {
+  width: 24px;
+  height: 24px;
+  margin-bottom: 0.5rem;
+}
+
+.gender-card h4 {
+  font-size: 0.85rem;
+  margin: 0 0 0.25rem 0;
+  color: #555;
+}
+
+.gender-card p {
+  font-size: 1.1rem;
+  margin: 0;
+  font-weight: 700;
+  color: #333;
+}
+
+/* Filtros optimizados */
+.filters-section {
+   display: flex;
+  flex-direction: column; /* ← uno debajo del otro */
+  gap: 0.75rem;
+  background: #fff;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  margin-bottom: 1rem;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+}
+
+.filter-group label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #555;
+  margin-right: 0.5rem;
+  white-space: nowrap;
+}
+
+.filter-group select {
+  flex: 1;
+  padding: 0.4rem 0.5rem;
+  border-radius: 0.3rem;
+  border: 1px solid #ccc;
+  font-size: 0.8rem;
+  background-color: #fff;
+  transition: border-color 0.2s ease;
+}
+
+.filter-group select:focus {
+  border-color: #2a9d8f;
+  outline: none;
+}
+
+/* Tabs mejorados */
+.tabs-section {
+  grid-column: span 12;
+  margin-bottom: 1rem;
+}
+
+.fancy-tab-group {
+  border-radius: 0.5rem;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.fancy-tab-labels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.fancy-tab {
+  padding: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 33%;
+  text-align: center;
+  border: none;
+  background: #f8f9fa;
+  cursor: pointer;
+  color: #666;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.fancy-tab:hover {
+  background-color: #f0f0f0;
+}
+
+.fancy-tab.active {
+  color: white;
+  border-bottom-color: transparent;
+}
+
+/* Colores para tabs activos */
+.fancy-tab.region.active { background-color: #007bff; }
+.fancy-tab.entidad.active { background-color: #28a745; }
+.fancy-tab.cuadrante.active { background-color: #fd7e14; }
+
+.fancy-tab-content {
+  padding: 1rem;
+  background: white;
+}
+
+/* Tablas compactas */
+.data-section {
+  grid-column: span 12;
+}
+
+.cultivos-container {
+  margin-bottom: 1rem;
+  background: #fff;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.cultivos-container h3 {
+  padding: 0.75rem 1rem;
+  margin: 0;
+  background-color: #f8f9fa;
+  font-size: 0.9rem;
+  color: #2a9d8f;
+  border-bottom: 1px solid #eee;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+th, td {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+th {
+  background-color: #2a9d8f;
+  color: #fff;
+  font-weight: 600;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f8f9fa;
+}
+
+tbody tr:hover {
+  background-color: #e9f9f7;
+}
+
+/* Responsive para móviles */
+@media (max-width: 600px) {
+  .stats-section {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .gender-section {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .filters-section {
+    grid-template-columns: 1fr;
+  }
+  
+  .fancy-tab-labels {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .fancy-tab {
+    padding: 0.5rem 0.25rem;
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .stats-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+.echart {
+  max-width: 100%;
+  height: 100%;
+}
+
+.chart-card {
+  padding: 1rem;
+  border-radius: 1rem;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  background: white;
+}
+
+
+.dashboard-chart-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+}
+
+.chart.donut-chart {
+  width: 100%;
+  height: 400px;
+  max-width: 1000px;
+}
+
+@media (max-width: 768px) {
+  .chart.donut-chart {
+    height: 360px;
+  }
+}
+
+
+.chart-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.chart-pie {
+  width: 400px; /* ajusta según tu diseño */
+  height: 400px; /* ajusta según tu diseño */
+}
+
+.legend-container {
+  margin-top: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  max-width: 420px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.legend-item i {
+  margin-right: 8px;
+  font-size: 18px;
+}
+
+
+.chart-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.custom-legend {
+  display: flex;
+  flex-direction: column;
+  margin-top: 20px;
+  width: 100%;
+  max-width: 300px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  margin: 5px 0;
+  padding: 5px;
+  border-radius: 4px;
+  background: #f5f5f5;
+}
+
+.legend-item i {
+  margin-right: 10px;
+  font-size: 16px;
+}
+
+.legend-name {
+  flex: 1;
+  font-size: 14px;
+}
+
+.legend-value {
+  font-weight: bold;
+  margin-left: 10px;
+}
+
+.stats-gender-wrapper {
+  grid-column: span 12;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* Distribución lateral */
+.stats-section {
+  flex: 2;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.gender-section {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}

@@ -1,0 +1,988 @@
+<div class="container">
+    <div class="page-header compact">
+        <div class="header-content">
+            <div class="header-text">
+                <h2>
+                    <img src="assets/icons/cultivos/miel.svg" alt="Miel" class="cultivo-icon-title">
+                    Miel - Meliponina
+                </h2>
+                <p class="subtitle mt-1">Cargue la información solicitada</p>
+            </div>
+            <div class="header-actions">
+                <button
+                    [disabled]="instrumentoForm.invalid || loading || estatusInstrumento === 4 || estatusInstrumento === 3"
+                    mat-raised-button color="primary" type="button" (click)="guardarDatos()">
+                    <mat-icon>save</mat-icon>
+                    Guardar
+                </button>
+                <button *ngIf="false" [disabled]="loading || estatusInstrumento === 4 || estatusInstrumento === 3"
+                    mat-raised-button color="accent" type="button" (click)="completarInstrumento()">
+                    <mat-icon>check_circle</mat-icon>
+                    Completar
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Alerta de instrumento completado -->
+    <mat-card *ngIf="estatusInstrumento === 3"
+        style="background-color: #e8f5e9; border-left: 4px solid #4caf50; margin: 20px; padding: 16px;">
+        <mat-card-content style="display: flex; align-items: center; padding: 0;">
+            <mat-icon
+                style="margin-right: 10px; color: #4caf50; font-size: 32px; width: 32px; height: 32px;">check_circle</mat-icon>
+            <div>
+                <strong style="font-size: 16px; color: #2e7d32;">INSTRUMENTO CONCLUIDO</strong>
+                <p style="margin: 4px 0 0 0; color: #2e7d32;">Este instrumento no puede ser modificado porque ha sido
+                    concluido.</p>
+            </div>
+        </mat-card-content>
+    </mat-card>
+
+    <form [formGroup]="instrumentoForm" (ngSubmit)="guardarDatos()" class="form-container">
+        <div *ngIf="loading">
+            <div class="text-center">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="sr-only">Cargando...</span>
+                </div>
+                <p class="mt-2">Obteniendo catálogos</p>
+            </div>
+        </div>
+
+        <mat-accordion class="example-headers-align" multi>
+            <div formGroupName="datosInstrumento">
+                <!-- I. DATOS GENERALES-->
+                <mat-expansion-panel class="mb-1" [disabled]="loading">
+                    <mat-expansion-panel-header class="panel-section-header">
+                        <mat-icon class="section-icon mr-3">article_person</mat-icon>
+                        <mat-panel-title>I. DATOS GENERALES</mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <mat-card-content class="form-row">
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Técnico</mat-label>
+                                <input matInput formControlName="cTecnico" readonly>
+
+                                <mat-icon matPrefix>person</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>CURP Técnico</mat-label>
+                                <input matInput formControlName="cCURPTecnico" readonly>
+                                <mat-icon matPrefix>person</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Productor</mat-label>
+                                <input matInput formControlName="cProductor" readonly>
+
+                                <mat-icon matPrefix>person</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>CURP Productor</mat-label>
+                                <input matInput formControlName="cCURPProductor" readonly>
+                                <mat-icon matPrefix>person</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Entidad</mat-label>
+                                <input matInput formControlName="cEstado" readonly>
+
+                                <mat-icon matPrefix>map</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Municipio</mat-label>
+                                <input matInput formControlName="cMunicipio" readonly>
+
+                                <mat-icon matPrefix>location_city</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Localidad</mat-label>
+                                <input matInput formControlName="cLocalidad" readonly>
+
+                                <mat-icon matPrefix>home</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>ECA</mat-label>
+                                <input matInput formControlName="cEca" readonly>
+
+                                <mat-icon matPrefix>school</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Ubicación del predio</mat-label>
+                                <input matInput formControlName="cUbicacion" readonly>
+
+                                <mat-icon matPrefix>place</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Régimen de propiedad</mat-label>
+                                <input matInput formControlName="cRegimenPropiedad" readonly>
+
+                                <mat-icon matPrefix>real_estate_agent</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Superficie total (Ha)</mat-label>
+                                <input matInput formControlName="fSuperficie" readonly>
+
+                                <mat-icon matPrefix>straighten</mat-icon>
+                            </mat-form-field>
+                        </div>
+                    </mat-card-content>
+                </mat-expansion-panel>
+            </div>
+
+            <div formGroupName="instrumentoMiel">
+                <!-- II. DATOS PRODUCTIVOS -->
+                <mat-expansion-panel class="mb-1" [disabled]="loading">
+                    <mat-expansion-panel-header class="panel-section-header">
+                        <mat-icon class="section-icon mr-3">checklist</mat-icon>
+                        <mat-panel-title>II. DATOS PRODUCTIVOS</mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <mat-card-content class="form-row">
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill" appSmartHint>
+                                <mat-label>Número total de colonias en producción</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">hive</mat-icon>
+                                <input matInput formControlName="iColoniasProduccion" maxlength="2" type="number">
+
+                                <mat-error *ngIf="instrumentoMiel.get('iColoniasProduccion')?.hasError('integerOnly') ">
+                                    El total de colonias debe ser un número entero
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoMiel.get('iColoniasProduccion')?.hasError('integerRange')">
+                                    Indica la pendiente entre 0 y 500
+                                </mat-error>
+                                <mat-hint>Número total de colonias en producción</mat-hint>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill" appSmartHint>
+                                <mat-label>Número total de colonias en crecimiento</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">hive</mat-icon>
+                                <input matInput formControlName="iColoniasCrecimiento" maxlength="2" type="number">
+
+                                <mat-error
+                                    *ngIf="instrumentoMiel.get('iColoniasCrecimiento')?.hasError('integerOnly') ">
+                                    El total de colonias debe ser un número entero
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoMiel.get('iColoniasCrecimiento')?.hasError('integerRange')">
+                                    Indica la pendiente entre 0 y 500
+                                </mat-error>
+                                <mat-hint>Número total de colonias en crecimiento</mat-hint>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill" appSmartHint>
+                                <mat-label>Rectificacion de colonias</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">hive</mat-icon>
+                                <input matInput formControlName="iRectificaColonias" maxlength="2" type="number">
+
+                                <mat-hint>Rectificación de colonias</mat-hint>
+                            </mat-form-field>
+                        </div>
+
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill" appSmartHint>
+                                <mat-label>Rendimiento promedio por colonia</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">trending_up</mat-icon>
+                                <input matInput formControlName="fRendimientoColonia" maxlength="2" type="number">
+
+                                <mat-error
+                                    *ngIf="instrumentoMiel.get('fRendimientoColonia')?.hasError('invalidFormat') ">
+                                    Indica solo dos decimales
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoMiel.get('fRendimientoColonia')?.hasError('rangeDecimal')">
+                                    Indica el rendimientoentre 0.05 y 7
+                                </mat-error>
+                                <mat-hint>Rendimiento promedio por colonia</mat-hint>
+                            </mat-form-field>
+                        </div>
+
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill" appSmartHint>
+                                <mat-label>Justificación de la disminución del rendimiento</mat-label>
+                                <input matInput formControlName="cJustificacionRendimiento">
+
+                                <mat-icon matPrefix>spellcheck</mat-icon>
+                                <mat-hint>Justificación de la disminución del rendimiento</mat-hint>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill" appSmartHint>
+                                <mat-label>Costo de producción por Lt de miel</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">attach_money</mat-icon>
+                                <input matInput formControlName="fCostoProduccion" maxlength="2" type="number">
+
+                                <mat-error *ngIf="instrumentoMiel.get('fCostoProduccion')?.hasError('invalidFormat') ">
+                                    Indica solo dos decimales
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoMiel.get('fCostoProduccion')?.hasError('rangeDecimal')">
+                                    Indica el costo entre 0 y 10000
+                                </mat-error>
+                                <mat-hint>Costo de producción por Lt de miel</mat-hint>
+                            </mat-form-field>
+                        </div>
+
+
+
+                    </mat-card-content>
+                </mat-expansion-panel>
+
+                <!-- III. COMERCIALIZACIÓN Y APROVECHAMIENTO -->
+                <mat-expansion-panel class="mb-1" [disabled]="loading">
+                    <mat-expansion-panel-header class="panel-section-header">
+                        <mat-icon class="section-icon mr-3">currency_exchange</mat-icon>
+                        <mat-panel-title>III. COMERCIALIZACIÓN Y APROVECHAMIENTO</mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <mat-card-content class="form-row">
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill" appSmartHint>
+                                <mat-label>De los siguientes productos ¿Cuáles aprovecha el productor?</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">checklist</mat-icon>
+                                <mat-select multiple formControlName="iIdProductos">
+
+                                    <mat-option *ngFor="let producto of lista_CatProductos"
+                                        [value]="producto.iIdProducto">
+                                        {{ producto.cDescProducto }}
+                                    </mat-option>
+                                </mat-select>
+                                <mat-hint>De los siguientes productos ¿Cuáles aprovecha el productor?</mat-hint>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill" appSmartHint>
+                                <mat-label>Total del productos aprovechados</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">123</mat-icon>
+                                <input matInput formControlName="iTotalProductos" maxlength="2" type="number">
+                                <mat-hint>Total de productos aprovechados</mat-hint>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill" appSmartHint>
+                                <mat-label>¿Qué servicios de la colonia aprovecha el productor? </mat-label>
+                                <mat-icon matPrefix class="form-field-icon">checklist</mat-icon>
+                                <mat-select multiple formControlName="iIdServicios">
+
+                                    <mat-option *ngFor="let servicio of lista_CatServicios"
+                                        [value]="servicio.iIdServicio">
+                                        {{ servicio.cDescServicio }}
+                                    </mat-option>
+                                </mat-select>
+                                <mat-hint>De los siguientes servicios ¿Cuáles aprovecha el productor?</mat-hint>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill" appSmartHint>
+                                <mat-label>Total de servicios aprovechados</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">123</mat-icon>
+                                <input matInput formControlName="iTotalServicios" maxlength="2" type="number">
+                                <mat-hint>Total de servicios aprovechados</mat-hint>
+                            </mat-form-field>
+                        </div>
+
+                        <!--
+                        <div class="form-group">
+                            <mat-form-field appearance="fill" appSmartHint>
+                                <mat-label>¿Cuántos productos de valor agregado aprovecha el productor?</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">hive</mat-icon>
+                                <input matInput formControlName="iProductosValorAgregado" maxlength="2" type="number">
+                                <mat-hint>Número de productos de valor agregado aprovechados</mat-hint>
+                                <mat-error
+                                    *ngIf="instrumentoMiel.get('iProductosValorAgregado')?.hasError('integerOnly') ">
+                                    El número de productos de valor agregado debe ser un número entero
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoMiel.get('iProductosValorAgregado')?.hasError('integerRange')">
+                                    Indica un número entre 0 y 500
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+-->
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+
+                                <mat-icon matPrefix class="form-field-icon">123</mat-icon>
+                                <input matInput formControlName="iTotalProductosServicios" maxlength="2" type="number">
+                                <mat-hint>Total de productos y servicios aprovechados por el productor</mat-hint>
+                            </mat-form-field>
+                        </div>
+
+
+
+                    </mat-card-content>
+                </mat-expansion-panel>
+
+                <!-- IV. INDICADORES SOCIOECONÓMICOS -->
+                <mat-expansion-panel class="mb-1" [disabled]="loading">
+                    <mat-expansion-panel-header class="panel-section-header">
+                        <mat-icon class="section-icon mr-3">diversity_2</mat-icon>
+                        <mat-panel-title>IV. INDICADORES SOCIOECONÓMICOS</mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <mat-card-content class="form-row">
+
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill" appSmartHint>
+                                <mat-label>Utilidad generada $</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">trending_up</mat-icon>
+                                <input matInput formControlName="fUtilidadGenerada" maxlength="2" type="number">
+                                <mat-error *ngIf="instrumentoMiel.get('fUtilidadGenerada')?.hasError('invalidFormat') ">
+                                    Indica solo dos decimales
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoMiel.get('fUtilidadGenerada')?.hasError('rangeDecimal')">
+                                    Indica la utilidad generada entre 0 y 1000000
+                                </mat-error>
+                                <mat-hint>Utilidad generada en $</mat-hint>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill" appSmartHint>
+                                <mat-label>Relación Beneficio-Costo (B/C)</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">price_change</mat-icon>
+                                <input matInput formControlName="fRelacionBenefiicoCosto" maxlength="2" type="number">
+                                <mat-error
+                                    *ngIf="instrumentoMiel.get('fRelacionBenefiicoCosto')?.hasError('invalidFormat') ">
+                                    Indica solo dos decimales
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoMiel.get('fRelacionBenefiicoCosto')?.hasError('rangeDecimal')">
+                                    Indica la relación beneficio-costo entre 0 y 5
+                                </mat-error>
+                                <mat-hint>Relación beneficio-costo (B/C)</mat-hint>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill" appSmartHint>
+                                <mat-label>Empleos pagados (Número de personas contratadas)</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">emoji_people</mat-icon>
+                                <input matInput formControlName="iEmpleosPagados" maxlength="2" type="number">
+                                <mat-error *ngIf="instrumentoMiel.get('iEmpleosPagados')?.hasError('integerOnly') ">
+                                    El número de empleos pagados debe ser un número entero
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoMiel.get('iEmpleosPagados')?.hasError('integerRange')">
+                                    Indica un número de personas entre 0 y 500
+                                </mat-error>
+                                <mat-hint>Empleos pagados (Número de personas contratadas)</mat-hint>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill" appSmartHint>
+                                <mat-label>Mano de obra familiar no remunerada (Número de personas no
+                                    remuneradas)</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">diversity_3</mat-icon>
+                                <input matInput formControlName="iPersonasNoRemuneradas" maxlength="2" type="number">
+                                <mat-error
+                                    *ngIf="instrumentoMiel.get('iPersonasNoRemuneradas')?.hasError('integerOnly') ">
+                                    El número de personas no remuneradas debe ser un número entero
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoMiel.get('iPersonasNoRemuneradas')?.hasError('integerRange')">
+                                    Indica total de personas no remuneradas entre 0 y 500
+                                </mat-error>
+                                <mat-hint>Mano de obra familiar no remunerada (Número de personas no
+                                    remuneradas)</mat-hint>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill" appSmartHint>
+
+                                <mat-label>¿Cuántos hombres participan en la unidad melipona?</mat-label>
+
+                                <mat-icon matPrefix class="form-field-icon">man</mat-icon>
+                                <input matInput formControlName="iHombresParticipan" maxlength="2" type="number">
+                                <mat-error *ngIf="instrumentoMiel.get('iHombresParticipan')?.hasError('integerOnly') ">
+                                    El número de hombres debe ser un número entero
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoMiel.get('iHombresParticipan')?.hasError('integerRange')">
+                                    Indica un número de hombres entre 0 y 500
+                                </mat-error>
+                                <mat-hint>¿Cuántos hombres participan en la unidad melipona?</mat-hint>
+
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill" appSmartHint>
+                                <mat-label>¿Cuántas mujeres participan en la unidad melipona?</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">woman</mat-icon>
+                                <input matInput formControlName="iMujeresParticipan" maxlength="2" type="number">
+                                <mat-error *ngIf="instrumentoMiel.get('iMujeresParticipan')?.hasError('integerOnly') ">
+                                    El número de mujeres debe ser un número entero
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoMiel.get('iMujeresParticipan')?.hasError('integerRange')">
+                                    Indica el total de mujeres entre 0 y 500
+                                </mat-error>
+                                <mat-hint>¿Cuántas mujeres participan en la unidad melipona?</mat-hint>
+                            </mat-form-field>
+                        </div>
+
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-icon matPrefix class="form-field-icon">123</mat-icon>
+                                <input matInput formControlName="iTotalParticipantes" maxlength="2" type="number">
+                                <mat-hint>Rectificación de participantes en la unidad de producción melipona</mat-hint>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill" appSmartHint>
+                                <mat-label>¿Cuántos hombres de población indígena participan en la unidad
+                                    melipona?</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">man</mat-icon>
+                                <input matInput formControlName="iHombresPoblacionIndigena" maxlength="2" type="number">
+                                <mat-error
+                                    *ngIf="instrumentoMiel.get('iHombresPoblacionIndigena')?.hasError('integerOnly') ">
+                                    El número de hombres debe ser un número entero
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoMiel.get('iHombresPoblacionIndigena')?.hasError('integerRange')">
+                                    Indica el total de hombres de población indígena entre 0 y 500
+                                </mat-error>
+                                <mat-hint>¿Cuántos hombres de población indígena participan en la unidad
+                                    melipona?</mat-hint>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill" appSmartHint>
+                                <mat-label>¿Cuántas mujeres de población indígena participan en la unidad
+                                    melipona?</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">woman</mat-icon>
+                                <input matInput formControlName="iMujeresPoblacionIndigena" maxlength="2" type="number">
+                                <mat-error
+                                    *ngIf="instrumentoMiel.get('iMujeresPoblacionIndigena')?.hasError('integerOnly') ">
+                                    El número de mujeres debe ser un número entero
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoMiel.get('iMujeresPoblacionIndigena')?.hasError('integerRange')">
+                                    Indica el total de mujeres de población indígena entre 0 y 500
+                                </mat-error>
+                                <mat-hint>¿Cuántas mujeres de población indígena participan en la unidad
+                                    melipona?</mat-hint>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+
+                                <mat-icon matPrefix class="form-field-icon">123</mat-icon>
+                                <input matInput formControlName="iTotalPoblacionIndigena" maxlength="2" type="number">
+                                <mat-hint>Rectificación de participantes en la unidad de producción melipona</mat-hint>
+                            </mat-form-field>
+                        </div>
+
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill" appSmartHint>
+                                <mat-label>¿Cuántos hombres jóvenes participan en la unidad melipona?</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">man_3</mat-icon>
+                                <input matInput formControlName="iHombresJovenes" maxlength="2" type="number">
+                                <mat-error *ngIf="instrumentoMiel.get('iHombresJovenes')?.hasError('integerOnly') ">
+                                    El número de hombres debe ser un número entero
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoMiel.get('iHombresJovenes')?.hasError('integerRange')">
+                                    Indica el total de hombres jóvenes entre 0 y 500
+                                </mat-error>
+                                <mat-hint>¿Cuántos hombres jóvenes participan en la unidad melipona?</mat-hint>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill" appSmartHint>
+                                <mat-label>¿Cuántas mujeres jóvenes participan en la unidad melipona?</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">woman_2</mat-icon>
+                                <input matInput formControlName="iMujeresJovenes" maxlength="2" type="number">
+                                <mat-error *ngIf="instrumentoMiel.get('iMujeresJovenes')?.hasError('integerOnly') ">
+                                    El número de mujeres debe ser un número entero
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoMiel.get('iMujeresJovenes')?.hasError('integerRange')">
+                                    Indica el total de mujeres jóvenes entre 0 y 500
+                                </mat-error>
+                                <mat-hint>¿Cuántas mujeres jóvenes participan en la unidad melipona?</mat-hint>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-icon matPrefix class="form-field-icon">123</mat-icon>
+                                <input matInput formControlName="iTotalJovenes" maxlength="2" type="number">
+                                <mat-hint>Rectificación de participantes en la unidad de producción melipona</mat-hint>
+                            </mat-form-field>
+                        </div>
+
+
+                    </mat-card-content>
+                </mat-expansion-panel>
+
+            </div>
+
+            <div formGroupName="instrumentoMielMeliponina">
+                <!-- V. PRÁCTICAS AGROECOLÓGICAS -->
+                <mat-expansion-panel class="mb-1" [disabled]="loading">
+                    <mat-expansion-panel-header class="panel-section-header">
+                        <mat-icon class="section-icon mr-3">inventory</mat-icon>
+                        <mat-panel-title>V. PRÁCTICAS AGROECOLÓGICAS</mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <mat-card-content class="form-row">
+
+
+                        <div class="providers-container">
+                            <!-- Lista de Productores asignados -->
+
+                            <div class="provider-list w-50">
+                                <div></div>
+                                <h2>Mis Practicas ({{ filteredAssignedProviders.length }})</h2>
+
+                                <div cdkDropList id="assignedList" #assignedList="cdkDropList"
+                                    [cdkDropListData]="filteredAssignedProviders"
+                                    [cdkDropListConnectedTo]="[availableList]" class="provider-list-container"
+                                    (cdkDropListDropped)="drop($event)"
+                                    [cdkDropListDisabled]="estatusInstrumento === 4 || estatusInstrumento === 3">
+                                    <div class="provider-item" *ngFor="let provider of filteredAssignedProviders"
+                                        cdkDrag [class.selected]="isSelected(provider, 'assigned')"
+                                        [cdkDragDisabled]="estatusInstrumento === 4 || estatusInstrumento === 3"
+                                        (click)="(estatusInstrumento !== 4 && estatusInstrumento !== 3) && toggleSelection(provider, 'assigned')">
+                                        <div class="provider-info">
+                                            <div>{{ provider.cDescPractica }} </div>
+                                        </div>
+                                        <mat-icon>drag_handle</mat-icon>
+
+                                    </div>
+                                </div>
+
+
+                            </div>
+
+
+                            <!-- Lista de Productores disponibles -->
+                            <div class="provider-list w-50">
+                                <h2>Practicas Disponibles ({{ filteredAvailableProviders.length }})</h2>
+
+                                <div cdkDropList id="availableList" #availableList="cdkDropList"
+                                    [cdkDropListData]="filteredAvailableProviders"
+                                    [cdkDropListConnectedTo]="[assignedList]" class="provider-list-container"
+                                    (cdkDropListDropped)="drop($event)"
+                                    [cdkDropListDisabled]="estatusInstrumento === 4 || estatusInstrumento === 3">
+                                    <div class="provider-item" *ngFor="let provider of filteredAvailableProviders"
+                                        cdkDrag [class.selected]="isSelected(provider, 'available')"
+                                        [cdkDragDisabled]="estatusInstrumento === 4 || estatusInstrumento === 3"
+                                        (click)="(estatusInstrumento !== 4 && estatusInstrumento !== 3) && toggleSelection(provider, 'available')">
+                                        <div class="provider-info">
+                                            <div>{{ provider.cDescPractica }} </div>
+                                        </div>
+                                        <mat-icon>drag_handle</mat-icon>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                            
+
+                        </div>
+
+
+
+
+                    </mat-card-content>
+                </mat-expansion-panel>
+
+                <!-- VI. ESPECIES DE ABEJAS -->
+                <mat-expansion-panel class="mb-1" [disabled]="loading">
+                    <mat-expansion-panel-header class="panel-section-header">
+                        <mat-icon class="section-icon mr-3">emoji_nature</mat-icon>
+                        <mat-panel-title>VI. ESPECIES DE ABEJAS</mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <mat-card-content class="mt-1">
+                        <div class="mt-3">
+
+                            <mat-accordion class="mt-1" multi>
+                                <mat-expansion-panel class="header-especie-style"
+                                    *ngFor="let especie of lista_CatEspeciesMeliponinos">
+                                    <mat-expansion-panel-header>
+                                        <mat-panel-title>
+                                            <mat-icon>checklist</mat-icon>
+                                        </mat-panel-title>
+                                        <mat-panel-description>
+                                            {{especie.cDescEspeciesMeliponinos}}
+
+                                            <mat-icon *ngIf="estatusInstrumento !== 4 && estatusInstrumento !== 3"
+                                                (click)="agregarDetalleEspecie($event, especie)">add_circle</mat-icon>
+
+
+                                        </mat-panel-description>
+                                    </mat-expansion-panel-header>
+
+                                    <div class="table-responsive mt-3">
+                                        <table mat-table [dataSource]="getDataSource(especie)" matSort
+                                            class="mat-elevation-z8">
+
+                                            <ng-container matColumnDef="cNombreEspecie">
+                                                <th mat-header-cell *matHeaderCellDef mat-sort-header>Nombre local</th>
+                                                <td mat-cell *matCellDef="let row">{{row.cNombreEspecie}}</td>
+                                            </ng-container>
+
+                                            <ng-container matColumnDef="cDescTipoCaja">
+                                                <th mat-header-cell *matHeaderCellDef mat-sort-header>Tipo de caja</th>
+                                                <td mat-cell *matCellDef="let row">{{row.tipoCaja.cDescTipoCaja}}</td>
+                                            </ng-container>
+
+                                            <ng-container matColumnDef="cTipoCaja">
+                                                <th mat-header-cell *matHeaderCellDef mat-sort-header>Otro tipo caja
+                                                </th>
+                                                <td mat-cell *matCellDef="let row">{{row.cTipoCaja}}</td>
+                                            </ng-container>
+
+                                            <ng-container matColumnDef="iColoniasEspecie">
+                                                <th mat-header-cell *matHeaderCellDef mat-sort-header>Colonias</th>
+                                                <td mat-cell *matCellDef="let row">{{row.iColoniasEspecie}}
+                                                </td>
+                                            </ng-container>
+
+                                            <ng-container matColumnDef="cDescPrimerColonia">
+                                                <th mat-header-cell *matHeaderCellDef mat-sort-header>Primer colonia
+                                                </th>
+                                                <td mat-cell *matCellDef="let row">
+                                                    {{row.primerColonia.cDescPrimerColonia}}</td>
+                                            </ng-container>
+
+
+
+                                            <ng-container matColumnDef="actions">
+                                                <th mat-header-cell *matHeaderCellDef class="actions-header">Acciones
+                                                </th>
+                                                <td mat-cell *matCellDef="let row" class="actions-cell">
+                                                    <div class="d-flex">
+                                                        <button mat-mini-fab type="button"
+                                                            [disabled]="estatusInstrumento === 4 || estatusInstrumento === 3 || loading"
+                                                            (click)="editarPractica(especie, row)" color="primary mx-1">
+                                                            <mat-icon>edit</mat-icon>
+                                                        </button>
+                                                        <button mat-mini-fab type="button"
+                                                            [disabled]="estatusInstrumento === 4 || estatusInstrumento === 3 || loading"
+                                                            (click)="eliminarPractica(row)" color="primary">
+                                                            <mat-icon>delete</mat-icon>
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </ng-container>
+
+                                            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                                            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                                        </table>
+                                    </div>
+                                </mat-expansion-panel>
+                            </mat-accordion>
+                        </div>
+                    </mat-card-content>
+                </mat-expansion-panel>
+
+                <!-- VII. INFORMACION MELIPONARIO -->
+                <mat-expansion-panel class="mb-1" [disabled]="loading">
+                    <mat-expansion-panel-header class="panel-section-header">
+                        <mat-icon class="section-icon mr-3">emoji_nature</mat-icon>
+                        <mat-panel-title>VII. INFORMACION DEL MELIPONARIO</mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <div class="pt-3">
+                        Marque con una ✔️ (paloma) las opciones que correspondan. Puede seleccionar una o varias
+                        respuestas.
+                    </div>
+                    <mat-card-content class="form-row">
+
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>¿Qué tipo de meliponario tiene?</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">checklist</mat-icon>
+                                <mat-select formControlName="iIdTipoMeliponario">
+
+                                    <mat-option *ngFor="let tipoMeli of lista_CatTipoMeliponario"
+                                        [value]="tipoMeli.iIdTipoMeliponario">
+                                        {{ tipoMeli.cDescTipoMeliponario }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill" appSmartHint>
+                                <mat-label>¿Dónde coloca las colonias en el meliponario?</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">checklist</mat-icon>
+                                <mat-select formControlName="iIdUbicacionMeliponario">
+
+                                    <mat-option *ngFor="let ubicacion of lista_CatUbicacionMeliponario"
+                                        [value]="ubicacion.iIdUbicacionMeliponario">
+                                        {{ ubicacion.cDescUbicacionMeliponario }}
+                                    </mat-option>
+                                </mat-select>
+                                <mat-hint>¿Dónde coloca las colonias en el meliponario?</mat-hint>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group d-flex">
+                            <input type="checkbox" class="form-check-input me-2" formControlName="bEfectoAgroquimico"
+                                id="bEfectoAgroquimico">
+                            <label class="form-check-label" for="bEfectoAgroquimico">Considera que sus colonias han
+                                sufrido efectos por algún agroquímicos</label>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill" appSmartHint>
+                                <mat-label>¿Cómo considera la presencia de agrquímicos en el entorno de su
+                                    meliponario?</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">checklist</mat-icon>
+                                <mat-select formControlName="iIdPresenciaAgroquimico">
+
+                                    <mat-option *ngFor="let agro of lista_CatPresenciaAgroquimicos"
+                                        [value]="agro.iIdPresenciaAgroquimicos">
+                                        {{ agro.cDescPresenciaAgroquimicos }}
+                                    </mat-option>
+                                </mat-select>
+                                <mat-hint>¿Cómo considera la presencia de agrquímicos en el entorno de su
+                                    meliponario?</mat-hint>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group d-flex">
+                            <input type="checkbox" class="form-check-input me-2" formControlName="bBitacoraMiel"
+                                id="bBitacoraMiel">
+                            <label class="form-check-label" for="bBitacoraMiel">Lleva registros técnicos y
+                                productivos de las colonias y producción de miel (Bitácora)</label>
+                        </div>
+
+                        <div class="form-group d-flex">
+                            <input type="checkbox" class="form-check-input me-2" formControlName="bPerdidaColonia"
+                                id="bPerdidaColonia">
+                            <label class="form-check-label" for="bPerdidaColonia">En el último año ha sufrido
+                                pérdidas de colonias</label>
+                        </div>
+
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill" appSmartHint>
+                                <mat-label>¿Cómo incrementa el número de colonias?</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">checklist</mat-icon>
+                                <mat-select formControlName="iIdIncrementaColonia">
+
+                                    <mat-option *ngFor="let incremento of lista_CatIncrementoColoniaMeliponina"
+                                        [value]="incremento.iIdIncrementoColonia">
+                                        {{ incremento.cDescIncrementoColonia }}
+                                    </mat-option>
+                                </mat-select>
+                                <mat-hint>¿Cómo incrementa el número de colonias?</mat-hint>
+                            </mat-form-field>
+                        </div>
+
+
+                        <div class="form-group d-flex">
+                            <input type="checkbox" class="form-check-input me-2" formControlName="bDivisionColonia"
+                                id="bDivisionColonia">
+                            <label class="form-check-label" for="bDivisionColonia">Realiza la división de
+                                colonias</label>
+                        </div>
+
+                        <div class="form-group d-flex">
+                            <input type="checkbox" class="form-check-input me-2" formControlName="bExtraccionColonia"
+                                id="bExtraccionColonia">
+                            <label class="form-check-label" for="bExtraccionColonia">Ha extraído colonias del medio
+                                silvestre</label>
+                        </div>
+
+                        <div class="form-group d-flex">
+                            <input type="checkbox" class="form-check-input me-2" formControlName="bTrampeoColonia"
+                                id="bTrampeoColonia">
+                            <label class="form-check-label" for="bTrampeoColonia">Realiza trampeo para obtener colonias
+                                del medio silvestre</label>
+                        </div>
+
+                        <div class="form-group d-flex">
+                            <input type="checkbox" class="form-check-input me-2" formControlName="bAlimentaAbeja"
+                                id="bAlimentaAbeja">
+                            <label class="form-check-label" for="bAlimentaAbeja">Alimenta las abejas con su propia
+                                miel</label>
+                        </div>
+
+                        <div class="form-group d-flex">
+                            <input type="checkbox" class="form-check-input me-2"
+                                formControlName="bAlimentacionEnergetica" id="bAlimentacionEnergetica">
+                            <label class="form-check-label" for="bAlimentacionEnergetica">Proporciona alimentación
+                                complementaria energética</label>
+                        </div>
+
+                        <div class="form-group d-flex">
+                            <input type="checkbox" class="form-check-input me-2" formControlName="bAlimentacionProteica"
+                                id="bAlimentacionProteica">
+                            <label class="form-check-label" for="bAlimentacionProteica">Proporciona alimentación
+                                complementaria protéica</label>
+                        </div>
+
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill" appSmartHint>
+                                <mat-label>¿En en último año ha notado alguna de las siguientes plagas?</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">checklist</mat-icon>
+                                <mat-select formControlName="iIdPlaga">
+
+                                    <mat-option *ngFor="let plaga of lista_CatPlagas" [value]="plaga.iIdPlaga">
+                                        {{ plaga.cDescPlaga }}
+                                    </mat-option>
+                                </mat-select>
+                                <mat-hint>¿En en último año ha notado alguna de las siguientes plagas?</mat-hint>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group d-flex">
+                            <input type="checkbox" class="form-check-input me-2" formControlName="bUsaProdQuimicos"
+                                id="bUsaProdQuimicos">
+                            <label class="form-check-label" for="bUsaProdQuimicos">Ha tratado con productos químicos
+                                las plagas y enfermedades</label>
+                        </div>
+
+                        <div class="form-group d-flex">
+                            <input type="checkbox" class="form-check-input me-2" formControlName="bUsaProdNaturales"
+                                id="bUsaProdNaturales">
+                            <label class="form-check-label" for="bUsaProdNaturales">Ha tratado con productos naturales
+                                las plagas y enfermedades</label>
+                        </div>
+
+                        <div class="form-group d-flex">
+                            <input type="checkbox" class="form-check-input me-2"
+                                formControlName="bMetodoDiagnosticoCria" id="bMetodoDiagnosticoCria">
+                            <label class="form-check-label" for="bMetodoDiagnosticoCria">Tiene conocimiento de algún
+                                método de diagnóstico para las enfermedades de la cría</label>
+                        </div>
+
+                        <div class="form-group d-flex">
+                            <input type="checkbox" class="form-check-input me-2"
+                                formControlName="bMetodoDiagnosticoAbeja" id="bMetodoDiagnosticoAbeja">
+                            <label class="form-check-label" for="bMetodoDiagnosticoAbeja">Tiene conocimiento de algún
+                                método de diagnóstico para las enfermedades de las abejas adultas</label>
+                        </div>
+
+
+
+                        <div class="form-group d-flex">
+                            <input type="checkbox" class="form-check-input me-2"
+                                formControlName="bRutinaPrevencionPlaga" id="bRutinaPrevencionPlaga">
+                            <label class="form-check-label" for="bRutinaPrevencionPlaga">Tiene establecido una rutina
+                                de prevención para evitar las dispersión de plagas</label>
+                        </div>
+
+                        <div class="form-group d-flex">
+                            <input type="checkbox" class="form-check-input me-2" formControlName="bAlasDeformes"
+                                id="bAlasDeformes">
+                            <label class="form-check-label" for="bAlasDeformes">Ha notado alas deformes</label>
+                        </div>
+
+                        <div class="form-group d-flex">
+                            <input type="checkbox" class="form-check-input me-2"
+                                formControlName="bComportamientoAtipico" id="bComportamientoAtipico">
+                            <label class="form-check-label" for="bComportamientoAtipico">Ha notado comportamiento
+                                atípicos de las abejas</label>
+                        </div>
+
+                        <div class="form-group d-flex">
+                            <input type="checkbox" class="form-check-input me-2" formControlName="bCeldaCaracInusual"
+                                id="bCeldaCaracInusual">
+                            <label class="form-check-label" for="bCeldaCaracInusual">Ha notado celdas de cría con
+                                alguna característica inusual</label>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill" appSmartHint>
+                                <mat-label>¿De los siguientes tratamientos cuál realiza dentro de las cajas?</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">checklist</mat-icon>
+                                <mat-select formControlName="iIdsTratamientosDentro" multiple>
+
+                                    <mat-option *ngFor="let dentroCaja of lista_CatTratamientosDentroCaja"
+                                        [value]="dentroCaja.iIdTratamientosDentro">
+                                        {{ dentroCaja.cDescTratamientosDentro }}
+                                    </mat-option>
+                                </mat-select>
+                                <mat-hint>¿De los siguientes tratamientos cuál realiza dentro de las cajas?</mat-hint>
+
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill" appSmartHint>
+                                <mat-label>¿De los siguientes traramientos cuál realiza fuera de la colmena?</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">checklist</mat-icon>
+                                <mat-select formControlName="iIdsTratamientosFuera" multiple>
+
+                                    <mat-option *ngFor="let fueraCaja of lista_CatTratamientosFueraCaja"
+                                        [value]="fueraCaja.iIdTratamientosFuera">
+                                        {{ fueraCaja.cDescTratamientosFuera }}
+                                    </mat-option>
+                                </mat-select>
+                                <mat-hint>¿De los siguientes tratamientos cuál realiza fuera de la colmena?</mat-hint>
+                            </mat-form-field>
+                        </div>
+
+                    </mat-card-content>
+                </mat-expansion-panel>
+            </div>
+        </mat-accordion>
+        <div class="form-actions">
+            <button
+                [disabled]="!instrumentoForm.invalid || loading || estatusInstrumento === 4 || estatusInstrumento === 3"
+                mat-raised-button color="yellow" type="button" (click)="editarDatos()">
+                <mat-icon>edit_note</mat-icon>
+                Editar
+            </button>
+            <button
+                [disabled]="instrumentoForm.invalid || loading || estatusInstrumento === 4 || estatusInstrumento === 3"
+                mat-raised-button color="primary" type="button" (click)="guardarDatos()">
+                <mat-icon>save</mat-icon>
+                Guardar
+            </button>
+            <button [disabled]="loading || estatusInstrumento === 4 || estatusInstrumento === 3" mat-raised-button
+                color="accent" type="button" (click)="completarInstrumento()">
+                <mat-icon>check_circle</mat-icon>
+                Finalizar
+            </button>
+        </div>
+    </form>
+</div>

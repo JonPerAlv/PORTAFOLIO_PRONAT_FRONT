@@ -1,0 +1,662 @@
+.container-fluid {
+  padding: 20px;
+}
+
+.header {
+  margin-bottom: 30px;
+}
+
+.header h2 {
+  color: #2c3e50;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.header h2 i {
+  color: #3498db;
+  margin-right: 10px;
+}
+
+.subtitle {
+  color: #7f8c8d;
+  font-size: 14px;
+}
+
+.filters-card {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+.filters-card label {
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 5px;
+  display: block;
+}
+
+.table-container {
+  width: 100%;
+}
+
+.table-responsive {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.table {
+  margin-bottom: 0;
+}
+
+.table thead th {
+  background-color: #34495e;
+  color: white;
+  border: none;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 12px;
+  padding: 12px;
+}
+
+.table tbody td {
+  vertical-align: middle;
+  padding: 12px;
+  border-bottom: 1px solid #ecf0f1;
+}
+
+.table tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+.badge {
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.badge-active {
+  background-color: #27ae60;
+  color: white;
+}
+
+.badge-inactive {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.badge-info {
+  background-color: #3498db;
+  color: white;
+}
+
+.btn-sm {
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.spinner-border {
+  width: 3rem;
+  height: 3rem;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* ===== MODAL ESPECÍFICO (estilo PRONAT catálogos) ===== */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1040;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1050;
+  overflow: hidden;
+  outline: 0;
+}
+
+.modal.show {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  background-color: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 0.3rem;
+  box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.5);
+  z-index: 1060;
+}
+
+.modal-header {
+  padding: 1rem;
+  border-bottom: 1px solid #e9ecef;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.modal-body {
+  padding: 1rem;
+}
+
+.modal-footer {
+  padding: 1rem;
+  border-top: 1px solid #e9ecef;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.close {
+  font-size: 1.5rem;
+  font-weight: bold;
+  line-height: 1;
+  color: #000;
+  text-shadow: 0 1px 0 #fff;
+  opacity: 0.5;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.close:hover {
+  opacity: 0.75;
+}
+
+/* ===== FORM GROUPS EN MODAL ===== */
+.modal-body .form-group {
+  margin-bottom: 1rem;
+}
+
+.modal-body label {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.modal-body .form-control {
+  display: block;
+  width: 100%;
+  padding: 0.375rem 0.75rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #495057;
+  background-color: #fff;
+  background-clip: padding-box;
+  border: 1px solid #ced4da;
+  border-radius: 0.25rem;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.modal-body .form-control:focus {
+  color: #495057;
+  background-color: #fff;
+  border-color: #80bdff;
+  outline: 0;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.modal-body .form-control.is-invalid {
+  border-color: #dc3545;
+}
+
+.modal-body .invalid-feedback {
+  display: none;
+  width: 100%;
+  margin-top: 0.25rem;
+  font-size: 0.875em;
+  color: #dc3545;
+}
+
+.modal-body .form-control.is-invalid ~ .invalid-feedback {
+  display: block;
+}
+
+/* ===== BOTONES EN MODAL ===== */
+.modal-footer .btn {
+  padding: 0.375rem 0.75rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.15s ease-in-out;
+}
+
+.modal-footer .btn-primary {
+  color: #fff;
+  background-color: #007bff;
+  border-color: #007bff;
+}
+
+.modal-footer .btn-primary:hover {
+  background-color: #0056b3;
+  border-color: #004085;
+}
+
+.modal-footer .btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.modal-footer .btn-secondary {
+  color: #fff;
+  background-color: #6c757d;
+  border-color: #6c757d;
+}
+
+.modal-footer .btn-secondary:hover {
+  background-color: #545b62;
+  border-color: #4e555b;
+}
+
+.modal-footer .btn-secondary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.spinner-border-sm {
+  width: 1rem;
+  height: 1rem;
+  border-width: 0.2em;
+}
+
+.mr-2 {
+  margin-right: 0.5rem;
+}
+
+/* ===== MATERIAL TABLE ===== */
+.table-section {
+  margin-top: 20px;
+}
+
+.table-header-with-filters {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.table-subtitle h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin: 0;
+}
+
+.badge-inline {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #fff;
+  background-color: #3498db;
+  border-radius: 0.25rem;
+  margin-left: 0.5rem;
+}
+
+/* ===== BADGES DE ESTATUS MINI ===== */
+.status-badges-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.badge-mini {
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.badge-total {
+  background-color: #3498db;
+  color: white;
+}
+
+.badge-inicial {
+  background-color: #f39c12;
+  color: white;
+}
+
+.badge-proceso {
+  background-color: #3498db;
+  color: white;
+}
+
+.badge-concluido {
+  background-color: #27ae60;
+  color: white;
+}
+
+.badge-cancelado {
+  background-color: #95a5a6;
+  color: white;
+}
+
+/* ===== CHIPS DE MAT-CHIP ===== */
+.chip-activo {
+  background-color: #27ae60 !important;
+  color: white !important;
+}
+
+.chip-inactivo {
+  background-color: #e74c3c !important;
+  color: white !important;
+}
+
+.chip-inicial {
+  background-color: #f39c12 !important;
+  color: white !important;
+}
+
+.chip-proceso {
+  background-color: #3498db !important;
+  color: white !important;
+}
+
+.chip-concluido {
+  background-color: #27ae60 !important;
+  color: white !important;
+}
+
+.chip-cancelado {
+  background-color: #95a5a6 !important;
+  color: white !important;
+}
+
+/* ===== TABLA EXPANDIBLE ===== */
+.mat-elevation-z8 {
+  width: 100%;
+}
+
+.element-row {
+  cursor: pointer;
+}
+
+.element-row:hover {
+  background-color: #f5f5f5;
+}
+
+.expanded-row {
+  background-color: #f0f8ff !important;
+}
+
+.detail-row {
+  height: 0;
+}
+
+.element-detail {
+  overflow: hidden;
+  display: flex;
+}
+
+.detail-container {
+  width: 100%;
+  padding: 20px;
+  background-color: #f8f9fa;
+  border-top: 2px solid #3498db;
+}
+
+.detail-container h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.table-detalle {
+  background: white;
+  padding: 10px;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.table-detalle .mat-elevation-z4 {
+  box-shadow: none;
+}
+
+/* ===== PROGRESS BARS ELEGANTES ===== */
+.progress-container {
+  margin-top: 12px;
+  padding: 10px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+  border-radius: 8px;
+  border: 1px solid #e3e8ef;
+  transition: all 0.3s ease;
+}
+
+.progress-container:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transform: translateY(-2px);
+}
+
+.elegant-progress {
+  height: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+}
+
+::ng-deep .elegant-progress .mat-progress-bar-fill::after {
+  background: linear-gradient(90deg, #42a5f5 0%, #1976d2 100%);
+  animation: shimmer 2s infinite;
+}
+
+/* Colores semáforo por estatus */
+::ng-deep .progress-inicial .mat-progress-bar-fill::after {
+  background: linear-gradient(90deg, #ef5350 0%, #d32f2f 100%); /* rojo */
+}
+
+::ng-deep .progress-enproceso .mat-progress-bar-fill::after {
+  background: linear-gradient(90deg, #ffb74d 0%, #f57c00 100%); /* amarillo */
+}
+
+::ng-deep .progress-concluido .mat-progress-bar-fill::after {
+  background: linear-gradient(90deg, #66bb6a 0%, #388e3c 100%); /* verde */
+}
+
+::ng-deep .progress-low .mat-progress-bar-fill::after {
+  background: linear-gradient(90deg, #ef5350 0%, #d32f2f 100%);
+}
+
+::ng-deep .progress-medium .mat-progress-bar-fill::after {
+  background: linear-gradient(90deg, #ffa726 0%, #f57c00 100%);
+}
+
+::ng-deep .progress-high .mat-progress-bar-fill::after {
+  background: linear-gradient(90deg, #66bb6a 0%, #388e3c 100%);
+}
+
+@keyframes shimmer {
+  0% { opacity: 1; }
+  50% { opacity: 0.85; }
+  100% { opacity: 1; }
+}
+
+.progress-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: #34495e;
+}
+
+.progress-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  color: #1976d2;
+}
+
+.progress-text {
+  flex: 1;
+}
+
+.progress-text strong {
+  color: #1976d2;
+  font-weight: 600;
+}
+
+.progress-fraction {
+  font-size: 0.85rem;
+  color: #7f8c8d;
+  font-weight: 500;
+  background-color: #ecf0f1;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+/* Badge mejorados */
+.status-badges-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.badge-mini {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.badge-mini:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.badge-total {
+  /* kept for backward compatibility if used elsewhere - keep minimal neutral style */
+  background: #f0f4f8;
+  color: #2c3e50;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+/* Nuevo diseño para columna Total */
+.total-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.total-number {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #2c3e50;
+}
+
+.total-label {
+  font-size: 0.75rem;
+  color: #7f8c8d;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.total-limit {
+  font-size: 0.8rem;
+  color: #1976d2;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.badge-inicial {
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+  color: #1976d2;
+  border: 1px solid #90caf9;
+}
+
+.badge-proceso {
+  background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+  color: #f57c00;
+  border: 1px solid #ffb74d;
+}
+
+.badge-concluido {
+  background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+  color: #388e3c;
+  border: 1px solid #81c784;
+}
+
+.badge-cancelado {
+  background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+  color: #d32f2f;
+  border: 1px solid #ef5350;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .table-header-with-filters {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .status-badges-container {
+    flex-direction: column;
+  }
+  
+  .progress-container {
+    padding: 8px;
+  }
+  
+  .progress-label {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  
+  .badge-mini {
+    font-size: 0.75rem;
+    padding: 3px 8px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .table-container {
+    overflow-x: auto;
+  }
+}

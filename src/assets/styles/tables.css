@@ -1,0 +1,132 @@
+/**
+ * ============================================================================
+ * ESTILOS DE TABLAS - COLORES SÓLIDOS Y BORDES REDONDEADOS
+ * ============================================================================
+ */
+
+/* Make global table rules opt-in via the `.table` utility class so they
+   don't leak into third-party or library tables (e.g. Material datepicker). */
+.table th {
+    background: var(--color-guinda-dark) !important;
+    color: var(--color-beige-light) !important;
+    text-transform: uppercase !important;
+    border: 1px solid var(--color-gris-300) !important;
+    font-size: var(--font-size-xs) !important;
+    font-weight: var(--font-weight-bold) !important;
+    height: 40px !important;
+    vertical-align: middle !important;
+    padding: var(--spacing-sm) var(--spacing-md) !important;
+}
+
+.table tr td {
+    font-size: var(--font-size-sm) !important;
+    border: 1px solid var(--color-gris-300) !important;
+    padding: var(--spacing-sm) var(--spacing-md) !important;
+}
+
+table tbody tr:hover {
+    background-color: var(--color-gris-100);
+}
+
+.paginacion {
+    background: var(--color-gris-200) !important;
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-md);
+}
+
+.GridSinDatos {
+    background: var(--color-gris-200) !important;
+    padding: var(--spacing-xl);
+    text-align: center;
+    font-weight: var(--font-weight-medium);
+    color: var(--color-gris-700);
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    background-color: var(--color-blanco);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+}
+
+/* Redondear esquinas de la tabla */
+.table thead tr:first-child th:first-child {
+    border-top-left-radius: var(--border-radius-lg);
+}
+
+.table thead tr:first-child th:last-child {
+    border-top-right-radius: var(--border-radius-lg);
+}
+
+.table tbody tr:last-child td:first-child {
+    border-bottom-left-radius: var(--border-radius-lg);
+}
+
+.table tbody tr:last-child td:last-child {
+    border-bottom-right-radius: var(--border-radius-lg);
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: var(--color-gris-100);
+}
+
+/* CONFIGURACIÓN ESTÁNDAR DE PAGINADORES */
+.mat-paginator, .mat-mdc-paginator {
+    background: var(--color-gris-200) !important;
+}
+
+/* Clase para configuración estándar de paginadores: [15, 30, 45, 100] */
+.paginator-standard {
+    background: var(--color-gris-200) !important;
+}
+
+/* Estilos para mat-table Material Design */
+.mat-mdc-table, mat-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.mat-mdc-header-cell, mat-header-cell {
+    background: var(--color-guinda-dark) !important;
+    color: var(--color-beige-light) !important;
+    text-transform: uppercase !important;
+    font-weight: var(--font-weight-bold) !important;
+}
+
+/* TABLA RESPONSIVA CON OVERFLOW CONTROLADO */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background-color: var(--color-blanco);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+/* Estilos para celdas numéricas */
+.number-cell {
+    text-align: right !important;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Estilos para tablas compactas */
+.table-compact th,
+.table-compact td {
+    padding: var(--spacing-xs) var(--spacing-sm) !important;
+    font-size: var(--font-size-xs) !important;
+}

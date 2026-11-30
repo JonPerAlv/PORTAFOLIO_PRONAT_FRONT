@@ -1,0 +1,60 @@
+<div class="login-container">
+  <mat-card class="login-card">
+    <mat-card-content>
+      <form [formGroup]="formularioLogin" class="login-form">
+        <!-- Logo y título -->
+        <div class="login-header">
+          <img class="login-logo" src="assets/images/LOGO_0.png" alt="Logo PRONAT" aria-hidden="true">
+          <h2 class="login-subtitle0" style="size: 15pt;">PRONAT</h2>
+          <h1 class="login-title">Plataforma de Registro para la Operación Nacional del Acompañamiento Técnico</h1>
+
+        </div>
+        <p class="login-subtitle">Ingrese sus credenciales para acceder al sistema</p>
+
+        <!-- Campo de usuario -->
+        <mat-form-field appearance="outline" class="full-width">
+
+          <mat-label>Usuario</mat-label>
+          <input matInput formControlName="cUsuario" autocomplete="username" required
+            placeholder="Ingrese su nombre de usuario" aria-label="Nombre de usuario">
+          <mat-icon matSuffix aria-hidden="true">person</mat-icon>
+          <mat-hint>Ejemplo: {{'usuario@gmail.com'}}</mat-hint>
+          <mat-error *ngIf="formularioLogin.get('cUsuario')?.hasError('required')">
+            El nombre de usuario es obligatorio
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Campo de contraseña -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Contraseña</mat-label>
+          <input matInput [type]="ocultarPassword ? 'password' : 'text'" formControlName="cPassword"
+            autocomplete="current-password" required placeholder="Ingrese su contraseña" aria-label="Contraseña">
+          <button mat-icon-button matSuffix (click)="ocultarPassword = !ocultarPassword" type="button"
+            aria-label="Mostrar/ocultar contraseña">
+            <mat-icon>{{ocultarPassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+          </button>
+          <mat-hint>Mínimo 8 caracteres</mat-hint>
+          <mat-error *ngIf="formularioLogin.get('cPassword')?.hasError('required')">
+            La contraseña es obligatoria
+          </mat-error>
+        </mat-form-field>
+
+      
+        <button mat-raised-button color="primary" type="button" class="submit-button" (click)="iniciarSesion()"
+          [disabled]="formularioLogin.invalid || mostrarLoading" aria-label="Iniciar sesión">
+          <span *ngIf="!mostrarLoading">Ingresar</span>
+          <span *ngIf="mostrarLoading">Iniciando sesión...</span>
+          <mat-icon matSuffix aria-hidden="true">login</mat-icon>
+        </button>
+
+        <!-- Mensaje de carga -->
+        <div *ngIf="mostrarLoading" class="loading-indicator">
+          <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+          <p class="loading-text">Verificando credenciales...</p>
+        </div>
+
+
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

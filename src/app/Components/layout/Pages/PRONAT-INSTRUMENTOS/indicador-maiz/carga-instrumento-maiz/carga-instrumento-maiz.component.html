@@ -1,0 +1,1072 @@
+<div class="container">
+    <div class="page-header compact">
+        <div class="header-content">
+            <div class="header-text">
+                <h2>
+                    <img src="assets/icons/cultivos/maiz.svg" alt="Maíz" class="cultivo-icon-title">
+                    Indicadores Maíz
+                </h2>
+                <p class="subtitle">Cargue la información solicitada</p>
+            </div>
+            <div class="header-actions">
+                <button *ngIf="false" mat-raised-button class="btn-exportar" type="button" (click)="exportarExcel()"
+                    [disabled]="loading">
+                    <mat-icon>file_download</mat-icon>
+                    Exportar CSV
+                </button>
+                <button
+                    [disabled]="instrumentoForm.invalid || loading || estatusInstrumento === 4 || estatusInstrumento === 3"
+                    mat-raised-button color="primary" type="button" (click)="guardarDatos()">
+                    <mat-icon>save</mat-icon>
+                    Guardar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alerta de instrumento cancelado -->
+    <mat-card *ngIf="estatusInstrumento === 4"
+        style="background-color: #fff3cd; border-left: 4px solid #ff9800; margin: 20px; padding: 16px;">
+        <mat-card-content style="display: flex; align-items: center; padding: 0;">
+            <mat-icon
+                style="margin-right: 10px; color: #ff9800; font-size: 32px; width: 32px; height: 32px;">cancel</mat-icon>
+            <div>
+                <strong style="font-size: 16px; color: #856404;">INSTRUMENTO CANCELADO</strong>
+                <p style="margin: 4px 0 0 0; color: #856404;">Este instrumento no puede ser modificado porque ha sido
+                    cancelado.</p>
+            </div>
+        </mat-card-content>
+    </mat-card>
+
+    <!-- Alerta de instrumento completado -->
+    <mat-card *ngIf="estatusInstrumento === 3"
+        style="background-color: #e8f5e9; border-left: 4px solid #4caf50; margin: 20px; padding: 16px;">
+        <mat-card-content style="display: flex; align-items: center; padding: 0;">
+            <mat-icon
+                style="margin-right: 10px; color: #4caf50; font-size: 32px; width: 32px; height: 32px;">check_circle</mat-icon>
+            <div>
+                <strong style="font-size: 16px; color: #2e7d32;">INSTRUMENTO CONCLUIDO</strong>
+                <p style="margin: 4px 0 0 0; color: #2e7d32;">Este instrumento no puede ser modificado porque ha sido
+                    concluido.</p>
+            </div>
+        </mat-card-content>
+    </mat-card>
+
+    <form [formGroup]="instrumentoForm" (ngSubmit)="guardarDatos()" class="form-container">
+        <div *ngIf="loading">
+            <div class="text-center">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="sr-only">Cargando...</span>
+                </div>
+                <p class="mt-2">Obteniendo catálogos</p>
+            </div>
+        </div>
+        <mat-accordion class="example-headers-align" multi>
+            <div formGroupName="datosInstrumento">
+                <!-- I. DATOS GENERALES-->
+                <mat-expansion-panel class="mb-1" [disabled]="loading">
+                    <mat-expansion-panel-header class="panel-section-header">
+                        <mat-icon class="section-icon me-3">article_person</mat-icon>
+                        <mat-panel-title>I. DATOS GENERALES</mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <mat-card-content class="form-row">
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Técnico</mat-label>
+                                <input matInput formControlName="cTecnico" readonly>
+                                <mat-icon matPrefix>person</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>CURP Técnico</mat-label>
+                                <input matInput formControlName="cCURPTecnico" readonly>
+                                <mat-icon matPrefix>person</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Productor</mat-label>
+                                <input matInput formControlName="cProductor" readonly>
+                                <mat-icon matPrefix>person</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>CURP Productor</mat-label>
+                                <input matInput formControlName="cCURPProductor" readonly>
+                                <mat-icon matPrefix>person</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Entidad</mat-label>
+                                <input matInput formControlName="cEstado" readonly>
+                                <mat-icon matPrefix>map</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Municipio</mat-label>
+                                <input matInput formControlName="cMunicipio" readonly>
+                                <mat-icon matPrefix>location_city</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Localidad</mat-label>
+                                <input matInput formControlName="cLocalidad" readonly>
+                                <mat-icon matPrefix>home</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>ECA</mat-label>
+                                <input matInput formControlName="cEca" readonly>
+                                <mat-icon matPrefix>school</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Ubicación del predio</mat-label>
+                                <input matInput formControlName="cUbicacion" readonly>
+                                <mat-icon matPrefix>place</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Régimen de propiedad</mat-label>
+                                <input matInput formControlName="cRegimenPropiedad" readonly>
+                                <mat-icon matPrefix>real_estate_agent</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Superficie total (Ha)</mat-label>
+                                <input matInput formControlName="fSuperficie" readonly>
+                                <mat-icon matPrefix>straighten</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+
+
+
+                        <!--
+                    <div class="form-group">
+                        <mat-form-field appearance="fill">
+                            <mat-label>Régimen de agrario</mat-label>
+                            <input matInput formControlName="cRegimenAgrario" readonly>
+                            <mat-icon matPrefix>agriculture</mat-icon>
+                        </mat-form-field>
+                    </div>
+
+                    <div class="form-group">
+                        <mat-form-field appearance="fill">
+                            <mat-label>Región</mat-label>
+                            <input matInput formControlName="cRegion" readonly>
+                            <mat-icon matPrefix>south_america</mat-icon>
+                        </mat-form-field>
+                    </div>
+
+                    <div class="form-group">
+                        <mat-form-field appearance="fill">
+                            <mat-label>Beneficiario Pbp</mat-label>
+                            <input matInput formControlName="cBeneficiario" readonly>
+                            <mat-icon matPrefix>person</mat-icon>
+                        </mat-form-field>
+                    </div>
+
+                    <div class="form-group">
+                        <mat-form-field appearance="fill">
+                            <mat-label>Fecha</mat-label>
+                            <input matInput formControlName="dFecha" readonly>
+                            <mat-icon matPrefix>event</mat-icon>
+                        </mat-form-field>
+                    </div>
+
+                    <div class="form-group">
+                        <mat-form-field appearance="fill">
+                            <mat-label>Clima</mat-label>
+                            <mat-icon matPrefix class="form-field-icon">ac_unit</mat-icon>
+                            <mat-select formControlName="cClima">
+                                <mat-option *ngFor="let clima of lista_CatClimas" [value]="clima.iIdClima">
+                                    {{ clima.cDescClima }}
+                                </mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+
+                    <div class="form-group">
+                        <mat-form-field appearance="fill">
+                            <mat-label>Régimen hídrico</mat-label>
+                            <input matInput formControlName="cRegimenHidrico" readonly>
+                            <mat-icon matPrefix>water</mat-icon>
+                        </mat-form-field>
+                    </div>
+
+                    <div class="form-group">
+                        <mat-form-field appearance="fill">
+                            <mat-label>Sistema productivo</mat-label>
+                            <mat-icon matPrefix class="form-field-icon">spa</mat-icon>
+                            <mat-select formControlName="cSistemaProductivo">
+                                <mat-option *ngFor="let sistProd of lista_CatSistemaProductivo"
+                                    [value]="sistProd.iIdSistProd">
+                                    {{ sistProd.cDescSistProd }}
+                                </mat-option>
+                            </mat-select>
+
+                        </mat-form-field>
+                    </div>
+
+
+                    <div class="form-group">
+                        <mat-form-field appearance="fill">
+                            <mat-label>Ciclo Agricola</mat-label>
+                            <input matInput formControlName="cCicloAgricola" readonly>
+                            <mat-icon matPrefix>calendar_today</mat-icon>
+                        </mat-form-field>
+                    </div>
+
+                    -->
+
+
+
+                    </mat-card-content>
+                </mat-expansion-panel>
+            </div>
+            <div formGroupName="instrumentoMaiz">
+                <!-- II. DATOS DE LA UNIDAD DE PRODUCCION -->
+                <mat-expansion-panel class="mb-1" [disabled]="loading">
+                    <mat-expansion-panel-header class="panel-section-header">
+                        <mat-icon class="section-icon me-3">compost</mat-icon>
+                        <mat-panel-title>II. DATOS DE LA UNIDAD DE PRODUCCION</mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <mat-card-content class="form-row">
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Ciclo agrícola {{getRequeridTetxt('iIdCicloAgricola')}}</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">360</mat-icon>
+                                <mat-select formControlName="iIdCicloAgricola">
+
+                                    <mat-option *ngFor="let ciclo of lista_CatCicloAgricola"
+                                        [value]="ciclo.iIdCicloAgricola">
+                                        {{ ciclo.cDescCicloAgricola }}
+                                    </mat-option>
+                                </mat-select>
+                                <mat-error *ngIf="hasRequired('iIdCicloAgricola')">Campo requerido</mat-error>
+                            </mat-form-field>
+                        </div>
+                        <!--
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Avance en Transición Agroecologica(%)</mat-label>
+                                <input matInput formControlName="iAvanceTranAgro" maxlength="2" type="number">
+                                    
+                                <mat-icon matPrefix>highlight_alt</mat-icon>
+                                <mat-error *ngIf="instrumentoMaiz.get('iAvanceTranAgro')?.hasError('integerOnly') ">
+                                    El porcentaje debe ser un número entero
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoMaiz.get('iAvanceTranAgro')?.hasError('integerRange')">
+                                    Indica un porcentaje entre 1 y 100
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                        -->
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Textura {{getRequeridTetxt('iIdTextura')}}</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">texture</mat-icon>
+                                <mat-select formControlName="iIdTextura">
+                                    <mat-option *ngFor="let textura of lista_CatTexturas" [value]="textura.iIdTextura">
+                                        {{ textura.cDescTextura }}
+                                    </mat-option>
+                                </mat-select>
+                                <mat-error *ngIf="hasRequired('iIdTextura')">Campo requerido</mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Pendiente {{getRequeridTetxt('fPendiente')}}</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">text_rotation_angledown</mat-icon>
+                                <input matInput formControlName="fPendiente" maxlength="2" type="number">
+                                <mat-error *ngIf="hasRequired('fPendiente')">Campo requerido</mat-error>
+                                <mat-error *ngIf="instrumentoMaiz.get('fPendiente')?.hasError('invalidFormat') ">
+                                    Indica solo dos decimales
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoMaiz.get('fPendiente')?.hasError('rangeDecimal')">
+                                    Indica la pendiente entre 0 y 45
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>PH {{getRequeridTetxt('fPh')}}</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">water_ph</mat-icon>
+                                <input matInput formControlName="fPh" maxlength="2" type="number">
+                                <mat-error *ngIf="hasRequired('fPh')">Campo requerido</mat-error>
+                                <mat-error *ngIf="instrumentoMaiz.get('fPh')?.hasError('invalidFormat') ">
+                                    Indica solo dos decimales
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoMaiz.get('fPh')?.hasError('rangeDecimal')">
+                                    Indica el PH entre 4 y 9
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>CE-mS {{getRequeridTetxt('fCe')}}</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">electric_bolt</mat-icon>
+                                <input matInput formControlName="fCe" maxlength="2" type="number">
+                                <mat-error *ngIf="hasRequired('fCe')">Campo requerido</mat-error>
+                                <mat-error *ngIf="instrumentoMaiz.get('fCe')?.hasError('invalidFormat') ">
+                                    Indica solo dos decimales
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoMaiz.get('fCe')?.hasError('rangeDecimal')">
+                                    Indica el CE entre 0.05 y 7
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>ORP {{getRequeridTetxt('iOrp')}}</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">water_orp</mat-icon>
+                                <input matInput formControlName="iOrp" maxlength="2" type="number">
+                                <mat-error *ngIf="hasRequired('iOrp')">Campo requerido</mat-error>
+                                <mat-error *ngIf="instrumentoMaiz.get('iOrp')?.hasError('integerOnly') ">
+                                    El ORP debe ser un número entero
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoMaiz.get('iOrp')?.hasError('integerRange')">
+                                    Indica un ORP entre -300 y 350
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Materia Organica {{getRequeridTetxt('fMateriaOrganica')}}</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">compost</mat-icon>
+                                <input matInput formControlName="fMateriaOrganica" maxlength="2" type="number">
+                                <mat-error *ngIf="hasRequired('fMateriaOrganica')">Campo requerido</mat-error>
+                                <mat-error *ngIf="instrumentoMaiz.get('fMateriaOrganica')?.hasError('invalidFormat') ">
+                                    Indica solo dos decimales
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoMaiz.get('fMateriaOrganica')?.hasError('rangeDecimal')">
+                                    Indica la Materia Organica entre 0.5 y 7
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+
+                    </mat-card-content>
+                </mat-expansion-panel>
+                <!--III. CULTIVO-->
+                <mat-expansion-panel class="mb-1" [disabled]="loading">
+                    <mat-expansion-panel-header class="panel-section-header">
+                        <mat-icon class="section-icon me-3">agriculture</mat-icon>
+                        <mat-panel-title>III. CULTIVO</mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <mat-card-content class="form-row">
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Fecha de siembra {{getRequeridTetxt('dFechaSiembra')}}</mat-label>
+                                <input [min]="minDate" pattern="[^*]+" matInput [matDatepicker]="pickerFechaSiembra"
+                                    formControlName="dFechaSiembra">
+
+                                <mat-datepicker-toggle matSuffix [for]="pickerFechaSiembra"></mat-datepicker-toggle>
+                                <mat-datepicker #pickerFechaSiembra></mat-datepicker>
+                                <mat-icon matPrefix>event</mat-icon>
+                                <mat-error>Ingrese una fecha válida</mat-error>
+                                <mat-error *ngIf="hasRequired('dFechaSiembra')">Campo requerido</mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Fecha de cosecha {{getRequeridTetxt('dFechaCosecha')}}</mat-label>
+                                <input [min]="minDate" pattern="[^*]+" matInput [matDatepicker]="pickerFechaCosecha"
+                                    formControlName="dFechaCosecha">
+
+                                <mat-datepicker-toggle matSuffix [for]="pickerFechaCosecha"></mat-datepicker-toggle>
+                                <mat-datepicker #pickerFechaCosecha></mat-datepicker>
+                                <mat-icon matPrefix>event</mat-icon>
+                                <mat-error>Ingrese una fecha válida</mat-error>
+                                <mat-error *ngIf="hasRequired('dFechaCosecha')">Campo requerido</mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Semilla {{getRequeridTetxt('iIdSemilla')}}</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">grain</mat-icon>
+                                <mat-select formControlName="iIdSemilla">
+
+                                    <mat-option *ngFor="let semilla of lista_CatSemillas" [value]="semilla.iIdSemilla">
+                                        {{ semilla.cDescSemilla }}
+                                    </mat-option>
+                                </mat-select>
+                                <mat-error *ngIf="hasRequired('iIdSemilla')">Campo requerido</mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Color de la semilla {{getRequeridTetxt('iIdColorSemilla')}}</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">nature</mat-icon>
+                                <mat-select formControlName="iIdColorSemilla">
+
+                                    <mat-option *ngFor="let colorSemilla of lista_CatColorSemilla"
+                                        [value]="colorSemilla.iIdColorSemilla">
+                                        {{ colorSemilla.cDescColorSemilla }}
+                                    </mat-option>
+                                </mat-select>
+                                <mat-error *ngIf="hasRequired('iIdColorSemilla')">Campo requerido</mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Nombre comercial o local {{getRequeridTetxt('cNombreComercial')}}</mat-label>
+                                <input matInput formControlName="cNombreComercial">
+
+                                <mat-icon matPrefix>local_florist</mat-icon>
+                                <mat-error *ngIf="instrumentoMaiz.get('cNombreComercial')?.hasError('pattern')">
+                                    Solo se permiten letras mayusculas, guiones, espacios y números
+                                </mat-error>
+
+                                <mat-error *ngIf="hasRequired('cNombreComercial')">Campo requerido</mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Variedad {{getRequeridTetxt('cVariedad')}}</mat-label>
+                                <input matInput formControlName="cVariedad">
+
+                                <mat-icon matPrefix>forest</mat-icon>
+                                <mat-error *ngIf="instrumentoMaiz.get('cVariedad')?.hasError('pattern')">
+                                    Solo se permiten letras mayusculas y números
+                                </mat-error>
+                                <mat-error *ngIf="hasRequired('cVariedad')">Campo requerido</mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Raza del cultivo {{getRequeridTetxt('iIdRazaCultivo')}}</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">emoji_nature</mat-icon>
+                                <mat-select formControlName="iIdRazaCultivo">
+
+                                    <mat-option *ngFor="let raza of lista_CatRazaCultivo" [value]="raza.iIdRazaCultivo">
+                                        {{ raza.cDescRazaCultivo }}
+                                    </mat-option>
+                                </mat-select>
+                                <mat-error *ngIf="hasRequired('iIdRazaCultivo')">Campo requerido</mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Régimen hídrico {{getRequeridTetxt('iIdRegimenHidricoInst')}}</mat-label>
+                                <mat-icon matPrefix class="form-field-icon">water</mat-icon>
+                                <mat-select formControlName="iIdRegimenHidricoInst">
+
+                                    <mat-option *ngFor="let regimen of lista_CatRegimenHidricoInst"
+                                        [value]="regimen.iIdRegimenHidricoInst">
+                                        {{ regimen.cDescRegimenHidricoInst }}
+                                    </mat-option>
+                                </mat-select>
+                                <mat-error *ngIf="hasRequired('iIdRegimenHidricoInst')">Campo requerido</mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label># Integrantes de la Unidad Familiar
+                                    {{getRequeridTetxt('iIntegrantes')}}</mat-label>
+                                <input matInput formControlName="iIntegrantes" type="number">
+
+                                <mat-icon matPrefix>group</mat-icon>
+                                <mat-error *ngIf="hasRequired('iIntegrantes')">Campo requerido</mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Solo en caso de siniestro, elija el porcentaje afectado %</mat-label>
+                                <mat-icon matPrefix>percent</mat-icon>
+                                <mat-select formControlName="iIdPorcentajeSiniestro">
+                                    <mat-option>SIN SINIESTRO</mat-option>
+                                    <mat-option *ngFor="let porcentaje of lista_CatPorcentajeSiniestro"
+                                        [value]="porcentaje.iIdPorcentajeSiniestro">
+                                        {{ porcentaje.cDescPorcentajeSiniestro }}
+                                    </mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Tipo de siniestro</mat-label>
+                                <mat-icon matPrefix>flood</mat-icon>
+                                <mat-select multiple formControlName="iIdTipoSiniestro">
+
+                                    <mat-option *ngFor="let tipoSinientro of lista_CatTipoSiniestro"
+                                        [value]="tipoSinientro.iIdTipoSiniestro">
+                                        {{ tipoSinientro.cDescTipoSiniestro }}
+                                    </mat-option>
+                                </mat-select>
+
+                            </mat-form-field>
+                        </div>
+
+                    </mat-card-content>
+                </mat-expansion-panel>
+                <!--IV. REPORTE DE PRACTICAS POR ETAPA-->
+                <mat-expansion-panel class="mb-1" [disabled]="loading">
+                    <mat-expansion-panel-header class="panel-section-header">
+                        <mat-icon class="section-icon me-3">grass</mat-icon>
+                        <mat-panel-title>IV. REPORTE DE PRACTICAS POR ETAPA</mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <mat-card-content class="mt-1">
+                        <div class="mt-3" formGroupName="gastosEtapa">
+                            <mat-accordion class="mt-1" multi>
+                                <mat-expansion-panel [class]="getStyleHeader(etapa)"
+                                    *ngFor="let etapa of lista_CatEtapa">
+                                    <mat-expansion-panel-header>
+                                        <mat-panel-title>
+                                            <mat-icon>checklist</mat-icon>
+                                        </mat-panel-title>
+                                        <mat-panel-description>
+                                            {{etapa.cDescEtapa}}
+
+                                            <button type="button" class="agregar-etapa-button"
+                                                [disabled]="deshabilitarEtapaRiego(etapa.iIdEtapa)"
+                                                *ngIf=" etapa.iIdEtapa !== catEtapasMaiz.OTROS_GASTOS && estatusInstrumento !== 4 && estatusInstrumento !== 3 "
+                                                (click)="agregarPractica($event, etapa)">
+                                                <mat-icon>add_circle</mat-icon>
+                                            </button>
+
+
+                                        </mat-panel-description>
+                                    </mat-expansion-panel-header>
+
+                                    <div class="table-responsive mt-3">
+                                        <div class="form-group">
+                                            <mat-form-field appearance="fill">
+                                                <mat-label>Gasto total de {{etapa.cDescEtapa}} ($/ha.)
+                                                    {{getRequeridTetxt('fGastoEtapa_' + etapa.iIdEtapa)}}</mat-label>
+                                                <mat-icon matPrefix class="form-field-icon">price_check</mat-icon>
+                                                <input type="number" matInput
+                                                    formControlName="fGastoEtapa_{{etapa.iIdEtapa}}">
+                                                <mat-error *ngIf="hasRequired('fGastoEtapa_' + etapa.iIdEtapa)">Campo
+                                                    requerido</mat-error>
+
+                                                <mat-error
+                                                    *ngIf="instrumentoMaizGastosEtapa.get('fGastoEtapa_' + etapa.iIdEtapa)?.hasError('invalidFormat') ">
+                                                    Indica solo cantidades con dos decimales
+                                                </mat-error>
+                                                <mat-error
+                                                    *ngIf="instrumentoMaizGastosEtapa.get('fGastoEtapa_' + etapa.iIdEtapa)?.hasError('rangeDecimal')">
+                                                    Indica gastos entre {{getLaborPorEtapa(etapa)}}
+                                                </mat-error>
+                                            </mat-form-field>
+                                            <div class="text-danger renidmiento-error" *ngIf="gastoSumaError">
+                                                La suma de los gastos no debe exceder un total de:
+                                                {{gastoSumaError.max | number:'1.2-2'}}.
+                                            </div>
+                                        </div>
+                                        <table *ngIf="etapa.iIdEtapa != catEtapasMaiz.OTROS_GASTOS" mat-table
+                                            [dataSource]="getDataSource(etapa)" matSort class="mat-elevation-z8">
+
+                                            <ng-container matColumnDef="cDescPractica">
+                                                <th mat-header-cell *matHeaderCellDef mat-sort-header>PRACTICA</th>
+                                                <td mat-cell *matCellDef="let row">{{row.practica.cDescPractica}}</td>
+                                            </ng-container>
+
+                                            <ng-container matColumnDef="cDescMes">
+                                                <th mat-header-cell *matHeaderCellDef mat-sort-header>MES</th>
+                                                <td mat-cell *matCellDef="let row">{{row.mes.cDescMes}}</td>
+                                            </ng-container>
+
+                                            <ng-container matColumnDef="cDescTipoManejo">
+                                                <th mat-header-cell *matHeaderCellDef mat-sort-header>TIPO MANEJO</th>
+                                                <td mat-cell *matCellDef="let row">{{row.tipoManejo.cDescTipoManejo}}
+                                                </td>
+                                            </ng-container>
+
+                                            <ng-container matColumnDef="cDescInsumo">
+                                                <th mat-header-cell *matHeaderCellDef mat-sort-header>INSUMO APLICADO
+                                                </th>
+                                                <td mat-cell *matCellDef="let row">{{row.insumo.cDescInsumo}}</td>
+                                            </ng-container>
+
+                                            <ng-container matColumnDef="iCantidadAplicada">
+                                                <th mat-header-cell *matHeaderCellDef mat-sort-header>Cantidad aplicada
+                                                    por
+                                                    ha
+                                                </th>
+                                                <td mat-cell *matCellDef="let row">{{row.iCantidadAplicada}}</td>
+                                            </ng-container>
+
+                                            <ng-container matColumnDef="cDescUnidad">
+                                                <th mat-header-cell *matHeaderCellDef mat-sort-header>UNIDAD</th>
+                                                <td mat-cell *matCellDef="let row">{{row.unidad.cDescUnidad}}</td>
+                                            </ng-container>
+
+                                            <ng-container matColumnDef="iJornalServicio">
+                                                <th mat-header-cell *matHeaderCellDef mat-sort-header>JORNAL/SERVICIO
+                                                    (HA)
+                                                </th>
+                                                <td mat-cell *matCellDef="let row">{{row.iJornalServicio}}</td>
+                                            </ng-container>
+
+
+                                            <ng-container matColumnDef="actions">
+                                                <th mat-header-cell *matHeaderCellDef class="actions-header">Acciones
+                                                </th>
+                                                <td mat-cell *matCellDef="let row" class="actions-cell">
+                                                    <div class="d-flex">
+                                                        <button mat-mini-fab type="button"
+                                                            [disabled]="estatusInstrumento === 4 || estatusInstrumento === 3 || loading"
+                                                            (click)="editarPractica(etapa, row)" color="primary mx-1">
+                                                            <mat-icon>edit</mat-icon>
+                                                        </button>
+                                                        <button mat-mini-fab type="button"
+                                                            [disabled]="estatusInstrumento === 4 || estatusInstrumento === 3 || loading"
+                                                            (click)="eliminarPractica(row)" color="primary">
+                                                            <mat-icon>delete</mat-icon>
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </ng-container>
+
+                                            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                                            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                                        </table>
+                                    </div>
+
+                                </mat-expansion-panel>
+
+                            </mat-accordion>
+                        </div>
+                        <div class="text-end m-2">
+                            Inversión total de la producción: <strong>{{ calcularInversionTotal() }}</strong>
+                        </div>
+
+                    </mat-card-content>
+                </mat-expansion-panel>
+                <!--V. INDICADORES DE RENTABILIDAD-->
+                <mat-expansion-panel class="mb-1" [disabled]="loading">
+                    <mat-expansion-panel-header class="panel-section-header">
+                        <mat-icon class="section-icon me-3">trending_up</mat-icon>
+                        <mat-panel-title>V. INDICADORES DE RENTABILIDAD</mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <mat-card-content class="form-row">
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Superficie con manejo en transición (Ha)
+                                    {{getRequeridTetxt('fSuperficieTransicion')}}</mat-label>
+                                <input matInput formControlName="fSuperficieTransicion" type="number">
+                                <mat-icon matPrefix>texture</mat-icon>
+                                <mat-error *ngIf="hasRequired('fSuperficieTransicion')">Campo requerido</mat-error>
+                            </mat-form-field>
+                            <div class="text-danger renidmiento-error" *ngIf="superficieSumaError">
+                                La suma de las superficies no debe exceder la superficie total:
+                                {{superficieSumaError.max}}.
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <!--  <mat-label>Rendimiento en Transición (ton/ha)</mat-label> -->
+                                <mat-label>Rendimiento en Transacisión (ton/ha)
+                                    {{getRequeridTetxt('fRendimientoTransicion')}}</mat-label>
+                                <input matInput formControlName="fRendimientoTransicion" type="number">
+                                <mat-icon matPrefix>data_thresholding</mat-icon>
+                                <mat-error *ngIf="hasRequired('fRendimientoTransicion')">Campo requerido</mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoMaiz.get('fRendimientoTransicion')?.hasError('invalidFormat') ">
+                                    Indica solo dos decimales
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoMaiz.get('fRendimientoTransicion')?.hasError('rangeDecimal')">
+                                    Indica el rendimiento entre {{rangoMjnimoRedimiento}} y
+                                    {{limiteRendimientoTransicion}}
+                                </mat-error>
+                            </mat-form-field>
+                            <div class="text-danger renidmiento-error" *ngIf="rendimientoSumaError">
+                                La suma de los rendimientos no debe exceder {{limiteRendimientoTransicion}}.
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Superficie con manejo Convencional (Ha)
+                                    {{getRequeridTetxt('fSuperficieConvencional')}}</mat-label>
+                                <input matInput formControlName="fSuperficieConvencional" type="number">
+                                <mat-icon matPrefix>texture</mat-icon>
+                                <mat-error *ngIf="hasRequired('fSuperficieConvencional')">Campo requerido</mat-error>
+                            </mat-form-field>
+                            <div class="text-danger renidmiento-error" *ngIf="superficieSumaError">
+                                La suma de las superficies no debe exceder la superficie total:
+                                {{superficieSumaError.max}}.
+                            </div>
+                        </div>
+
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Rendimiento convencional (ton/ha)
+                                    {{getRequeridTetxt('fRendimientoConvencional')}}</mat-label>
+                                <input matInput formControlName="fRendimientoConvencional" type="number">
+                                <mat-icon matPrefix>data_thresholding</mat-icon>
+                                <mat-error *ngIf="hasRequired('fRendimientoConvencional')">Campo requerido</mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoMaiz.get('fRendimientoConvencional')?.hasError('invalidFormat') ">
+                                    Indica solo dos decimales
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoMaiz.get('fRendimientoConvencional')?.hasError('rangeDecimal')">
+                                    Indica el porcentaje entre {{rangoMjnimoRedimiento}} y
+                                    {{limiteRendimientoConvencional}}
+                                </mat-error>
+                            </mat-form-field>
+                            <div class="text-danger renidmiento-error" *ngIf="rendimientoSumaError">
+                                La suma de los rendimientos no debe exceder {{limiteRendimientoTransicion}}.
+                            </div>
+                        </div>
+
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <!--<mat-label>Costo de Producción en Transición ($/ha)</mat-label>-->
+                                <mat-label>Costo total</mat-label>
+                                <input matInput formControlName="fCostoTransicion">
+                                <mat-icon matPrefix>paid</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+                        <!--
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Costo de Producción en Convecional ($/ha)</mat-label>
+                                <input matInput formControlName="fCostoConvencional">
+                                <mat-icon matPrefix>paid</mat-icon>
+                                <mat-error
+                                    *ngIf="instrumentoMaiz.get('fCostoConvencional')?.hasError('invalidFormat') ">
+                                    Indica solo dos decimales
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoMaiz.get('fCostoConvencional')?.hasError('rangeDecimal')">
+                                    Indica el porcentaje entre 1 y {{limiteProduccionConvencional}}
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        -->
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Porcentaje de superficie en manejo Agroecológico</mat-label>
+                                <input matInput formControlName="fPorcentajeSuperficieAgroecologico" readonly>
+                                <mat-icon matPrefix>percent</mat-icon>
+                            </mat-form-field>
+                        </div>
+
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Inversion en Bioninsumos por ($/ha)
+                                    {{getRequeridTetxt('fInversionBioninsumos')}}</mat-label>
+                                <input matInput formControlName="fInversionBioninsumos" type="number">
+                                <mat-icon matPrefix>savings</mat-icon>
+                                <mat-error *ngIf="hasRequired('fInversionBioninsumos')">Campo requerido</mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoMaiz.get('fInversionBioninsumos')?.hasError('invalidFormat') ">
+                                    Indica solo dos decimales
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoMaiz.get('fInversionBioninsumos')?.hasError('rangeDecimal')">
+                                    Indica el porcentaje entre 100 y 15,000
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Inversion en Agroquimicos ($/ha) </mat-label>
+                                <input matInput formControlName="fInversionAgroquimicos" type="number">
+                                <mat-icon matPrefix>savings</mat-icon>
+                                <mat-error
+                                    *ngIf="instrumentoMaiz.get('fInversionAgroquimicos')?.hasError('invalidFormat') ">
+                                    Indica solo dos decimales
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoMaiz.get('fInversionAgroquimicos')?.hasError('rangeDecimal')">
+                                    Indica el porcentaje entre 0 y 20,000
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+
+                    </mat-card-content>
+                </mat-expansion-panel>
+                <!--VI. DESTINO DE LA PRODUCCION-->
+                <mat-expansion-panel class="mb-1" [disabled]="loading">
+                    <mat-expansion-panel-header class="panel-section-header">
+                        <mat-icon class="section-icon me-3">airline_stops</mat-icon>
+                        <mat-panel-title>VI. DESTINO DE LA PRODUCCION</mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <mat-card-content class="form-row">
+                        <div class="form-group-2">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Destino de la Producción 1
+                                    {{getRequeridTetxt('iIdDestinoProduccion1')}}</mat-label>
+                                <mat-icon matPrefix>tour</mat-icon>
+                                <mat-select formControlName="iIdDestinoProduccion1">
+                                    <mat-option>SIN DESTINO</mat-option>
+                                    <mat-option *ngFor="let destino of lista_CatDestinoProduccion"
+                                        [value]="destino.iIdDestinoProduccion">
+                                        {{ destino.cDescDestinoProduccion }}
+                                    </mat-option>
+                                </mat-select>
+                                <mat-error *ngIf="hasRequired('iIdDestinoProduccion1')">Campo requerido</mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group-2">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Porcentaje de la Producción 1
+                                    {{getRequeridTetxt('fPorcentajeDestinoProduccion1')}}</mat-label>
+                                <mat-icon matPrefix>percent</mat-icon>
+                                <input matInput formControlName="fPorcentajeDestinoProduccion1" maxlength="2"
+                                    type="number">
+                                <mat-error
+                                    *ngIf="instrumentoMaiz.get('fPorcentajeDestinoProduccion1')?.hasError('invalidFormat') ">
+                                    Indica solo dos decimales
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoMaiz.get('fPorcentajeDestinoProduccion1')?.hasError('rangeDecimal')">
+                                    Indica el porcentaje entre 1 y 100
+                                </mat-error>
+                                <mat-error *ngIf="hasRequired('fPorcentajeDestinoProduccion1')">Campo
+                                    requerido</mat-error>
+                            </mat-form-field>
+                            
+                            <div class="text-danger renidmiento-error" *ngIf="porcentajeSumaError && getRequeridTetxt('fPorcentajeDestinoProduccion1')">
+                                La suma de los porcentajes debe ser {{porcentajeSumaError.max}}.
+                            </div>
+                            
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Precio de Venta Destino de la Producción 1
+                                    {{getRequeridTetxt('fPrecioVentaDestino1')}}</mat-label>
+                                <input matInput formControlName="fPrecioVentaDestino1" type="number">
+                                <mat-icon matPrefix>request_page</mat-icon>
+                                <mat-error
+                                    *ngIf="instrumentoMaiz.get('fPrecioVentaDestino1')?.hasError('invalidFormat') ">
+                                    Indica solo dos decimales
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoMaiz.get('fPrecioVentaDestino1')?.hasError('rangeDecimal')">
+                                    Indica el precio entre 1,000 y 35,000
+                                </mat-error>
+                                <mat-error *ngIf="hasRequired('fPrecioVentaDestino1')">Campo requerido</mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group-2">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Destino de la Producción 2</mat-label>
+                                <mat-icon matPrefix>tour</mat-icon>
+                                <mat-select formControlName="iIdDestinoProduccion2">
+                                    <mat-option>SIN DESTINO</mat-option>
+                                    <mat-option *ngFor="let destino of lista_CatDestinoProduccion"
+                                        [value]="destino.iIdDestinoProduccion">
+                                        {{ destino.cDescDestinoProduccion }}
+                                    </mat-option>
+                                </mat-select>
+                                <mat-error *ngIf="hasRequired('iIdDestinoProduccion2')">Campo requerido</mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group-2">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Porcentaje de la Producción 2</mat-label>
+                                <mat-icon matPrefix>percent</mat-icon>
+                                <input matInput formControlName="fPorcentajeDestinoProduccion2" maxlength="2"
+                                    type="number">
+
+                                <mat-error
+                                    *ngIf="instrumentoMaiz.get('fPorcentajeDestinoProduccion2')?.hasError('invalidFormat') ">
+                                    Indica solo dos decimales
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoMaiz.get('fPorcentajeDestinoProduccion2')?.hasError('rangeDecimal')">
+                                    Indica el porcentaje entre 1 y 100
+                                </mat-error>
+                                <mat-error *ngIf="hasRequired('fPorcentajeDestinoProduccion2')">Campo
+                                    requerido</mat-error>
+                            </mat-form-field>
+                            
+                            <div class="text-danger renidmiento-error" *ngIf="porcentajeSumaError && getRequeridTetxt('fPorcentajeDestinoProduccion2')">
+                                La suma de los porcentajes debe ser {{porcentajeSumaError.max}}.
+                            </div>
+                            
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Precio de Venta Destino de la Producción 2</mat-label>
+                                <input matInput formControlName="fPrecioVentaDestino2" type="number">
+                                <mat-icon matPrefix>request_page</mat-icon>
+                                <mat-error
+                                    *ngIf="instrumentoMaiz.get('fPrecioVentaDestino2')?.hasError('invalidFormat') ">
+                                    Indica solo dos decimales
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoMaiz.get('fPrecioVentaDestino2')?.hasError('rangeDecimal')">
+                                    Indica el precio entre 1,000 y 35,000
+                                </mat-error>
+                                <mat-error *ngIf="hasRequired('fPrecioVentaDestino2')">Campo requerido</mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group-2">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Destino de la Producción 3</mat-label>
+                                <mat-icon matPrefix>tour</mat-icon>
+                                <mat-select formControlName="iIdDestinoProduccion3">
+                                    <mat-option>SIN DESTINO</mat-option>
+                                    <mat-option *ngFor="let destino of lista_CatDestinoProduccion"
+                                        [value]="destino.iIdDestinoProduccion">
+                                        {{ destino.cDescDestinoProduccion }}
+                                    </mat-option>
+                                </mat-select>
+                                <mat-error *ngIf="hasRequired('iIdDestinoProduccion3')">Campo requerido</mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <div class="form-group-2">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Porcentaje de la Producción 3</mat-label>
+                                <mat-icon matPrefix>percent</mat-icon>
+                                <input matInput formControlName="fPorcentajeDestinoProduccion3" maxlength="2"
+                                    type="number">
+
+                                <mat-error
+                                    *ngIf="instrumentoMaiz.get('fPorcentajeDestinoProduccion3')?.hasError('invalidFormat') ">
+                                    Indica solo dos decimales
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoMaiz.get('fPorcentajeDestinoProduccion3')?.hasError('rangeDecimal')">
+                                    Indica el porcentaje entre 1 y 100
+                                </mat-error>
+                                <mat-error *ngIf="hasRequired('fPorcentajeDestinoProduccion3')">Campo
+                                    requerido</mat-error>
+                            </mat-form-field>
+                            
+                            <div class="text-danger renidmiento-error" *ngIf="porcentajeSumaError && getRequeridTetxt('fPorcentajeDestinoProduccion3')">
+                                La suma de los porcentajes debe ser {{porcentajeSumaError.max}}.
+                            </div>
+                            
+                        </div>
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Precio de Venta Destino de la Producción 3</mat-label>
+                                <input matInput formControlName="fPrecioVentaDestino3" type="number">
+                                <mat-icon matPrefix>request_page</mat-icon>
+                                <mat-error
+                                    *ngIf="instrumentoMaiz.get('fPrecioVentaDestino3')?.hasError('invalidFormat') ">
+                                    Indica solo dos decimales
+                                </mat-error>
+                                <mat-error
+                                    *ngIf="instrumentoMaiz.get('fPrecioVentaDestino3')?.hasError('rangeDecimal')">
+                                    Indica el precio entre 1,000 y 35,000
+                                </mat-error>
+                                <mat-error *ngIf="hasRequired('fPrecioVentaDestino3')">Campo requerido</mat-error>
+                            </mat-form-field>
+                        </div>
+
+                        <!--
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Precio de venta por tonelada ($/ton)</mat-label>
+                                <input matInput formControlName="fPrecioVenta" type="number">
+                                <mat-icon matPrefix>request_page</mat-icon>
+                                <mat-error *ngIf="instrumentoMaiz.get('fPrecioVenta')?.hasError('invalidFormat') ">
+                                    Indica solo dos decimales
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoMaiz.get('fPrecioVenta')?.hasError('rangeDecimal')">
+                                    Indica el precio entre 1 y 10,000
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                        -->
+
+                        <div class="form-group">
+                            <mat-form-field appearance="fill">
+                                <mat-label>Ingresos por otros cultivos y o productos $ por ha
+                                    {{getRequeridTetxt('fIngresosCultivo')}}</mat-label>
+                                <input matInput formControlName="fIngresosCultivo" type="number">
+                                <mat-icon matPrefix>request_page</mat-icon>
+                                <mat-error *ngIf="hasRequired('fIngresosCultivo')">Campo requerido</mat-error>
+                                <mat-error *ngIf="instrumentoMaiz.get('fIngresosCultivo')?.hasError('invalidFormat') ">
+                                    Indica solo dos decimales
+                                </mat-error>
+                                <mat-error *ngIf="instrumentoMaiz.get('fIngresosCultivo')?.hasError('rangeDecimal')">
+                                    Indica el precio entre 0 y 25,000
+                                </mat-error>
+                            </mat-form-field>
+                        </div>
+                    </mat-card-content>
+                </mat-expansion-panel>
+
+            </div>
+        </mat-accordion>
+
+        <div class="form-actions">
+            <button
+                [disabled]="!instrumentoForm.invalid || loading || estatusInstrumento === 4 || estatusInstrumento === 3"
+                mat-raised-button color="yellow" type="button" (click)="editarDatos()">
+                <mat-icon>edit_note</mat-icon>
+                Editar
+            </button>
+            <button
+                [disabled]="instrumentoForm.invalid || loading || estatusInstrumento === 4 || estatusInstrumento === 3"
+                mat-raised-button color="primary" type="button" (click)="guardarDatos()">
+                <mat-icon>save</mat-icon>
+                Guardar
+            </button>
+            <button [disabled]="loading || estatusInstrumento === 4 || estatusInstrumento === 3" mat-raised-button
+                color="accent" type="button" (click)="completarInstrumento()">
+                <mat-icon>check_circle</mat-icon>
+                Finalizar
+            </button>
+
+        </div>
+
+    </form>
+
+</div>

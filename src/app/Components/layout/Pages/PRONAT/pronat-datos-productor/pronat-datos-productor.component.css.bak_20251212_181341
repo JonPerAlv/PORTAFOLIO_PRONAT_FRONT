@@ -1,0 +1,313 @@
+
+/* Estilos generales */
+.container {
+    padding: 24px;
+    max-width: 95%;
+    margin: 0 auto;
+  }
+  
+  .form-header {
+    margin-bottom: 32px;
+    text-align: center;
+  }
+  
+  .form-header h2 {
+    font-size: 28px;
+    font-weight: 500;
+    color: #2c3e50;
+    margin-bottom: 8px;
+  }
+  
+  .subtitle {
+    color: #7f8c8d;
+    font-size: 16px;
+    margin: 0;
+  }
+  
+  .form-container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  
+  /* Secciones del formulario */
+  .form-section {
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: box-shadow 0.3s ease;
+  }
+  
+  .form-section:hover {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+  }
+  
+  .section-header {
+    padding: 16px 24px;
+    background-color: #978969 !important;
+    color: black !important;
+  }
+  
+  .section-header .mat-card-title {
+    font-size: 18px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    color: #34495e;
+  }
+  
+  .section-icon {
+    margin-right: 12px;
+    color: black !important;
+  }
+  
+  /* Filas y grupos de campos */
+  .form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 24px !important;
+  }
+  
+  .form-group {
+    flex: 1 1 calc(33.333% - 20px);
+    min-width: 250px;
+  }
+  
+  .form-group.double-width {
+    flex: 2 1 calc(66.666% - 20px);
+  }
+  
+  /* Campos de formulario */
+  .mat-form-field {
+    width: 100%;
+  }
+  
+  .mat-form-field-appearance-fill .mat-form-field-flex {
+    background-color: rgba(0, 0, 0, 0.02);
+    border-radius: 4px;
+    padding: 0.5em 0.75em 0 0.75em !important;
+  }
+  
+  .mat-form-field-appearance-fill .mat-form-field-infix {
+    padding: 0.5em 0 0.75em 0;
+  }
+  
+  .mat-form-field-prefix .mat-icon,
+  .mat-form-field-suffix .mat-icon {
+    font-size: 20px;
+    margin-right: 8px;
+    color: rgba(0, 0, 0, 0.54);
+  }
+  
+  /* Botones de acción */
+  .action-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+    margin-top: 16px;
+    flex-wrap: wrap; /* permitir wrap en pantallas intermedias */
+    align-items: center;
+  }
+
+  .action-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    padding: 0 24px;
+    height: 44px;
+    min-width: 140px; /* ancho mínimo para mantener botones consistentes */
+    box-sizing: border-box;
+  }
+  
+  /* Estilos para validación */
+  .mat-error {
+    font-size: 12px;
+  }
+  
+  .mat-form-field-invalid .mat-form-field-label {
+    color: #e74c3c;
+  }
+  
+  .mat-form-field.mat-form-field-valid .mat-form-field-label {
+    color: #27ae60;
+  }
+  
+  /* Animaciones y transiciones */
+  .mat-form-field {
+    transition: all 0.3s ease;
+  }
+  
+  /* Efecto de focus mejorado */
+  .mat-form-field-appearance-fill.mat-focused .mat-form-field-flex {
+    background-color: rgba(0, 0, 0, 0.04);
+  }
+  
+  /* Adaptación para móviles */
+  @media (max-width: 768px) {
+    .container {
+      padding: 16px;
+    }
+    
+    .form-row {
+      padding: 16px !important;
+      gap: 16px;
+    }
+    
+    .form-group {
+      flex: 1 1 100%;
+    }
+    
+    .form-group.double-width {
+      flex: 1 1 100%;
+    }
+    
+    .action-buttons {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px; /* separación vertical entre botones */
+    }
+    
+    .action-button {
+      width: 100%;
+      justify-content: center;
+      padding: 12px 18px;
+      min-width: 0;
+    }
+  }
+  
+  /* Mejoras específicas para selectores */
+  .mat-select-panel {
+    max-height: 300px !important;
+  }
+  
+  .mat-option {
+    padding: 0 16px !important;
+    height: 48px !important;
+    display: flex !important;
+    align-items: center;
+  }
+  
+  /* Estilo para campos deshabilitados */
+  .mat-form-field-disabled .mat-form-field-flex {
+    background-color: rgba(0, 0, 0, 0.02);
+  }
+
+  .text-green {
+    color: green;
+  }
+  .text-red {
+    color: red;
+  }
+
+  /* Estilos para la tabla responsive */
+.table-responsive {
+  overflow-x: auto;
+  margin: 16px 0;
+}
+
+.full-width-table {
+  width: 100%;
+  min-width: 800px; /* Ancho mínimo para evitar compresión */
+}
+
+.cell-content {
+  padding: 8px;
+  line-height: 1.5;
+}
+
+.cell-content div {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.actions-header {
+  width: 120px;
+}
+
+.actions-cell {
+  white-space: nowrap;
+}
+
+/* Estilos para pantallas pequeñas */
+@media (max-width: 960px) {
+  .table-responsive {
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+  }
+  
+  .cell-content div {
+    white-space: normal;
+  }
+}
+
+
+
+/* Estilo para datos VERIFICADOS (verde) */
+/* Block removed: moved to global styles */
+/* Estilo para datos NO VERIFICADOS (rojo) */
+/* Block removed: moved to global styles */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  padding: 16px 0;
+}
+
+.form-group {
+  width: 100%;
+}
+
+/* Opcional: mejorar separación entre ícono y input */
+.mat-form-field .mat-icon.mat-prefix {
+  margin-right: 8px;
+}
+
+.checkbox-section {
+  margin-top: 10px;
+  width: 100%;
+  grid-column: 1 / -1; /* Ocupa todo el ancho disponible */
+}
+
+.checkbox-section-title {
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  color: #2c3e50;
+  font-weight: 500;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.checkbox-wrapper {
+  flex: 1 1 300px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  background-color: #fafafa;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.checkbox-wrapper:hover {
+  background-color: #f5f5f5;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.checkbox-wrapper mat-checkbox {
+  font-weight: 500;
+  font-size: 1rem;
+  color: #2c3e50;
+}
+
+.mat-checkbox-checked.mat-accent .mat-checkbox-background {
+  background-color: #4caf50 !important; /* Verde elegante */
+}
+

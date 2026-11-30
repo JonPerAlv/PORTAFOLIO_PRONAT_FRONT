@@ -1,0 +1,216 @@
+﻿<div class="container">
+  <div class="page-header compact">
+    <div class="header-content">
+      <div class="header-text">
+        <h2>Gestión de ECAs</h2>
+        <p class="subtitle">Administración de Escuelas de Campo para Agricultores</p>
+      </div>
+      <div class="header-actions">
+        <button mat-raised-button class="btn-exportar" (click)="exportarCSV()" [disabled]="loading || dataSource.data.length === 0">
+          <mat-icon>download</mat-icon>
+          Exportar CSV
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <mat-card class="filters-card-compact" *ngIf="filtrosExpanded">
+    <mat-card-content>
+      <form class="compact-filters">
+        <div class="filters-row">
+          <!-- Búsqueda general -->
+          <mat-form-field appearance="outline" class="filter-field">
+            <mat-label>Búsqueda general</mat-label>
+            <mat-icon matPrefix>search</mat-icon>
+            <input matInput [(ngModel)]="filtros.busquedaGeneral" [ngModelOptions]="{standalone: true}" (input)="aplicarFiltros()" 
+                   placeholder="Buscar en todos los campos...">
+            <button *ngIf="filtros.busquedaGeneral" matSuffix mat-icon-button 
+                    (click)="limpiarFiltroIndividual('busquedaGeneral')" matTooltip="Limpiar">
+              <mat-icon>close</mat-icon>
+            </button>
+          </mat-form-field>
+
+          <!-- Filtro por estatus -->
+          <mat-form-field appearance="outline" class="filter-field">
+            <mat-label>Estatus</mat-label>
+            <mat-icon matPrefix>toggle_on</mat-icon>
+            <mat-select [(ngModel)]="filtros.estatus" [ngModelOptions]="{standalone: true}" (selectionChange)="aplicarFiltros()">
+              <mat-option value="">Todos</mat-option>
+              <mat-option value="activo">Activo</mat-option>
+              <mat-option value="inactivo">Inactivo</mat-option>
+            </mat-select>
+            <button *ngIf="filtros.estatus" matSuffix mat-icon-button 
+                    (click)="limpiarFiltroIndividual('estatus')" matTooltip="Limpiar">
+              <mat-icon>close</mat-icon>
+            </button>
+          </mat-form-field>
+
+          <!-- Filtro por entidad -->
+          <mat-form-field appearance="outline" class="filter-field">
+            <mat-label>Estado</mat-label>
+            <mat-icon matPrefix>location_on</mat-icon>
+            <mat-select [(ngModel)]="filtros.entidad" [ngModelOptions]="{standalone: true}" (selectionChange)="aplicarFiltros()">
+              <mat-option value="">Todos</mat-option>
+              <mat-option *ngFor="let entidad of entidadesUnicas" [value]="entidad">
+                {{ entidad }}
+              </mat-option>
+            </mat-select>
+            <button *ngIf="filtros.entidad" matSuffix mat-icon-button 
+                    (click)="limpiarFiltroIndividual('entidad')" matTooltip="Limpiar">
+              <mat-icon>close</mat-icon>
+            </button>
+          </mat-form-field>
+
+          <!-- Filtro por municipio -->
+          <mat-form-field appearance="outline" class="filter-field">
+            <mat-label>Municipio</mat-label>
+            <mat-icon matPrefix>location_city</mat-icon>
+            <mat-select [(ngModel)]="filtros.municipio" [ngModelOptions]="{standalone: true}" (selectionChange)="aplicarFiltros()">
+              <mat-option value="">Todos</mat-option>
+              <mat-option *ngFor="let municipio of municipiosUnicos" [value]="municipio">
+                {{ municipio }}
+              </mat-option>
+            </mat-select>
+            <button *ngIf="filtros.municipio" matSuffix mat-icon-button 
+                    (click)="limpiarFiltroIndividual('municipio')" matTooltip="Limpiar">
+              <mat-icon>close</mat-icon>
+            </button>
+          </mat-form-field>
+
+          <!-- Filtro por nombre -->
+          <mat-form-field appearance="outline" class="filter-field">
+            <mat-label>Nombre ECA</mat-label>
+            <mat-icon matPrefix>label</mat-icon>
+            <input matInput [(ngModel)]="filtros.nombre" [ngModelOptions]="{standalone: true}" (input)="aplicarFiltros()" 
+                   placeholder="Filtrar por nombre...">
+            <button *ngIf="filtros.nombre" matSuffix mat-icon-button 
+                    (click)="limpiarFiltroIndividual('nombre')" matTooltip="Limpiar">
+              <mat-icon>close</mat-icon>
+            </button>
+          </mat-form-field>
+
+          <div class="filter-actions">
+            <button type="button" mat-icon-button color="warn" (click)="toggleFiltros()"
+              matTooltip="{{ filtrosExpanded ? 'Ocultar filtros' : 'Mostrar filtros' }}">
+              <mat-icon>{{ filtrosExpanded ? 'expand_less' : 'expand_more' }}</mat-icon>
+            </button>
+            <button type="button" mat-icon-button color="warn" (click)="limpiarFiltros()" 
+              [disabled]="filtrosActivos === 0" matTooltip="Limpiar filtros">
+              <mat-icon>clear</mat-icon>
+            </button>
+          </div>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="page-card">
+    <mat-card-content>
+      <div class="table-header-with-filters">
+        <div class="table-subtitle">
+          <h3>Listado de ECAs
+            <span *ngIf="dataSource.data.length > 0" class="badge-inline">
+              {{ dataSource.data.length }}
+            </span>
+          </h3>
+        </div>
+        <div class="table-filters">
+          <button mat-icon-button color="primary" (click)="toggleFiltros()" 
+            matTooltip="{{ filtrosExpanded ? 'Ocultar filtros' : 'Mostrar filtros' }}">
+            <mat-icon>{{ filtrosExpanded ? 'filter_alt_off' : 'filter_alt' }}</mat-icon>
+          </button>
+          <button mat-raised-button color="primary" (click)="nuevaECA()" [disabled]="loading">
+            <mat-icon>add</mat-icon> 
+            Nueva ECA
+          </button>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+
+          <ng-container matColumnDef="cCveECA_SADER">
+            <th mat-header-cell *matHeaderCellDef>Cve. ECA</th>
+            <td mat-cell *matCellDef="let eca">{{ eca.cCveECA_SADER }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="cNombreECA">
+            <th mat-header-cell *matHeaderCellDef>Nombre</th>
+            <td mat-cell *matCellDef="let eca">{{ eca.cNombreECA }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="cDescEntidadFederativa">
+            <th mat-header-cell *matHeaderCellDef>Estado</th>
+            <td mat-cell *matCellDef="let eca">{{ eca.cDescEntidadFederativa }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="cDescMunicipio">
+            <th mat-header-cell *matHeaderCellDef>Municipio</th>
+            <td mat-cell *matCellDef="let eca">{{ eca.cDescMunicipio }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="fLatitud">
+            <th mat-header-cell *matHeaderCellDef>Latitud</th>
+            <td mat-cell *matCellDef="let eca">{{ eca.fLatitud | number: '1.6-6' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="fLongitud">
+            <th mat-header-cell *matHeaderCellDef>Longitud</th>
+            <td mat-cell *matCellDef="let eca">{{ eca.fLongitud | number: '1.6-6' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="estatus">
+            <th mat-header-cell *matHeaderCellDef>Estatus</th>
+            <td mat-cell *matCellDef="let eca">
+              <mat-chip [ngClass]="eca.iCveEstatusOperacion === 1 ? 'chip-activo' : 'chip-inactivo'" selected>
+                {{ eca.iCveEstatusOperacion === 1 ? 'Activo' : 'Inactivo' }}
+              </mat-chip>
+            </td>
+          </ng-container>
+
+
+          <ng-container matColumnDef="dFechaUltimaActualizacion">
+            <th mat-header-cell *matHeaderCellDef>Última actualización</th>
+            <td mat-cell *matCellDef="let eca">{{ eca.dFechaUltimaActualizacion | date: 'dd/MM/yyyy' }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="acciones">
+            <th mat-header-cell *matHeaderCellDef class="actions-column">Acciones</th>
+            <td mat-cell *matCellDef="let eca" class="actions-column">
+              <button mat-mini-fab color="primary" (click)="editarECA(eca)" matTooltip="Editar ECA">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button mat-mini-fab color="warn" (click)="eliminarECA(eca)" matTooltip="Eliminar ECA" class="ml-2">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      </div>
+
+      <mat-paginator [pageSizeOptions]="[10, 25, 50, 100]" showFirstLastButtons 
+                     [pageSize]="25"></mat-paginator>
+
+      <!-- Estado de carga -->
+      <div *ngIf="loading" class="loading-container">
+        <mat-spinner diameter="50"></mat-spinner>
+        <p style="margin-top: 16px;">Cargando datos de las ECAs...</p>
+      </div>
+
+      <!-- Estado vacío -->
+      <div *ngIf="!loading && dataSource.data.length === 0" class="empty-state">
+        <mat-icon>business_center</mat-icon>
+        <h3>No se encontraron ECAs</h3>
+        <p *ngIf="filtrosActivos === 0">No hay ECAs registradas en el sistema</p>
+        <p *ngIf="filtrosActivos > 0">No hay ECAs que coincidan con los filtros aplicados</p>
+        <button *ngIf="filtrosActivos > 0" mat-stroked-button color="primary" (click)="limpiarFiltros()">
+          <mat-icon>clear_all</mat-icon>
+          Limpiar filtros
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

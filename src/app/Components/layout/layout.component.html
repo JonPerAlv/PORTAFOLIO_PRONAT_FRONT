@@ -1,0 +1,482 @@
+<mat-toolbar class="ColorNavGeneral" style="position: fixed; top: 0; z-index: 1000; width: 100%;">
+  <mat-toolbar-row>
+    <!-- Menú izquierdo -->
+    <button mat-icon-button (click)="toggleSidenav()" [matTooltip]="isSidenavOpen ? 'Cerrar Menu' : 'Menu'">
+      <mat-icon class="ColorTextosMenu">{{isSidenavOpen ? 'close' : 'menu'}}</mat-icon>
+    </button>
+
+    <label class="texto-Nav ColorTextosMenu">
+      PRONAT
+    </label>
+
+    <span style="flex: 1 1 auto;"></span>
+
+    <!-- Versión desktop -->
+    <div class="desktop-menu" *ngIf="!isMobile">
+      <label class="texto-Nav ColorTextosMenu">
+        {{cUsuario}} | {{cDescRol}} | {{cDescEntidadFederativa}}
+      </label>
+      <button mat-icon-button (click)="cerrarSesion()" matTooltip="Cerrar Sesión" appTooltipAutoHide>
+        <mat-icon class="ColorTextosMenu">logout</mat-icon>
+      </button>
+    </div>
+
+    <!-- Versión móvil -->
+    <div class="mobile-menu" *ngIf="isMobile" (click)="$event.stopPropagation()">
+      <button mat-icon-button [matMenuTriggerFor]="mobileMenu" #menuTrigger="matMenuTrigger">
+        <mat-icon>more_vert</mat-icon>
+      </button>
+
+      <mat-menu #mobileMenu="matMenu" class="mobile-menu-panel" [overlapTrigger]="false">
+        <div class="mobile-menu-content">
+          <label>{{cUsuario}} | {{cDescRol}} | {{cDescEntidadFederativa}} </label>
+          <button mat-menu-item (click)="cerrarSesion()">
+            <mat-icon>logout</mat-icon>
+            <span>Cerrar Sesión</span>
+          </button>
+        </div>
+      </mat-menu>
+    </div>
+  </mat-toolbar-row>
+</mat-toolbar>
+
+<mat-sidenav-container class="content" style="margin-top: 64px;">
+  <mat-sidenav class="sidenav-container" #sidenav opened="false" mode="side" [class.mat-elevation-z4]="true"
+    style="overflow-y: auto; max-width: 346px;">
+
+    <mat-nav-list>
+      <mat-list-item routerLink="Inicio" #Inicio>
+        <div class="row">
+          <div class="col-2">
+            <mat-icon class="ColorTextosMenu">home</mat-icon>
+          </div>
+          <div class="col">
+            <mat-label class="texto-Menus"> INICIO</mat-label>
+          </div>
+        </div>
+      </mat-list-item>
+
+      <!-- Technical Management -->
+      <mat-list-item routerLink="PRONAT_DatosTecnico"
+        *ngIf="this.ValidarSubMenu('PRONAT_DatosTecnico')&&usuario.iCveRol===1" class="submenu-item">
+        <mat-icon matListItemIcon style="color:#FFF9ED">engineering</mat-icon>
+        <div matListItemTitle class="submenu-title ColorTextosMenu">MIS DATOS</div>
+      </mat-list-item>
+    </mat-nav-list>
+
+
+
+    <!-- PRONAT Main Menu -->
+    <mat-expansion-panel [class.mat-elevation-z0]="true" *ngIf="this.ValidarMenu('PRONAT')" class="menu-panel">
+      <mat-expansion-panel-header class="menu-header">
+        <mat-icon class="menu-icon ColorTextosMenu">agriculture</mat-icon>
+        <span class="menu-title">PRONAT</span>
+      </mat-expansion-panel-header>
+
+      <mat-nav-list class="submenu-list">
+        <!-- Submenú REGISTRO -->
+
+        <mat-list-item routerLink="DASHAdmin" *ngIf="this.ValidarSubMenu('DASHAdmin')" class="submenu-item">
+          <mat-icon matListItemIcon style="color:#FFF9ED">dashboard</mat-icon>
+          <div matListItemTitle class="submenu-title ColorTextosMenu">Tablero Ejecutivo</div>
+        </mat-list-item>
+
+
+
+        <mat-expansion-panel class="submenu-panel custom-arrow-color" *ngIf="this.ValidarMenu('PRONAT_REGISTRO')">
+          <mat-expansion-panel-header class="submenu-header">
+            <mat-icon class="submenu-icon ColorTextosMenu">agriculture</mat-icon>
+            <span class="submenu-title ColorTextosMenu submenu2Padding">REGISTRO</span>
+          </mat-expansion-panel-header>
+
+          <mat-nav-list>
+            <mat-list-item routerLink="PRONAT_ADD_Tecnico" *ngIf="this.ValidarSubMenu('PRONAT_ADD_Tecnico')"
+              class="submenu-item">
+              <div matListItemTitle class="submenu-title ColorTextosMenu ">TECNICO</div>
+            </mat-list-item>
+
+            <mat-list-item routerLink="PRONAT_ActualizaMasivoTecnico"
+              *ngIf="this.ValidarSubMenu('PRONAT_ActualizaMasivoTecnico')" class="submenu-item">
+              <div matListItemTitle class="submenu-title ColorTextosMenu">CARGA MASIVA</div>
+            </mat-list-item>
+
+            <!-- Producer Management -->
+            <mat-list-item routerLink="PRONAT_ADD_Productor" *ngIf="this.ValidarSubMenu('PRONAT_ADD_Productor')"
+              class="submenu-item">
+              <div matListItemTitle class="submenu-title ColorTextosMenu">PRODUCTOR</div>
+            </mat-list-item>
+          </mat-nav-list>
+        </mat-expansion-panel>
+
+
+
+        <mat-list-item routerLink="PRONAT_ListaTecnicos" *ngIf="this.ValidarSubMenu('PRONAT_ListaTecnicos')"
+          class="submenu-item">
+          <mat-icon matListItemIcon style="color:#FFF9ED">engineering</mat-icon>
+          <div matListItemTitle class="submenu-title ColorTextosMenu">Lista Tecnicos</div>
+        </mat-list-item>
+
+
+
+        <mat-expansion-panel class="submenu-panel custom-arrow-color"
+          *ngIf="this.ValidarSubMenu('PRONAT_TEC_ListaProd') || this.ValidarSubMenu('PRONAT_AsignacionTecnicoProductor') || this.ValidarSubMenu('PRONAT_TEC_ListaProdAsigInstrum') || this.ValidarSubMenu('PRONAT_ListaProductoresAsigInstrum') || this.ValidarSubMenu('PRONAT_ListaProductoresVerificados')">
+          <mat-expansion-panel-header class="submenu-header">
+            <mat-icon class="submenu-icon ColorTextosMenu">agriculture</mat-icon>
+            <span class="submenu-title ColorTextosMenu submenu2Padding">PRODUCTORES</span>
+          </mat-expansion-panel-header>
+
+          <mat-nav-list>
+            <mat-list-item routerLink="PRONAT_TEC_ListaProd" *ngIf="this.ValidarSubMenu('PRONAT_TEC_ListaProd')"
+              class="submenu-item">
+              <div matListItemTitle class="submenu-title ColorTextosMenu">PADRON Asignado</div>
+            </mat-list-item>
+
+            <mat-list-item routerLink="PRONAT_AsignacionTecnicoProductor"
+              *ngIf="this.ValidarSubMenu('PRONAT_AsignacionTecnicoProductor')" class="submenu-item">
+              <div matListItemTitle class="submenu-title ColorTextosMenu">Asignación <br> Productor a Técnico</div>
+            </mat-list-item>
+
+
+
+
+            <mat-list-item routerLink="PRONAT_TEC_ListaProdAsigInstrum"
+              *ngIf="this.ValidarSubMenu('PRONAT_TEC_ListaProdAsigInstrum')" class="submenu-item">
+              <div matListItemTitle class="submenu-title ColorTextosMenu">Asignación <br> Productor a Instrumento</div>
+            </mat-list-item>
+
+            <mat-list-item routerLink="PRONAT_ListaProductoresAsigInstrum"
+              *ngIf="this.ValidarSubMenu('PRONAT_ListaProductoresAsigInstrum')" class="submenu-item">
+              <div matListItemTitle class="submenu-title ColorTextosMenu">INSTRUMENTOS <br> ASIGNADOS</div>
+            </mat-list-item>
+
+            <!-- <mat-list-item routerLink="PRONAT_InstrumentoMaiz" *ngIf="this.ValidarSubMenu('PRONAT_InstrumentoMaiz')"
+              class="submenu-item">
+              <div matListItemTitle class="submenu-title ColorTextosMenu">Maiz</div>
+            </mat-list-item> -->
+
+            <mat-list-item routerLink="PRONAT_ListaProductoresVerificados"
+              *ngIf="this.ValidarSubMenu('PRONAT_ListaProductoresVerificados')" class="submenu-item">
+              <div matListItemTitle class="submenu-title ColorTextosMenu">VERIFICADOS</div>
+
+            </mat-list-item>
+
+
+
+          </mat-nav-list>
+        </mat-expansion-panel>
+
+
+
+
+        <mat-expansion-panel class="submenu-panel custom-arrow-color"
+          *ngIf="this.ValidarSubMenu('PRONAT_GestionECAS') || this.ValidarSubMenu('PRONAT_AsignacionECAProductor')">
+          <mat-expansion-panel-header class="submenu-header">
+            <mat-icon class="submenu-icon ColorTextosMenu">school</mat-icon>
+            <span class="submenu-title ColorTextosMenu submenu2Padding">ECA</span>
+          </mat-expansion-panel-header>
+
+          <mat-nav-list>
+
+
+            <mat-list-item routerLink="PRONAT_GestionECAS" *ngIf="this.ValidarSubMenu('PRONAT_GestionECAS')"
+              class="submenu-item">
+              <div matListItemTitle class="submenu-title ColorTextosMenu">Gestion ECAs</div>
+            </mat-list-item>
+
+            <mat-list-item routerLink="PRONAT_AsignacionECAProductor"
+              *ngIf="this.ValidarSubMenu('PRONAT_AsignacionECAProductor')" class="submenu-item">
+              <div matListItemTitle class="submenu-title ColorTextosMenu">Asignación ECA a Productor</div>
+            </mat-list-item>
+
+
+          </mat-nav-list>
+        </mat-expansion-panel>
+
+
+        <mat-expansion-panel class="submenu-panel custom-arrow-color" *ngIf="this.ValidarMenu('AGROECOLOGIA')">
+          <mat-expansion-panel-header class="submenu-header">
+            <mat-icon class="submenu-icon ColorTextosMenu">agriculture</mat-icon>
+            <span class="submenu-title ColorTextosMenu submenu2Padding">AGROECOLOGIA</span>
+          </mat-expansion-panel-header>
+
+          <mat-nav-list>
+
+
+            <mat-list-item routerLink="PRONAT_AsignacionTecnicoProductor"
+              *ngIf="this.ValidarSubMenu('PRONAT_AsignacionTecnicoProductor')" class="submenu-item">
+              <div matListItemTitle class="submenu-title ColorTextosMenu">PADRON 50</div>
+            </mat-list-item>
+
+            <mat-list-item routerLink="PRONAT_AsignacionTecnicoProductor"
+              *ngIf="this.ValidarSubMenu('PRONAT_AsignacionTecnicoProductor')" class="submenu-item">
+              <div matListItemTitle class="submenu-title ColorTextosMenu">FICHA TRANSICIÓN</div>
+            </mat-list-item>
+          </mat-nav-list>
+        </mat-expansion-panel>
+
+        <mat-list-item routerLink="PRONAT_MapeoProductor" *ngIf="this.ValidarSubMenu('PRONAT_MapeoProductor')"
+          class="submenu-item">
+          <div matListItemTitle class="submenu-title ColorTextosMenu">Mapa Predios</div>
+        </mat-list-item>
+
+
+
+
+
+
+
+
+
+      </mat-nav-list>
+    </mat-expansion-panel>
+
+
+
+    <!-- Catalogs -->
+    <mat-expansion-panel [class.mat-elevation-z0]="true" *ngIf="this.ValidarMenuAdmin('PRONAT_CATALOGOS')"
+      class="menu-panel">
+
+
+      <mat-expansion-panel-header class="menu-header">
+        <mat-icon class="menu-icon ColorTextosMenu">list_alt</mat-icon>
+        <span class="menu-title">Catálogos</span>
+      </mat-expansion-panel-header>
+
+      <mat-nav-list class="submenu-list">
+
+        <mat-list-item routerLink="PRONAT_GestionPeriodosInstrumento"
+          *ngIf="this.ValidarSubMenu('PRONAT_GestionPeriodosInstrumento')" class="submenu-item">
+          <mat-icon matListItemIcon style="color:#FFF9ED">date_range</mat-icon>
+          <div matListItemTitle class="submenu-title ColorTextosMenu">Periodos de Instrumentos</div>
+        </mat-list-item>
+        <mat-list-item routerLink="Cat_PerfilAcademico" *ngIf="this.ValidarSubMenu('Cat_PerfilAcademico')"
+          class="submenu-item">
+          <mat-icon matListItemIcon style="color:#FFF9ED">school</mat-icon>
+          <div matListItemTitle class="submenu-title ColorTextosMenu">Perfiles Académicos</div>
+        </mat-list-item>
+
+        <mat-list-item routerLink="PRONAT_CatCargoTecnico" *ngIf="this.ValidarSubMenu('PRONAT_CatCargoTecnico')"
+          class="submenu-item">
+          <mat-icon matListItemIcon style="color:#FFF9ED">badge</mat-icon>
+          <div matListItemTitle class="submenu-title ColorTextosMenu">Cargos Técnicos</div>
+        </mat-list-item>
+
+        <mat-list-item routerLink="PRONAT_CatCategoriaCultivo" *ngIf="this.ValidarSubMenu('PRONAT_CatCategoriaCultivo')"
+          class="submenu-item">
+          <mat-icon matListItemIcon style="color:#FFF9ED">spa</mat-icon>
+          <div matListItemTitle class="submenu-title ColorTextosMenu">Categorías de Cultivo</div>
+        </mat-list-item>
+
+        <mat-list-item routerLink="PRONAT_CatCicloAsignacion" *ngIf="this.ValidarSubMenu('PRONAT_CatCicloAsignacion')"
+          class="submenu-item">
+          <mat-icon matListItemIcon style="color:#FFF9ED">assignment_returned</mat-icon>
+          <div matListItemTitle class="submenu-title ColorTextosMenu">Ciclos de Asignación</div>
+          <div matListItemLine class="submenu-description">Catálogo de ciclos</div>
+        </mat-list-item>
+
+        <mat-list-item routerLink="PRONAT_CatCicloProductivo" *ngIf="this.ValidarSubMenu('PRONAT_CatCicloProductivo')"
+          class="submenu-item">
+          <mat-icon matListItemIcon style="color:#FFF9ED">autorenew</mat-icon>
+          <div matListItemTitle class="submenu-title ColorTextosMenu">Ciclos Productivos</div>
+          <div matListItemLine class="submenu-description">Catálogo de ciclos</div>
+        </mat-list-item>
+
+        <mat-list-item routerLink="PRONAT_CatCultivoSistema" *ngIf="this.ValidarSubMenu('PRONAT_CatCultivoSistema')"
+          class="submenu-item">
+          <mat-icon matListItemIcon style="color:#FFF9ED">grass</mat-icon>
+          <div matListItemTitle class="submenu-title ColorTextosMenu">Sistemas de Cultivo</div>
+          <div matListItemLine class="submenu-description">Catálogo de sistemas</div>
+        </mat-list-item>
+
+        <mat-list-item routerLink="PRONAT_CatEstatusOperacion" *ngIf="this.ValidarSubMenu('PRONAT_CatEstatusOperacion')"
+          class="submenu-item">
+          <mat-icon matListItemIcon style="color:#FFF9ED">flag</mat-icon>
+          <div matListItemTitle class="submenu-title ColorTextosMenu">Estatus de Operación</div>
+          <div matListItemLine class="submenu-description">Catálogo de estatus</div>
+        </mat-list-item>
+
+        <mat-list-item routerLink="PRONAT_CatProgramaPertenencia"
+          *ngIf="this.ValidarSubMenu('PRONAT_CatProgramaPertenencia')" class="submenu-item">
+          <mat-icon matListItemIcon style="color:#FFF9ED">bookmark</mat-icon>
+          <div matListItemTitle class="submenu-title ColorTextosMenu">Programas de Pertenencia</div>
+          <div matListItemLine class="submenu-description">Catálogo de programas</div>
+        </mat-list-item>
+
+        <mat-list-item routerLink="PRONAT_CatRegimenHidrico" *ngIf="this.ValidarSubMenu('PRONAT_CatRegimenHidrico')"
+          class="submenu-item">
+          <mat-icon matListItemIcon style="color:#FFF9ED">water_drop</mat-icon>
+          <div matListItemTitle class="submenu-title ColorTextosMenu">Régimen Hídrico</div>
+          <div matListItemLine class="submenu-description">Catálogo de regímenes</div>
+        </mat-list-item>
+
+        <mat-list-item routerLink="PRONAT_CatRegion" *ngIf="this.ValidarSubMenu('PRONAT_CatRegion')"
+          class="submenu-item">
+          <mat-icon matListItemIcon style="color:#FFF9ED">location_on</mat-icon>
+          <div matListItemTitle class="submenu-title ColorTextosMenu">Regiones</div>
+          <div matListItemLine class="submenu-description">Catálogo de regiones</div>
+        </mat-list-item>
+
+        <mat-list-item routerLink="PRONAT_CatRegionEntidad" *ngIf="this.ValidarSubMenu('PRONAT_CatRegionEntidad')"
+          class="submenu-item">
+          <mat-icon matListItemIcon style="color:#FFF9ED">map</mat-icon>
+          <div matListItemTitle class="submenu-title ColorTextosMenu">Regiones por Entidad</div>
+          <div matListItemLine class="submenu-description">Asignación territorial</div>
+        </mat-list-item>
+      </mat-nav-list>
+    </mat-expansion-panel>
+
+    <!-- System Configuration -->
+    <mat-expansion-panel [class.mat-elevation-z0]="true" *ngIf="this.ValidarMenu('MIG')" class="menu-panel">
+      <mat-expansion-panel-header class="menu-header">
+        <mat-icon class="menu-icon ColorTextosMenu">settings</mat-icon>
+        <span class="menu-title">Configuración</span>
+      </mat-expansion-panel-header>
+
+      <mat-nav-list class="submenu-list">
+        <mat-list-item routerLink="MIG_DatosUsuario" *ngIf="this.ValidarSubMenu('MIG_DatosUsuario')"
+          class="submenu-item">
+          <mat-icon matListItemIcon style="color:#FFF9ED">account_circle</mat-icon>
+          <div matListItemTitle class="submenu-title ColorTextosMenu">Mi Usuario</div>
+        </mat-list-item>
+
+        <!-- <mat-list-item routerLink="MIG_CambioPAssword" *ngIf="this.ValidarSubMenu('MIG_CambioPAssword')" class="submenu-item">
+          <mat-icon matListItemIcon style="color:#FFF9ED">lock_reset</mat-icon>
+          <div matListItemTitle class="submenu-title ColorTextosMenu">Cambiar Contraseña</div>
+          <div matListItemLine class="submenu-description">Actualizar credenciales de acceso</div>
+        </mat-list-item> -->
+
+        <mat-list-item routerLink="MIG_GestionUsuarios" *ngIf="this.ValidarSubMenu('MIG_GestionUsuarios')"
+          class="submenu-item">
+          <mat-icon matListItemIcon style="color:#FFF9ED">manage_accounts</mat-icon>
+          <div matListItemTitle class="submenu-title ColorTextosMenu">Gestión de Usuarios</div>
+        </mat-list-item>
+
+        <mat-list-item routerLink="MIG_GestionrolesUsuario" *ngIf="this.ValidarSubMenu('MIG_GestionrolesUsuario')"
+          class="submenu-item">
+          <mat-icon matListItemIcon style="color:#FFF9ED">admin_panel_settings</mat-icon>
+          <div matListItemTitle class="submenu-title ColorTextosMenu">Roles de Usuario</div>
+          <div matListItemLine class="submenu-description">Asignación de permisos</div>
+        </mat-list-item>
+
+        <mat-list-item routerLink="MIG_RegistroUsuarios" *ngIf="this.ValidarSubMenu('MIG_RegistroUsuarios')"
+          class="submenu-item">
+          <mat-icon matListItemIcon style="color:#FFF9ED">person_add_alt</mat-icon>
+          <div matListItemTitle class="submenu-title ColorTextosMenu">Registro de Usuarios</div>
+          <div matListItemLine class="submenu-description">Crear nuevas cuentas</div>
+        </mat-list-item>
+      </mat-nav-list>
+    </mat-expansion-panel>
+
+    <!-- ADMIN Menu (Validación por permisos individuales) -->
+    <mat-expansion-panel [class.mat-elevation-z0]="true" class="menu-panel">
+      <mat-expansion-panel-header class="menu-header">
+        <mat-icon class="menu-icon ColorTextosMenu">admin_panel_settings</mat-icon>
+        <span class="menu-title">ADMINISTRACIÓN</span>
+      </mat-expansion-panel-header>
+
+      <mat-nav-list class="submenu-list">
+        <mat-list-item routerLink="AdminDashboard" *ngIf="ValidarSubMenu('AdminDashboard')" class="submenu-item">
+          <mat-icon matListItemIcon style="color:#FFF9ED">dashboard</mat-icon>
+          <div matListItemTitle class="submenu-title ColorTextosMenu">Panel de Control</div>
+        </mat-list-item>
+
+        <mat-list-item routerLink="AdminUsuarios" *ngIf="ValidarSubMenu('AdminUsuarios')" class="submenu-item">
+          <mat-icon matListItemIcon style="color:#FFF9ED">people</mat-icon>
+          <div matListItemTitle class="submenu-title ColorTextosMenu">Gestión de Usuarios</div>
+        </mat-list-item>
+
+        <mat-list-item routerLink="AdminRoles" *ngIf="ValidarSubMenu('AdminRoles')" class="submenu-item">
+          <mat-icon matListItemIcon style="color:#FFF9ED">security</mat-icon>
+          <div matListItemTitle class="submenu-title ColorTextosMenu">Roles y Permisos</div>
+        </mat-list-item>
+
+        <mat-list-item routerLink="AdminReportes" *ngIf="ValidarSubMenu('AdminReportes')" class="submenu-item">
+          <mat-icon matListItemIcon style="color:#FFF9ED">assessment</mat-icon>
+          <div matListItemTitle class="submenu-title ColorTextosMenu">Reportes</div>
+        </mat-list-item>
+
+        <mat-list-item routerLink="AdminDiagnosticador" *ngIf="ValidarSubMenu('AdminDiagnosticador')" class="submenu-item">
+          <mat-icon matListItemIcon style="color:#FFF9ED">troubleshoot</mat-icon>
+          <div matListItemTitle class="submenu-title ColorTextosMenu">Diagnosticador del Sistema</div>
+        </mat-list-item>
+
+        <mat-list-item routerLink="PRONAT_DiagnosticoProductores" *ngIf="ValidarSubMenu('PRONAT_DiagnosticoProductores')" class="submenu-item">
+          <div matListItemTitle class="submenu-title ColorTextosMenu">Diagnóstico de Productores</div>
+        </mat-list-item>
+
+        <!-- Submenú INSTRUMENTOS -->
+        <mat-expansion-panel class="submenu-panel custom-arrow-color">
+          <mat-expansion-panel-header class="submenu-header">
+            <mat-icon class="submenu-icon ColorTextosMenu">assignment</mat-icon>
+            <span class="submenu-title ColorTextosMenu submenu2Padding">INSTRUMENTOS</span>
+          </mat-expansion-panel-header>
+
+          <mat-nav-list>
+
+            <mat-list-item routerLink="InstrumentosList" *ngIf="ValidarSubMenu('InstrumentosList')" class="submenu-item">
+              <div matListItemTitle class="submenu-title ColorTextosMenu">Lista de Instrumentos</div>
+            </mat-list-item>
+
+            <mat-list-item routerLink="InstrumentosForm" *ngIf="ValidarSubMenu('InstrumentosForm')" class="submenu-item">
+              <div matListItemTitle class="submenu-title ColorTextosMenu">Crear / Editar</div>
+            </mat-list-item>
+
+            <mat-list-item routerLink="InstrumentosAsignaciones" *ngIf="ValidarSubMenu('InstrumentosAsignaciones')" class="submenu-item">
+              <div matListItemTitle class="submenu-title ColorTextosMenu">Asignaciones</div>
+            </mat-list-item>
+
+            <mat-list-item routerLink="InstrumentosReportes" *ngIf="ValidarSubMenu('InstrumentosReportes')" class="submenu-item">
+              <div matListItemTitle class="submenu-title ColorTextosMenu">Reportes</div>
+            </mat-list-item>
+          </mat-nav-list>
+        </mat-expansion-panel>
+
+        <!-- Submenú CATÁLOGOS ADICIONALES -->
+        <mat-expansion-panel class="submenu-panel custom-arrow-color">
+          <mat-expansion-panel-header class="submenu-header">
+            <mat-icon class="submenu-icon ColorTextosMenu">category</mat-icon>
+            <span class="submenu-title ColorTextosMenu submenu2Padding">CATÁLOGOS</span>
+          </mat-expansion-panel-header>
+
+          <mat-nav-list>
+            <mat-list-item routerLink="CatRegimenAgrario" *ngIf="ValidarSubMenu('CatRegimenAgrario')" class="submenu-item">
+              <mat-icon matListItemIcon style="color:#FFF9ED">landscape</mat-icon>
+              <div matListItemTitle class="submenu-title ColorTextosMenu">Régimen Agrario</div>
+            </mat-list-item>
+
+            <mat-list-item routerLink="CatGrupoIndigena" *ngIf="ValidarSubMenu('CatGrupoIndigena')" class="submenu-item">
+              <mat-icon matListItemIcon style="color:#FFF9ED">groups</mat-icon>
+              <div matListItemTitle class="submenu-title ColorTextosMenu">Grupos Indígenas</div>
+            </mat-list-item>
+
+            <mat-list-item routerLink="CatLenguaIndigena" *ngIf="ValidarSubMenu('CatLenguaIndigena')" class="submenu-item">
+              <mat-icon matListItemIcon style="color:#FFF9ED">translate</mat-icon>
+              <div matListItemTitle class="submenu-title ColorTextosMenu">Lenguas Indígenas</div>
+            </mat-list-item>
+
+            <mat-list-item routerLink="CatTipoComercializacion" *ngIf="ValidarSubMenu('CatTipoComercializacion')" class="submenu-item">
+              <mat-icon matListItemIcon style="color:#FFF9ED">store</mat-icon>
+              <div matListItemTitle class="submenu-title ColorTextosMenu">Tipos de Comercialización</div>
+            </mat-list-item>
+          </mat-nav-list>
+        </mat-expansion-panel>
+      </mat-nav-list>
+    </mat-expansion-panel>
+
+    <div class="sidenav-footer"
+      style="position:sticky; bottom:0; width:100%; padding:8px 12px; text-align:right; background: rgba(255,255,255,0.02);">
+      <span style="font-size:12px; color: rgba(255, 255, 255, 0.6);">Versión: {{appVersion}}</span>
+    </div>
+
+  </mat-sidenav>
+  <mat-sidenav-content class="sidenav-container"
+    style="height: calc(100vh - 64px); display: flex; flex-direction: column;">
+    <div class="content-container" style="flex: 1; overflow-y: auto;margin-left: 10px;">
+      <router-outlet></router-outlet>
+    </div>
+    <div class="footerGeneral" style="flex-shrink: 0;">
+      <br>
+      <!-- Contenido del footer -->
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

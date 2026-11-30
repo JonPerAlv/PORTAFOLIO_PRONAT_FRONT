@@ -1,0 +1,339 @@
+﻿<div class="container">
+    <div class="page-header compact">
+      <h2>Edición Datos Técnico</h2>
+      <p class="subtitle">Complete o modifique la información del técnico</p>
+    </div>
+  
+  <form [formGroup]="tecnicoForm" class="form-container">
+      <!-- Sección 1: Datos Personales -->
+      <mat-card class="form-section">
+        <mat-card-header class="section-header-alt">
+        <mat-card-title>Datos Personales</mat-card-title>
+        <mat-icon class="section-icon-right">badge</mat-icon>
+        </mat-card-header>
+        <mat-divider></mat-divider>
+        <mat-card-content class="form-row">
+          <div class="form-group">
+            <mat-form-field appearance="fill">
+              <mat-label>Primer Apellido</mat-label>
+              <input pattern="[^*]+"  matInput formControlName="cPrimerApellido">
+              <mat-icon matPrefix>person</mat-icon>
+            </mat-form-field>
+          </div>
+  
+          <div class="form-group">
+            <mat-form-field appearance="fill">
+              <mat-label>Segundo Apellido</mat-label>
+              <input pattern="[^*]+"  matInput formControlName="cSegundoApellido">
+              <mat-icon matPrefix>person</mat-icon>
+            </mat-form-field>
+          </div>
+  
+          <div class="form-group">
+            <mat-form-field appearance="fill">
+              <mat-label>Nombre(s)</mat-label>
+              <input pattern="[^*]+"  matInput formControlName="cNombre" required>
+              <mat-icon matPrefix>person_outline</mat-icon>
+              <mat-error *ngIf="tecnicoForm.get('cNombre')?.hasError('required')">
+                Este campo es obligatorio
+              </mat-error>
+            </mat-form-field>
+          </div>
+  
+          <div class="form-group">
+            <mat-form-field appearance="fill" [color]="curpValida ? 'primary' : 'warn'">
+              <mat-label>CURP</mat-label>
+              <input pattern="[^*]+" matInput formControlName="cCURP" required>
+              <mat-icon matPrefix>fingerprint</mat-icon>
+              <mat-icon 
+              matSuffix 
+              *ngIf="tecnicoForm.get('cCURP')?.touched"
+              [ngClass]="curpValida ? 'text-green' : 'text-red'"
+
+              >
+              {{ curpValida ? 'check_circle' : 'error' }}
+              </mat-icon>
+              
+              
+              <mat-error *ngIf="tecnicoForm.get('cCURP')?.hasError('required')">
+                La CURP es obligatoria
+              </mat-error>
+              <mat-error *ngIf="tecnicoForm.get('cCURP')?.hasError('pattern') && !tecnicoForm.get('cCURP')?.hasError('required') || !curpValida">
+                Formato de CURP inválido
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="form-group">
+            <mat-form-field appearance="fill">
+              <mat-label>Grupo Indígena</mat-label>
+              <mat-icon matPrefix class="form-field-icon">map</mat-icon>
+              <mat-select formControlName="iCveGrupoIndigena">
+                <mat-option *ngFor="let grupo of listaGrupoIndigena" [value]="grupo.iCveGrupoIndigena">
+                  {{ grupo.cDescGrupoIndigena }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+  
+          <div class="form-group">
+            <mat-form-field appearance="fill">
+              <mat-label>Lengua Indígena</mat-label>
+              <mat-icon matPrefix class="form-field-icon">language</mat-icon>
+              <mat-select formControlName="iCveLenguaIndigena">
+                <mat-option *ngFor="let lengua of listaLenguaIndigena" [value]="lengua.iCveLenguaIndigena">
+                  {{ lengua.cDescLenguaIndigena }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </mat-card-content>
+      </mat-card>
+  
+      <!-- Sección 2: Datos Profesionales -->
+      <mat-card class="form-section">
+        <mat-card-header class="section-header-alt">
+        <mat-card-title>Datos Profesionales</mat-card-title>
+        <mat-icon class="section-icon-right">work</mat-icon>
+        </mat-card-header>
+        <mat-divider></mat-divider>
+        <mat-card-content class="form-row">
+          <div class="form-group">
+            <mat-form-field appearance="fill">
+              <mat-label>Cargo</mat-label>
+              <mat-select formControlName="iCveTecnicoCargo" required>
+                <mat-option *ngFor="let cargo of lista_CatCargoTecnico" [value]="cargo.iCveCargoTecnico">
+                  {{ cargo.cDescCargoTecnico }}
+                </mat-option>
+              </mat-select>
+              <mat-icon matPrefix>work_outline</mat-icon>
+              <mat-error>Seleccione un cargo</mat-error>
+            </mat-form-field>
+          </div>
+  
+          <div class="form-group">
+            <mat-form-field appearance="fill">
+              <mat-label>Categoría Cultivo</mat-label>
+              <mat-select formControlName="iCveCategoriaCultivo" (selectionChange)="cargarCultivosPorCategoria()" required>
+                <mat-option *ngFor="let categoria of lista_CatCategoriaCultivo" [value]="categoria.iCveCategoriaCultivo">
+                  {{ categoria.cDescCategoriaCultivo }}
+                </mat-option>
+              </mat-select>
+              <mat-icon matPrefix>grass</mat-icon>
+              <mat-error>Seleccione una categoría</mat-error>
+            </mat-form-field>
+          </div>
+  
+          <div class="form-group">
+            <mat-form-field appearance="fill">
+              <mat-label>Cultivo Sistema</mat-label>
+              <mat-select formControlName="iCveCultivoSistema" required [disabled]="!tecnicoForm.get('iCveCategoriaCultivo')?.value">
+                <mat-option *ngFor="let cultivo of lista_CatCultivoSistemaFiltrados" [value]="cultivo.iCveCultivoSistema">
+                  {{ cultivo.cDescCultivoSistema }}
+                </mat-option>
+                <mat-option *ngIf="lista_CatCultivoSistemaFiltrados.length === 0" disabled>
+                  Seleccione primero una categoría
+                </mat-option>
+              </mat-select>
+              <mat-icon matPrefix>spa</mat-icon>
+              <mat-error>Seleccione un cultivo</mat-error>
+            </mat-form-field>
+          </div>
+  
+          <div class="form-group">
+            <mat-form-field appearance="fill">
+              <mat-label>Perfil Académico</mat-label>
+              <mat-select formControlName="iCvePerfilAcademico" required>
+                <mat-option *ngFor="let perfil of lista_CatPerfilAcademico" [value]="perfil.iCvePerfilAcademico">
+                  {{ perfil.cDescPerfilAcademico }}
+                </mat-option>
+              </mat-select>
+              <mat-icon matPrefix>school</mat-icon>
+              <mat-error>Seleccione un perfil</mat-error>
+            </mat-form-field>
+          </div>
+  
+          <div class="form-group">
+            <mat-form-field appearance="fill">
+              <mat-label>Fecha Ingreso</mat-label>
+              <input pattern="[^*]+" matInput [matDatepicker]="picker" formControlName="dFechaIngreso" required>
+              <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+              <mat-datepicker #picker></mat-datepicker>
+              <mat-icon matPrefix>event</mat-icon>
+              <mat-error>Ingrese una fecha válida</mat-error>
+            </mat-form-field>
+          </div>
+        </mat-card-content>
+      </mat-card>
+  
+      <!-- Sección 3: Datos de Ubicación -->
+      <mat-card class="form-section">
+        <mat-card-header class="section-header-alt">
+        <mat-card-title>Domicilio</mat-card-title>
+        <mat-icon class="section-icon-right">location_on</mat-icon>
+        </mat-card-header>
+        <mat-divider></mat-divider>
+        <mat-card-content class="form-row">
+          <div class="form-group">
+            <mat-form-field appearance="fill">
+              <mat-label>Estado</mat-label>
+              <mat-select formControlName="iCveEntidadFederativa" (selectionChange)="cargarMunicipiosPorEstado()" required>
+                <mat-option *ngFor="let estado of lista_CatEntidadFederativa" [value]="estado.iCveEntidadFederativa">
+                  {{ estado.cDescEntidadFederativa }}
+                </mat-option>
+              </mat-select>
+              <mat-icon matPrefix>map</mat-icon>
+              <mat-error>Seleccione un estado</mat-error>
+            </mat-form-field>
+          </div>
+  
+          <div class="form-group">
+            <mat-form-field appearance="fill">
+              <mat-label>Municipio</mat-label>
+              <mat-select formControlName="iCveMunicipio" required [disabled]="!tecnicoForm.get('iCveEntidadFederativa')?.value">
+                <mat-option *ngFor="let municipio of lista_CatMunicipioFiltrados" [value]="municipio.iCveMunicipio">
+                  {{ municipio.cDescMunicipio }}
+                </mat-option>
+                <mat-option *ngIf="lista_CatMunicipioFiltrados.length === 0" disabled>
+                  {{ tecnicoForm.get('iCveEntidadFederativa')?.value ? 'Cargando municipios...' : 'Seleccione primero un estado' }}
+                </mat-option>
+              </mat-select>
+              <mat-icon matPrefix>location_city</mat-icon>
+              <mat-error>Seleccione un municipio</mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="form-group">
+            <mat-form-field appearance="fill">
+              <mat-label>Localidad</mat-label>
+              <input pattern="[^*]+" matInput formControlName="cLocalidad">
+              <mat-icon matPrefix>location_city</mat-icon>
+            </mat-form-field>
+          </div>
+
+        </mat-card-content>
+      </mat-card>
+  
+      <!-- Sección 4: Datos de Contacto -->
+      <mat-card class="form-section">
+        <mat-card-header class="section-header-alt">
+        <mat-card-title>Contacto</mat-card-title>
+        <mat-icon class="section-icon-right">contact_mail</mat-icon>
+        </mat-card-header>
+        <mat-divider></mat-divider>
+        <mat-card-content class="form-row">
+          <div class="form-group double-width">
+            <mat-form-field appearance="fill">
+              <mat-label>Correo Electrónico</mat-label>
+              <input pattern="[^*]+"  matInput formControlName="cEmail" type="email" required>
+              <mat-icon matPrefix>email</mat-icon>
+              <mat-error *ngIf="tecnicoForm.get('cEmail')?.hasError('required')">
+                El email es obligatorio
+              </mat-error>
+              <mat-error *ngIf="tecnicoForm.get('cEmail')?.hasError('email')">
+                Ingrese un email válido
+              </mat-error>
+            </mat-form-field>
+          </div>
+  
+          <div class="form-group">
+            <mat-form-field appearance="fill">
+              <mat-label>Teléfono</mat-label>
+              <input pattern="[^*]+" matInput formControlName="cTelefono" type="tel" required>
+              <mat-icon matPrefix>phone</mat-icon>
+              <mat-error>Ingrese un teléfono válido</mat-error>
+            </mat-form-field>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="form-section" >
+        <mat-card-header class="section-header-alt">
+        <mat-card-title>ECA Asignada</mat-card-title>
+        <mat-icon class="section-icon-right">school</mat-icon>
+        </mat-card-header>
+        <mat-divider></mat-divider>
+        <mat-card-content>
+          <div class="list-actions" >
+            <button mat-raised-button color="primary" (click)="abrirseleccioneca()" type="button">
+              <mat-icon>add</mat-icon> Seleccionar ECA
+            </button>
+          </div>
+    
+          <div class="no-data" *ngIf="listaECA.length === 0">
+            <mat-icon>info</mat-icon>
+            <p>No hay ecas asignados a este técnico</p>
+          </div>
+    
+          <div class="table-responsive mat-elevation-z8" *ngIf="listaECA.length > 0">
+            <table mat-table [dataSource]="listaECA" class="full-width-table">
+              <!-- Columnas principales -->
+              <ng-container matColumnDef="ubicacion">
+                <th mat-header-cell *matHeaderCellDef> Ubicación </th>
+                <td mat-cell *matCellDef="let eca">  
+                  <div class="cell-content">
+                    <div><strong>Estado:</strong> {{eca.cDescEntidadFederativa}}</div>
+                    <div><strong>Municipio:</strong> {{eca.cDescMunicipio}}</div>
+                    <div><strong>Localidad:</strong> {{eca.cLocalidad_Comunidad}}</div>
+                  </div>
+                </td>
+              </ng-container>
+    
+   
+    
+              <ng-container matColumnDef="cCveECA_SADER">
+                <th mat-header-cell *matHeaderCellDef> Clave ECA </th>
+                <td mat-cell *matCellDef="let eca">
+                  <div class="cell-content">
+                    <div>{{eca.cCveECA_SADER }}</div>
+                  </div>
+                </td>
+              </ng-container>
+    
+              <ng-container matColumnDef="coordenadas">
+                <th mat-header-cell *matHeaderCellDef> Coordenadas </th>
+                <td mat-cell *matCellDef="let eca">
+                  <div class="cell-content">
+                    <div><strong>Lat:</strong> {{eca.fLatitud | number:'1.6-6'}}</div>
+                    <div><strong>Lon:</strong> {{eca.fLongitud | number:'1.6-6'}}</div>
+                  </div>
+                </td>
+              </ng-container>
+    
+              <ng-container matColumnDef="acciones">
+                <th mat-header-cell *matHeaderCellDef class="actions-header" style="text-align: center;"> Acciones </th>
+                <td mat-cell *matCellDef="let eca" class="actions-cell" style="text-align: center;">
+                  <button mat-icon-button color="warn" 
+                          (click)="EliminarRelacionECA(eca)" 
+                          type="button" 
+                          
+                          matTooltipPosition="above" 
+                          *ngIf="listaECA.length > 1 && eca.bActivo == true">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </td>
+              </ng-container>
+              
+    
+              <tr mat-header-row *matHeaderRowDef="['ubicacion',  'cCveECA_SADER', 'coordenadas', 'acciones']"></tr>
+              <tr mat-row *matRowDef="let row; columns: ['ubicacion',  'cCveECA_SADER', 'coordenadas',  'acciones'];"></tr>
+            </table>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    
+  
+      <!-- Botones de acción -->
+      <div class="action-buttons">
+        <button type="button" mat-stroked-button color="accent" (click)="marcarCamposComoTouched()" class="action-button">
+          <mat-icon>check_circle</mat-icon> Validar
+        </button>
+        <button type="button" mat-stroked-button color="warn" (click)="cancelarEdicion()" class="action-button">
+          <mat-icon>cancel</mat-icon> Cancelar
+        </button>
+        <button type="button" (click)="guardarDatos()" mat-raised-button color="primary" [disabled]="tecnicoForm.invalid || tecnicoForm.pristine" class="action-button">
+          <mat-icon>save</mat-icon> Guardar Cambios
+        </button>
+      </div>
+    </form>
+  </div>

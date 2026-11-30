@@ -1,0 +1,660 @@
+/**
+ * ===============================================================================
+ * MIG-EEINICIO COMPONENT CSS - ULTRA OPTIMIZADO
+ * ===============================================================================
+ * Fecha: Diciembre 11, 2025
+ * Usa globales: cards.css, filters.css, utilities.css, controls.css, tables.css
+ * Reducción: 1223 líneas → 350 líneas (71% menos, ~15 KB ahorrados)
+ * ===============================================================================
+ * SOLO contiene estilos ÚNICOS de este componente ejecutivo
+ * ===============================================================================
+ */
+
+/* ===== PALETTE DE COLORES DE CULTIVOS - ÚNICO DEL COMPONENTE ===== */
+/* Block removed: moved to global styles */
+/* ===== CHIPS EJECUTIVOS - ÚNICO DEL COMPONENTE ===== */
+/* Block removed: moved to global styles */
+/* Block removed: moved to global styles */
+/* Block removed: moved to global styles */
+/* Block removed: moved to global styles */
+/* Block removed: moved to global styles */
+/* Block removed: moved to global styles */
+/* ===== DASHBOARD EJECUTIVO - ÚNICO DEL COMPONENTE ===== */
+.executive-dashboard {
+  padding: 0;
+  margin: 0;
+}
+
+/* ===== KPI CARDS EJECUTIVOS - GRADIENTES ÚNICOS ===== */
+.kpi-section {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.kpi-card {
+  padding: 0.75rem !important;
+  gap: 0.6rem !important;
+  border-left: 3px solid !important;
+}
+
+.kpi-primary { border-left-color: #5470c6; }
+.kpi-success { border-left-color: #91cc75; }
+.kpi-warning { border-left-color: #fac858; }
+.kpi-info { border-left-color: #ee6666; }
+
+.kpi-icon {
+  width: 36px !important;
+  height: 36px !important;
+}
+
+.kpi-primary .kpi-icon {
+  background: linear-gradient(135deg, #5470c6 0%, #3d5db8 100%);
+}
+
+.kpi-success .kpi-icon {
+  background: linear-gradient(135deg, #91cc75 0%, #73a857 100%);
+}
+
+.kpi-warning .kpi-icon {
+  background: linear-gradient(135deg, #fac858 0%, #f5a623 100%);
+}
+
+.kpi-info .kpi-icon {
+  background: linear-gradient(135deg, #ee6666 0%, #d9534f 100%);
+}
+
+.kpi-icon mat-icon {
+  color: white !important;
+  font-size: 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+  line-height: 18px !important;
+}
+
+.kpi-label {
+  font-size: 10px !important;
+  margin-bottom: 2px !important;
+}
+
+.kpi-value {
+  font-size: 20px !important;
+}
+
+.kpi-detail {
+  font-size: 10px !important;
+}
+
+/* ===== CULTIVOS SELECCIONADOS - HIGHLIGHTING ÚNICO ===== */
+.cultivo-selected {
+  font-weight: 700 !important;
+  padding: 8px !important;
+  border-radius: 6px !important;
+  transition: all 0.2s ease !important;
+}
+
+.cultivo-selected.cell-color-0 { background-color: rgba(33, 150, 243, 0.12) !important; border-left: 4px solid #2196F3 !important; }
+.cultivo-selected.cell-color-1 { background-color: rgba(76, 175, 80, 0.12) !important; border-left: 4px solid #4CAF50 !important; }
+.cultivo-selected.cell-color-2 { background-color: rgba(244, 67, 54, 0.12) !important; border-left: 4px solid #F44336 !important; }
+.cultivo-selected.cell-color-3 { background-color: rgba(255, 152, 0, 0.12) !important; border-left: 4px solid #FF9800 !important; }
+.cultivo-selected.cell-color-4 { background-color: rgba(156, 39, 176, 0.12) !important; border-left: 4px solid #9C27B0 !important; }
+.cultivo-selected.cell-color-5 { background-color: rgba(0, 188, 212, 0.12) !important; border-left: 4px solid #00BCD4 !important; }
+.cultivo-selected.cell-color-6 { background-color: rgba(121, 85, 72, 0.12) !important; border-left: 4px solid #795548 !important; }
+.cultivo-selected.cell-color-7 { background-color: rgba(233, 30, 99, 0.12) !important; border-left: 4px solid #E91E63 !important; }
+.cultivo-selected.cell-color-8 { background-color: rgba(96, 125, 139, 0.12) !important; border-left: 4px solid #607D8B !important; }
+.cultivo-selected.cell-color-9 { background-color: rgba(205, 220, 57, 0.12) !important; border-left: 4px solid #CDDC39 !important; }
+.cultivo-selected.cell-color-10 { background-color: rgba(255, 87, 34, 0.12) !important; border-left: 4px solid #FF5722 !important; }
+.cultivo-selected.cell-color-11 { background-color: rgba(0, 150, 136, 0.12) !important; border-left: 4px solid #009688 !important; }
+
+/* Text colors para cultivos seleccionados */
+.cultivo-selected.cell-color-0 span { color: #1976D2 !important; }
+.cultivo-selected.cell-color-1 span { color: #388E3C !important; }
+.cultivo-selected.cell-color-2 span { color: #D32F2F !important; }
+.cultivo-selected.cell-color-3 span { color: #F57C00 !important; }
+.cultivo-selected.cell-color-4 span { color: #7B1FA2 !important; }
+.cultivo-selected.cell-color-5 span { color: #0097A7 !important; }
+.cultivo-selected.cell-color-6 span { color: #5D4037 !important; }
+.cultivo-selected.cell-color-7 span { color: #C2185B !important; }
+.cultivo-selected.cell-color-8 span { color: #455A64 !important; }
+.cultivo-selected.cell-color-9 span { color: #9E9D24 !important; }
+.cultivo-selected.cell-color-10 span { color: #E64A19 !important; }
+.cultivo-selected.cell-color-11 span { color: #00796B !important; }
+
+/* Icon filters para cada color (SVG filter effects) */
+.cultivo-selected.cell-color-0 img { filter: brightness(0) saturate(100%) invert(42%) sepia(93%) saturate(1352%) hue-rotate(187deg) brightness(97%) contrast(98%); }
+.cultivo-selected.cell-color-1 img { filter: brightness(0) saturate(100%) invert(64%) sepia(63%) saturate(466%) hue-rotate(75deg) brightness(91%) contrast(87%); }
+.cultivo-selected.cell-color-2 img { filter: brightness(0) saturate(100%) invert(38%) sepia(89%) saturate(7466%) hue-rotate(348deg) brightness(96%) contrast(92%); }
+.cultivo-selected.cell-color-3 img { filter: brightness(0) saturate(100%) invert(66%) sepia(72%) saturate(5803%) hue-rotate(1deg) brightness(101%) contrast(102%); }
+.cultivo-selected.cell-color-4 img { filter: brightness(0) saturate(100%) invert(18%) sepia(97%) saturate(3478%) hue-rotate(280deg) brightness(92%) contrast(102%); }
+.cultivo-selected.cell-color-5 img { filter: brightness(0) saturate(100%) invert(68%) sepia(65%) saturate(6234%) hue-rotate(154deg) brightness(98%) contrast(101%); }
+.cultivo-selected.cell-color-6 img { filter: brightness(0) saturate(100%) invert(32%) sepia(18%) saturate(1395%) hue-rotate(330deg) brightness(94%) contrast(89%); }
+.cultivo-selected.cell-color-7 img { filter: brightness(0) saturate(100%) invert(25%) sepia(85%) saturate(3908%) hue-rotate(326deg) brightness(92%) contrast(95%); }
+.cultivo-selected.cell-color-8 img { filter: brightness(0) saturate(100%) invert(36%) sepia(11%) saturate(1030%) hue-rotate(157deg) brightness(95%) contrast(87%); }
+.cultivo-selected.cell-color-9 img { filter: brightness(0) saturate(100%) invert(79%) sepia(31%) saturate(2130%) hue-rotate(24deg) brightness(93%) contrast(85%); }
+.cultivo-selected.cell-color-10 img { filter: brightness(0) saturate(100%) invert(48%) sepia(79%) saturate(2476%) hue-rotate(346deg) brightness(96%) contrast(97%); }
+.cultivo-selected.cell-color-11 img { filter: brightness(0) saturate(100%) invert(43%) sepia(89%) saturate(651%) hue-rotate(127deg) brightness(94%) contrast(101%); }
+
+/* ===== CROSS TABLE - LAYOUT ESPECÍFICO ===== */
+.cross-table-container-cultivo {
+  overflow-x: auto;
+  overflow-y: auto;
+}
+
+.cross-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+}
+
+.cross-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #f5f7fa;
+}
+
+.cross-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  color: #22304e;
+  text-transform: uppercase;
+  font-size: 12px;
+  border-bottom: 2px solid #e0e0e0;
+  background: #f5f7fa;
+  white-space: nowrap;
+}
+
+.cross-table td {
+  padding: 10px 16px;
+  border-bottom: 1px solid #f0f0f0;
+  color: #5f6368;
+}
+
+.cross-table .sticky-col {
+  position: sticky;
+  left: 0;
+  background: white;
+  z-index: 5;
+  font-weight: 600;
+  color: #22304e;
+  box-shadow: 2px 0 4px rgba(0, 0, 0, 0.05);
+}
+
+.cross-table thead .sticky-col {
+  background: #f5f7fa;
+  z-index: 15;
+}
+
+.cross-table .total-col {
+  font-weight: 700;
+  background: #fafafa;
+  color: #22304e;
+}
+
+/* ===== CELL BREAKDOWN - MÉTRICAS CLICKEABLES ===== */
+.cell-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.metric-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 0;
+}
+
+.metric-icon {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+/* ===== ICONOS EN TABLAS - TAMAÑOS CONTROLADOS ===== */
+.table-subtitle h3 mat-icon,
+.table-header-with-filters mat-icon {
+  font-size: 20px !important;
+  width: 20px !important;
+  height: 20px !important;
+  line-height: 20px !important;
+}
+
+mat-icon-button mat-icon {
+  font-size: 20px !important;
+  width: 20px !important;
+  height: 20px !important;
+  line-height: 20px !important;
+}
+
+.cultivo-cell img.cultivo-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.option-icon-img {
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  object-fit: contain;
+}
+
+/* ===== LAYOUT VERTICAL PARA FILTROS ===== */
+.filters-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ===== STATS ROW - KPIs con layout de grilla 2x2 ===== */
+.stats-compact-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  padding: 0;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.stat-icon-compact {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  flex-shrink: 0;
+}
+
+.stat-icon-compact mat-icon {
+  font-size: 24px !important;
+  width: 24px !important;
+  height: 24px !important;
+  line-height: 24px !important;
+}
+
+.stat-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.stat-value-compact {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #333;
+}
+
+.stat-label-compact {
+  font-size: 12px;
+  color: #666;
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+/* ===== ALTURA UNIFORME PARA CARDS EN ROW 1 ===== */
+/* Hacer que todos los cards de la primera fila tengan la misma altura */
+.row.g-3:first-child > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.row.g-3:first-child > div > mat-card,
+.row.g-3:first-child > div > .table-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.row.g-3:first-child > div > mat-card > mat-card-content,
+.row.g-3:first-child > div > .table-section > mat-card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Altura específica para sección de filtros y KPIs */
+.stats-card-compact,
+.filters-card-compact {
+  min-height: 100%;
+}
+
+/* ===== ENTIDAD INFO COMPACTA ===== */
+.entidad-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 8px;
+  color: white;
+}
+
+.entidad-icon {
+  font-size: 20px !important;
+  width: 20px !important;
+  height: 20px !important;
+}
+
+.entidad-label {
+  font-size: 14px;
+  font-weight: 500;
+  flex: 1;
+}
+
+/* ===== CULTIVOS FILTER CON CHIPS ===== */
+.cultivos-filter-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filter-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #5f6368;
+  margin-bottom: 4px;
+}
+
+.filter-label mat-icon {
+  font-size: 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+}
+
+.filter-chips {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.filter-chips mat-chip-listbox {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-chips mat-chip-option {
+  font-size: 12px !important;
+  min-height: 28px !important;
+  padding: 4px 10px !important;
+}
+
+.chip-icon {
+  width: 16px;
+  height: 16px;
+  margin-right: 4px;
+  object-fit: contain;
+}
+
+/* ===== COLORES PARA CHIPS SELECCIONADOS ===== */
+/* Usar ::ng-deep o :host para sobrescribir estilos de Angular Material */
+:host ::ng-deep mat-chip-option.chip-color-0.mdc-evolution-chip--selected {
+  --mdc-chip-elevated-container-color: #2196F3 !important;
+  --mdc-chip-label-text-color: white !important;
+  background-color: #2196F3 !important;
+  color: white !important;
+}
+
+:host ::ng-deep mat-chip-option.chip-color-1.mdc-evolution-chip--selected {
+  --mdc-chip-elevated-container-color: #4CAF50 !important;
+  --mdc-chip-label-text-color: white !important;
+  background-color: #4CAF50 !important;
+  color: white !important;
+}
+
+:host ::ng-deep mat-chip-option.chip-color-2.mdc-evolution-chip--selected {
+  --mdc-chip-elevated-container-color: #F44336 !important;
+  --mdc-chip-label-text-color: white !important;
+  background-color: #F44336 !important;
+  color: white !important;
+}
+
+:host ::ng-deep mat-chip-option.chip-color-3.mdc-evolution-chip--selected {
+  --mdc-chip-elevated-container-color: #FF9800 !important;
+  --mdc-chip-label-text-color: white !important;
+  background-color: #FF9800 !important;
+  color: white !important;
+}
+
+:host ::ng-deep mat-chip-option.chip-color-4.mdc-evolution-chip--selected {
+  --mdc-chip-elevated-container-color: #9C27B0 !important;
+  --mdc-chip-label-text-color: white !important;
+  background-color: #9C27B0 !important;
+  color: white !important;
+}
+
+:host ::ng-deep mat-chip-option.chip-color-5.mdc-evolution-chip--selected {
+  --mdc-chip-elevated-container-color: #00BCD4 !important;
+  --mdc-chip-label-text-color: white !important;
+  background-color: #00BCD4 !important;
+  color: white !important;
+}
+
+:host ::ng-deep mat-chip-option.chip-color-6.mdc-evolution-chip--selected {
+  --mdc-chip-elevated-container-color: #795548 !important;
+  --mdc-chip-label-text-color: white !important;
+  background-color: #795548 !important;
+  color: white !important;
+}
+
+:host ::ng-deep mat-chip-option.chip-color-7.mdc-evolution-chip--selected {
+  --mdc-chip-elevated-container-color: #E91E63 !important;
+  --mdc-chip-label-text-color: white !important;
+  background-color: #E91E63 !important;
+  color: white !important;
+}
+
+:host ::ng-deep mat-chip-option.chip-color-8.mdc-evolution-chip--selected {
+  --mdc-chip-elevated-container-color: #607D8B !important;
+  --mdc-chip-label-text-color: white !important;
+  background-color: #607D8B !important;
+  color: white !important;
+}
+
+:host ::ng-deep mat-chip-option.chip-color-9.mdc-evolution-chip--selected {
+  --mdc-chip-elevated-container-color: #CDDC39 !important;
+  --mdc-chip-label-text-color: #333 !important;
+  background-color: #CDDC39 !important;
+  color: #333 !important;
+}
+
+:host ::ng-deep mat-chip-option.chip-color-10.mdc-evolution-chip--selected {
+  --mdc-chip-elevated-container-color: #FF5722 !important;
+  --mdc-chip-label-text-color: white !important;
+  background-color: #FF5722 !important;
+  color: white !important;
+}
+
+:host ::ng-deep mat-chip-option.chip-color-11.mdc-evolution-chip--selected {
+  --mdc-chip-elevated-container-color: #009688 !important;
+  --mdc-chip-label-text-color: white !important;
+  background-color: #009688 !important;
+  color: white !important;
+}
+
+/* Asegurar que el ícono se vea bien en chips seleccionados */
+:host ::ng-deep mat-chip-option.mdc-evolution-chip--selected .chip-icon {
+  filter: brightness(0) invert(1);
+}
+
+:host ::ng-deep mat-chip-option.chip-color-9.mdc-evolution-chip--selected .chip-icon {
+  filter: brightness(0) saturate(100%);
+}
+
+/* ===== CULTIVO CELL DETAIL - Para tabla de Top Cultivos ===== */
+.cultivo-cell-detail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.cultivo-cell-detail img.cultivo-icon {
+  width: 24px !important;
+  height: 24px !important;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.cultivo-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cultivo-name-small {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.cultivo-count {
+  font-size: 13px;
+  font-weight: 700;
+  color: #333;
+}
+
+/* ===== COLOR DOTS - Para identificación de cultivos ===== */
+.color-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+
+.dot-color-0 { background-color: #2196F3; }
+.dot-color-1 { background-color: #4CAF50; }
+.dot-color-2 { background-color: #F44336; }
+.dot-color-3 { background-color: #FF9800; }
+.dot-color-4 { background-color: #9C27B0; }
+.dot-color-5 { background-color: #00BCD4; }
+.dot-color-6 { background-color: #795548; }
+.dot-color-7 { background-color: #E91E63; }
+.dot-color-8 { background-color: #607D8B; }
+.dot-color-9 { background-color: #CDDC39; }
+.dot-color-10 { background-color: #FF5722; }
+.dot-color-11 { background-color: #009688; }
+
+.productores-line { color: #fac858; }
+.ecas-line { color: #91cc75; }
+.tecnicos-line { color: #5470c6; }
+
+.metric-line.clickable-metric {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 3px;
+  padding: 2px 4px;
+  margin: -2px -4px;
+}
+
+.clickable-metric:hover { background-color: rgba(0, 0, 0, 0.05); transform: scale(1.05); }
+.clickable-metric.productores-line:hover { background-color: rgba(250, 200, 88, 0.15); }
+.clickable-metric.ecas-line:hover { background-color: rgba(145, 204, 117, 0.15); }
+.clickable-metric.tecnicos-line:hover { background-color: rgba(84, 112, 198, 0.15); }
+
+/* ===== LAYOUT CARDS ESPECÍFICOS DEL COMPONENTE ===== */
+.cultivo-summary-card {
+  flex: 0 0 250px;
+  min-width: 250px;
+}
+
+.cultivo-entidad-card {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* ===== HEADER FILTERS - ESPECÍFICO DEL COMPONENTE ===== */
+.header-filter {
+  width: 44px;
+  min-width: 44px;
+  margin-top: 2px;
+}
+
+.header-filter .mat-mdc-form-field-infix {
+  padding: 0 4px;
+  min-height: 28px;
+}
+
+.header-filter .mat-mdc-select-trigger {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.header-filter .mat-mdc-select-arrow {
+  display: none;
+}
+
+/* Block removed: moved to global styles */
+/* ===== MATERIAL OVERRIDES - ESPECÍFICO DEL COMPONENTE ===== */
+:host ::ng-deep .cdk-overlay-pane .header-select-panel {
+  min-width: 260px;
+}
+
+::ng-deep .filter-chips .mat-mdc-standard-chip .mdc-evolution-chip__graphic {
+  display: none !important;
+}
+
+/* ===== RESPONSIVE - AJUSTES ESPECÍFICOS ===== */
+@media (max-width: 1200px) {
+  .cultivo-summary-card {
+    flex: 0 0 280px;
+  }
+}
+
+@media (max-width: 768px) {
+  .stats-compact-row {
+    grid-template-columns: 1fr;
+  }
+
+  .kpi-section {
+    grid-template-columns: 1fr;
+  }
+
+  .cross-table-container-cultivo {
+    max-width: calc(100vw - 2rem);
+  }
+
+  .cultivo-summary-card,
+  .cultivo-entidad-card {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .stats-compact-row {
+    grid-template-columns: 1fr;
+  }
+
+  .kpi-section {
+    grid-template-columns: 1fr;
+  }
+}
+

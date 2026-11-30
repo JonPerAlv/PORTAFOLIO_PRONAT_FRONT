@@ -1,0 +1,314 @@
+/* Estilos generales */
+.container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.form-header {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.form-header h2 {
+  font-size: 28px;
+  font-weight: 500;
+  color: #2c3e50;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #7f8c8d;
+  font-size: 16px;
+  margin: 0;
+}
+
+.form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Secciones del formulario */
+.form-section {
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+}
+
+.form-section:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+.panel-section-header {
+  background-color: #978969 !important;
+  color: black !important;
+}
+
+.section-header {
+  padding: 16px 24px;
+  background-color: #978969 !important;
+  color: black !important;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  /*
+  justify-content: start;
+  */
+}
+
+.section-header .mat-card-title {
+  font-size: 18px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  color: #34495e;
+}
+
+.section-icon {
+  margin-right: 12px;
+  color: black !important;
+}
+
+/* Filas y grupos de campos */
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 24px !important;
+}
+
+.form-group {
+  flex: 1 1 calc(33.333% - 20px);
+  min-width: 250px;
+}
+
+.form-group-2 {
+  flex: 1 2 calc(50% - 20px);
+  min-width: 250px;
+}
+
+.form-group-full {
+  flex: 1 1 calc(100% - 20px);
+  min-width: 250px;
+}
+
+.form-group.double-width {
+  flex: 2 1 calc(66.666% - 20px);
+}
+
+/* Campos de formulario */
+.mat-form-field {
+  width: 100%;
+}
+
+
+
+.mat-form-field-appearance-fill .mat-form-field-flex {
+  background-color: rgba(0, 0, 0, 0.02);
+  border-radius: 4px;
+  padding: 0.5em 0.75em 0 0.75em !important;
+}
+
+.mat-form-field-appearance-fill .mat-form-field-infix {
+  padding: 0.5em 0 0.75em 0;
+}
+
+.mat-form-field-prefix .mat-icon,
+.mat-form-field-suffix .mat-icon {
+  font-size: 20px;
+  margin-right: 8px;
+  color: rgba(0, 0, 0, 0.54);
+}
+
+/* Botones de acción */
+.action-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.action-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  padding: 0 24px;
+  height: 44px;
+}
+
+/* Estilos para validación */
+.mat-error {
+  font-size: 12px;
+}
+
+.mat-form-field-invalid .mat-form-field-label {
+  color: #e74c3c;
+}
+
+.mat-form-field.mat-form-field-valid .mat-form-field-label {
+  color: #27ae60;
+}
+
+/* Animaciones y transiciones */
+.mat-form-field {
+  transition: all 0.3s ease;
+}
+
+/* Efecto de focus mejorado */
+.mat-form-field-appearance-fill.mat-focused .mat-form-field-flex {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
+/* Adaptación para móviles */
+@media (max-width: 768px) {
+  .container {
+    padding: 16px;
+  }
+
+  .form-row {
+    padding: 16px !important;
+    gap: 16px;
+  }
+
+  .form-group {
+    flex: 1 1 100%;
+  }
+
+  .form-group.double-width {
+    flex: 1 1 100%;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .action-button {
+    width: 100%;
+  }
+}
+
+/* Mejoras específicas para selectores */
+.mat-select-panel {
+  max-height: 300px !important;
+}
+
+.mat-option {
+  padding: 0 16px !important;
+  height: 48px !important;
+  display: flex !important;
+  align-items: center;
+}
+
+/* Estilo para campos deshabilitados */
+.mat-form-field-disabled .mat-form-field-flex {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+.text-green {
+  color: green;
+}
+
+.text-red {
+  color: red;
+}
+
+.mat-mdc-form-field-infix {
+  padding-top: 0px;
+
+}
+
+.example-headers-align .mat-expansion-panel-header-description {
+  justify-content: space-between;
+  align-items: center;
+}
+
+
+
+.header-practica-style .mat-expansion-panel-header {
+  background-color: #92D050;
+  border: black 1px solid;
+}
+
+.header-practica-style1 .mat-expansion-panel-header {
+  background-color: #92D050;
+  border: black 1px solid;
+}
+
+.header-practica-style2 .mat-expansion-panel-header {
+  background-color: #00B0F0;
+  border: black 1px solid;
+}
+
+.header-practica-style3 .mat-expansion-panel-header {
+  background-color: #277E40;
+  border: black 1px solid;
+}
+
+.header-practica-style4 .mat-expansion-panel-header {
+  background-color: #BE5201;
+  border: black 1px solid;
+}
+
+.header-practica-style5 .mat-expansion-panel-header {
+  background-color: #0070C0;
+  border: black 1px solid;
+}
+
+.header-practica-style6 .mat-expansion-panel-header {
+  background-color: #F28E86;
+  border: black 1px solid;
+}
+
+.header-practica-style7 .mat-expansion-panel-header {
+  background-color: #FFC000;
+  border: black 1px solid;
+}
+
+.header-practica-style .mat-expansion-panel-header:hover {
+  background-color: #00B0F0 !important;
+  opacity: .8;
+}
+
+.header-practica-style1 .mat-expansion-panel-header:hover {
+  background-color: #92D050 !important;
+  opacity: .8;
+}
+
+.header-practica-style2 .mat-expansion-panel-header:hover {
+  background-color: #00B0F0 !important;
+  opacity: .8;
+}
+
+.header-practica-style3 .mat-expansion-panel-header:hover {
+  background-color: #277E40 !important;
+  opacity: .8;
+}
+
+.header-practica-style4 .mat-expansion-panel-header:hover {
+  background-color: #BE5201 !important;
+  opacity: .8;
+}
+
+.header-practica-style5 .mat-expansion-panel-header:hover {
+  background-color: #0070C0 !important;
+  opacity: .8;
+}
+
+.header-practica-style6 .mat-expansion-panel-header:hover {
+  background-color: #F28E86 !important;
+  opacity: .8;
+}
+
+.header-practica-style7 .mat-expansion-panel-header:hover {
+  background-color: #FFC000 !important;
+  opacity: .8;
+}
+
+
+
+/* Block removed: moved to global styles */
+/* Block removed: moved to global styles */
+

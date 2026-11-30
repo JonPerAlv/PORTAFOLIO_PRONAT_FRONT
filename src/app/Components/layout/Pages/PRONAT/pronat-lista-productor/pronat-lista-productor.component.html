@@ -1,0 +1,254 @@
+﻿<body>
+    <!-- Header Section -->
+    <div class="header-container">
+      <div class="row align-items-center">
+        <div class="col-md-10">
+          <h1 class="page-title">
+            <mat-icon class="title-icon">assignment_ind</mat-icon>
+Lista de Productores Asignados
+          </h1>
+        </div>
+        <div class="col-md-2 text-end">
+          <div class="current-date">
+            <mat-icon>today</mat-icon>
+            {{fechaActual | date:'dd/MM/yyyy'}}
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Loading Indicator -->
+    <div class="overlay d-flex align-items-center justify-content-center" *ngIf="bisLoading">
+      <div class="loading-content text-center">
+        <mat-spinner diameter="50"></mat-spinner>
+        <div class="loading-text mt-3">
+          <mat-label>Cargando información, por favor espere...</mat-label>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Main Content -->
+    <div *ngIf="!bisLoading">
+      <mat-card class="search-card compact-form">
+        <mat-card-header class="compact-header">
+          <mat-card-title class="compact-title">
+            <mat-icon class="search-icon">search</mat-icon> 
+            <span class="title-text">Búsqueda de Productores</span>
+          </mat-card-title>
+        </mat-card-header>
+        
+        <mat-card-content class="compact-content">
+          <form [formGroup]="formularioBusqueda">
+            <!-- Fila 1: Ubicación -->
+            <div class="form-row">
+              <!-- Estado -->
+              <mat-form-field appearance="outline" floatLabel="always" class="compact-field">
+                <mat-label>Estado</mat-label>
+                <mat-select formControlName="iCveEntidadFederativa">
+                  <mat-option *ngFor="let estado of lista_CatEntidadFederativa" 
+                             [value]="estado.iCveEntidadFederativa">
+                    {{ estado.cDescEntidadFederativa }}
+                  </mat-option>
+                </mat-select>
+                <mat-icon matPrefix>location_on</mat-icon>
+              </mat-form-field>
+      
+              <!-- Municipio -->
+              <mat-form-field appearance="outline" floatLabel="always" class="compact-field">
+                <mat-label>Municipio</mat-label>
+                <mat-select formControlName="iCveMunicipio" 
+                           [disabled]="!formularioBusqueda.get('iCveEntidadFederativa')?.value">
+                  <mat-option *ngFor="let municipio of lista_CatMunicipioFiltrados" 
+                             [value]="municipio.iCveMunicipio">
+                    {{ municipio.cDescMunicipio }}
+                  </mat-option>
+                  <mat-option *ngIf="lista_CatMunicipioFiltrados.length === 0" disabled>
+                    {{ formularioBusqueda.get('iCveEntidadFederativa')?.value ? 'Cargando...' : 'Seleccione estado' }}
+                  </mat-option>
+                </mat-select>
+                <mat-icon matPrefix>location_city</mat-icon>
+              </mat-form-field>
+            </div>
+      
+            <!-- Fila 2: Datos Personales -->
+            <div class="form-row">
+              <!-- Nombre -->
+              <mat-form-field appearance="outline" floatLabel="always" class="compact-field">
+                <mat-label>Nombre(s)</mat-label>
+                <input matInput formControlName="cNombre" placeholder="Ej. Juan">
+                <mat-icon matPrefix>person</mat-icon>
+              </mat-form-field>
+      
+              <!-- Apellidos -->
+              <mat-form-field appearance="outline" floatLabel="always" class="compact-field">
+                <mat-label>Primer Apellido</mat-label>
+                <input matInput formControlName="cPrimerApellido" placeholder="Ej. Pérez">
+                <mat-icon matPrefix>person_outline</mat-icon>
+              </mat-form-field>
+      
+              <mat-form-field appearance="outline" floatLabel="always" class="compact-field">
+                <mat-label>Segundo Apellido</mat-label>
+                <input matInput formControlName="cSegundoApellido" placeholder="Ej. López">
+                <mat-icon matPrefix>person_outline</mat-icon>
+              </mat-form-field>
+            </div>
+      
+            <!-- Fila 3: CURP y Botones -->
+            <div class="form-row last-row">
+              <!-- CURP -->
+              <mat-form-field appearance="outline" floatLabel="always" class="compact-field curp-field">
+                <mat-label>CURP</mat-label>
+                <input matInput formControlName="cCURP" 
+                      placeholder="18 caracteres" 
+                      maxlength="18"
+                      uppercase
+                      (keypress)="soloLetrasNumeros($event)">
+                <mat-icon matPrefix>fingerprint</mat-icon>
+                <mat-hint align="end">{{formularioBusqueda.get('cCURP')?.value?.length || 0}}/18</mat-hint>
+              </mat-form-field>
+      
+              <!-- Botones de Acción -->
+              <div class="action-buttons">
+                <button type="button" 
+                        (click)="limpiarFormulario()" 
+                        mat-stroked-button 
+                        color="warn"
+                        [disabled]="!formularioBusqueda.dirty"
+                        class="action-button">
+                  <mat-icon>delete_sweep</mat-icon>
+                  Limpiar
+                </button>
+                
+                <button type="button" (click)="obtenerListado()" 
+                        mat-raised-button 
+                        color="primary" 
+                        [disabled]="bisLoading"
+                        class="action-button search-button">
+                  <mat-icon>search</mat-icon>
+                  Buscar
+                  <mat-spinner *ngIf="bisLoading" diameter="20" class="button-spinner"></mat-spinner>
+                </button>
+              </div>
+            </div>
+          </form>
+        </mat-card-content>
+      </mat-card>
+  
+      <!-- Results Section -->
+      <div class="results-container" *ngIf="MidataSource?.data?.length > 0">
+        <div class="results-header">
+          <div class="row align-items-center">
+            <div class="col-md-12">
+              <h2>
+                <mat-icon>list_alt</mat-icon>
+                Resultados de la búsqueda
+              </h2>
+             
+            </div>
+            <div class="col-md-12 text-end">
+              <mat-form-field appearance="outline" floatLabel="always" class="search-filter">
+                <mat-label>Filtrar resultados</mat-label>
+                <input matInput (keyup)="applyFilter($event)" placeholder="Buscar en los resultados">
+                <mat-icon matPrefix>filter_list</mat-icon>
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+  
+        <div class="mat-elevation-z8 table-responsive">
+          <table mat-table [dataSource]="MidataSource" matSort class="results-table">
+        
+  
+            <!-- ID Column -->
+            <ng-container matColumnDef="iCveProductor">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>ID Productor</th>
+              <td mat-cell *matCellDef="let row">{{row.iCveProductor}}</td>
+            </ng-container>
+  
+            <!-- Primer Apellido Column -->
+            <ng-container matColumnDef="cCURP">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>CURP</th>
+              <td mat-cell *matCellDef="let row">{{row.cCURP }}</td>
+            </ng-container>
+            
+            <!-- Primer Apellido Column -->
+            <ng-container matColumnDef="cPrimerApellido">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Primer Apellido</th>
+              <td mat-cell *matCellDef="let row">{{row.cPrimerApellido || 'N/A'}}</td>
+            </ng-container>
+  
+            <!-- Segundo Apellido Column -->
+            <ng-container matColumnDef="cSegundoApellido">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Segundo Apellido</th>
+              <td mat-cell *matCellDef="let row">{{row.cSegundoApellido || 'N/A'}}</td>
+            </ng-container>
+  
+            <!-- Nombre Column -->
+            <ng-container matColumnDef="cNombre">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Nombre</th>
+              <td mat-cell *matCellDef="let row">{{row.cNombre || 'N/A'}}</td>
+            </ng-container>
+  
+            <!-- Location Column -->
+            <ng-container matColumnDef="ubicacion">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Ubicación</th>
+              <td mat-cell *matCellDef="let row">
+                <div class="location-info">
+                  <mat-icon class="location-icon">location_on</mat-icon>
+                  <span>{{row.cDescMunicipio || 'N/A'}}, {{row.cDescEntidadFederativa || 'N/A'}}</span>
+                </div>
+                <div class="small-text">{{row.cLocalidad_Comunidad || 'N/A'}}</div>
+              </td>
+            </ng-container>
+  
+            <!-- Assignment Status Column -->
+            <ng-container matColumnDef="cAsignadoEnCiclo">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Asignación</th>
+              <td mat-cell *matCellDef="let row">
+                <span matBadge 
+                      [matBadgeColor]="row.cAsignadoEnCiclo === 'Si' ? 'primary' : 'warn'"
+                      matBadgeOverlap="false">
+                  {{row.cAsignadoEnCiclo || 'No asignado'}}
+                </span>
+              </td>
+            </ng-container>
+  
+         <!-- Actions Column -->
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef class="actions-header">Acciones</th>
+    <td mat-cell *matCellDef="let row" class="actions-cell">
+      <div class="action-buttons-container">
+      <!-- Botón de Asignar/Ver Datos -->
+      <button
+      mat-mini-fab
+      (click)="openDetailsDialog(row)"
+      class="access-btn"
+      aria-label="Acceso a datos">
+      <mat-icon>person_add</mat-icon>
+    </button>
+      </div>
+    </td>
+  </ng-container>
+  
+            <!-- Header and Row Definitions -->
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  
+            <!-- No Data Row -->
+            <tr class="mat-row no-data-row" *matNoDataRow>
+              <td class="mat-cell" colspan="7">
+                <div class="no-results">
+                  <mat-icon>info</mat-icon>
+                  <span>No se encontraron registros con los parámetros de búsqueda</span>
+                </div>
+              </td>
+            </tr>
+          </table>
+  
+          <mat-paginator [pageSizeOptions]="[10, 25, 50, 100]" showFirstLastButtons></mat-paginator>
+        </div>
+      </div>
+  
+  
+    </div>
+  </body>

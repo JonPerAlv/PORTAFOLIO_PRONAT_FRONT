@@ -1,0 +1,188 @@
+.dashboard-container {
+  padding: 20px;
+}
+
+/* Stats Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-left: 4px solid transparent;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+.stat-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 15px;
+  color: white;
+}
+
+.stat-icon mat-icon {
+  font-size: 30px;
+  width: 30px;
+  height: 30px;
+}
+
+.stat-content {
+  flex: 1;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+  color: #2c3e50;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: #7f8c8d;
+  margin: 5px 0 0;
+}
+
+/* Color Classes */
+.bg-pink {
+  background-color: #e91e63;
+  border-left-color: #e91e63;
+}
+
+.bg-yellow {
+  background-color: #ffc107;
+  border-left-color: #ffc107;
+}
+
+.bg-green {
+  background-color: #4caf50;
+  border-left-color: #4caf50;
+}
+
+.bg-blue {
+  background-color: #2196f3;
+  border-left-color: #2196f3;
+}
+
+/* Chart Cards */
+.chart-card, .table-card {
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  height: 100%;
+}
+
+.chart-container {
+  height: 300px;
+  width: 100%;
+}
+
+/* Table Styles */
+/* Block removed: moved to global styles */
+/* Block removed: moved to global styles */
+/* Block removed: moved to global styles */
+/* Block removed: moved to global styles */
+/* Block removed: moved to global styles */
+/* Block removed: moved to global styles */
+/* Block removed: moved to global styles */
+/* Total Badge */
+.total-badge {
+  background: #f1f8fe;
+  color: #2196f3;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin-left: 10px;
+  font-weight: 500;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 576px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .stat-card {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .stat-icon {
+    margin-right: 0;
+    margin-bottom: 15px;
+  }
+}
+
+/* Nuevos colores */
+.bg-purple {
+  background-color: #9b59b6;
+}
+.border-purple {
+  border-left: 4px solid #9b59b6;
+}
+
+.bg-teal {
+  background-color: #009688;
+}
+.border-teal {
+  border-left: 4px solid #009688;
+}
+
+.border-pink {
+  border-left: 4px solid #e91e63;
+}
+.border-yellow {
+  border-left: 4px solid #ffc107;
+}
+.border-green {
+  border-left: 4px solid #4caf50;
+}
+.border-blue {
+  border-left: 4px solid #2196f3;
+}
+
+/* Mejora visual de los valores */
+.stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #2d3436;
+}
+
+/* Animación sutil al aparecer */
+.stat-card {
+  animation: fadeInUp 0.5s ease-in;
+}
+
+/* Animación básica */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+

@@ -1,0 +1,80 @@
+/* Estilos generales */
+/* Block removed: moved to global styles */
+.TituloCard {
+  background-color: #978969 !important;
+  color: black !important;
+  padding: 8px 16px !important;
+}
+
+.mat-card {
+  margin-bottom: 16px;
+}
+
+.mat-card-header {
+  padding: 0 !important;
+}
+
+.mat-card-title {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin: 0 !important;
+}
+
+/* Sistema de grid compacto */
+.compact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px !important;
+}
+
+.compact-field {
+  flex: 1 1 calc(25% - 12px);
+  min-width: 200px;
+}
+
+.compact-field.full-width {
+  flex: 1 1 100%;
+}
+
+/* Campos de formulario */
+.mat-form-field {
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.mat-form-field-appearance-outline .mat-form-field-wrapper {
+  margin: 0;
+  padding-bottom: 0;
+}
+
+.mat-form-field-appearance-outline .mat-form-field-infix {
+  padding: 0.6em 0 0.8em 0;
+}
+
+/* Botones de acción */
+.action-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 8px 16px;
+}
+
+.action-buttons button {
+  min-width: 120px;
+}
+
+/* Optimización para móviles */
+@media (max-width: 768px) {
+  .compact-field {
+    flex: 1 1 100%;
+  }
+
+  .action-buttons {
+    justify-content: center;
+  }
+
+  .action-buttons button {
+    width: 100%;
+  }
+}

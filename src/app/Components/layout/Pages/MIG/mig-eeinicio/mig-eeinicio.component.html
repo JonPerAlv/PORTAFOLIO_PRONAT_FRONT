@@ -1,0 +1,299 @@
+<!-- TABLERO EJECUTIVO -->
+<div class="page-header compact">
+  <div class="header-content">
+    <div class="header-text">
+      <h2>Visor</h2>
+      <p class="subtitle">Monitoreo Integral- Vista general de cultivos, técnicos y productores</p>
+    </div>
+  </div>
+</div>
+
+<div class="executive-dashboard">
+  <div class="container-fluid">
+    <!-- Row 1: KPIs (col-3) + Filtros (col-3) + Totales por Entidad (col-6) -->
+    <div class="row g-3">
+      <!-- KPIs Estandarizados -->
+      <div class="col-12 col-lg-3">
+        <div class="kpi-section kpi-vertical">
+          <div class="kpi-card kpi-primary">
+            <div class="kpi-icon">
+              <mat-icon>engineering</mat-icon>
+            </div>
+            <div class="kpi-content">
+              <div class="kpi-label">Técnicos</div>
+              <div class="kpi-value">{{ executiveKPIs.totalTecnicos | number }}</div>
+            </div>
+          </div>
+          <div class="kpi-card kpi-success">
+            <div class="kpi-icon">
+              <mat-icon>groups</mat-icon>
+            </div>
+            <div class="kpi-content">
+              <div class="kpi-label">ECAs</div>
+              <div class="kpi-value">{{ executiveKPIs.totalECAs | number }}</div>
+            </div>
+          </div>
+          <div class="kpi-card kpi-purple">
+            <div class="kpi-icon">
+              <mat-icon>person</mat-icon>
+            </div>
+            <div class="kpi-content">
+              <div class="kpi-label">Productores</div>
+              <div class="kpi-value">{{ executiveKPIs.totalProductores | number }}</div>
+            </div>
+          </div>
+          <div class="kpi-card kpi-orange">
+            <div class="kpi-icon">
+              <mat-icon>location_city</mat-icon>
+            </div>
+            <div class="kpi-content">
+              <div class="kpi-label">Entidades</div>
+              <div class="kpi-value">{{ executiveKPIs.totalEntidades | number }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtros -->
+      <div class="col-12 col-lg-3">
+        <mat-card class="filters-card-compact">
+          <mat-card-content>
+            <div class="filters-col">
+              <!-- Entidad (solo lectura, compacto) -->
+              <div class="entidad-info">
+                <mat-icon class="entidad-icon">location_on</mat-icon>
+                <span class="entidad-label">{{ nombreEntidadFederativaUser }}</span>
+              </div>
+
+              <!-- Cultivos con chips -->
+              <div class="cultivos-filter-section">
+                <label class="filter-label">
+                  <mat-icon>agriculture</mat-icon>
+                  Cultivos
+                </label>
+                <div class="filter-chips">
+                  <mat-chip-listbox aria-label="Selección de cultivos" [multiple]="true">
+                    <mat-chip-option *ngFor="let cultivo of cultivoOptions; let idx = index" 
+                                     [selected]="selectedCultivosExec.includes(cultivo)"
+                                     [ngClass]="selectedCultivosExec.includes(cultivo) ? 'chip-color-' + idx : ''"
+                                     (selectionChange)="toggleCultivoSelection(cultivo)">
+                      <img class="chip-icon" [src]="getCultivoIcon(cultivo)" [alt]="cultivo" />
+                      {{ cultivo }}
+                    </mat-chip-option>
+                  </mat-chip-listbox>
+                </div>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+
+      <!-- Tabla de Totales por Entidad -->
+      <div class="col-12 col-lg-6">
+        <mat-card class="table-section">
+          <mat-card-content>
+            <div class="table-header-with-filters">
+              <div class="table-subtitle">
+                <h3>
+                  <mat-icon>summarize</mat-icon>
+                  Totales por Entidad
+                </h3>
+              </div>
+              <button mat-raised-button color="primary" (click)="exportSummaryTable()">
+                <mat-icon>download</mat-icon>
+                Exportar
+              </button>
+            </div>
+
+            <div *ngIf="hasActiveFilters()" class="info-banner">
+              <mat-icon>info</mat-icon>
+              <span>Resumen general por entidad federativa (con filtros aplicados)</span>
+            </div>
+
+            <div class="table-container">
+              <table mat-table [dataSource]="summaryTableDataSource" matSort #summaryTableSort="matSort" class="mat-elevation-z1">
+                <ng-container matColumnDef="entidad">
+                  <th mat-header-cell *matHeaderCellDef mat-sort-header>Entidad</th>
+                  <td mat-cell *matCellDef="let row">{{ row.entidad }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="productores">
+                  <th mat-header-cell *matHeaderCellDef mat-sort-header>Productores</th>
+                  <td mat-cell *matCellDef="let row" class="number-cell">{{ row.productores | number }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="productoresAction">
+                  <th mat-header-cell *matHeaderCellDef style="width: 50px;"></th>
+                  <td mat-cell *matCellDef="let row" style="text-align: center;">
+                    <button mat-icon-button color="primary" (click)="openProductoresDetail(row.entidad)" 
+                            matTooltip="Ver detalle de productores">
+                      <mat-icon>visibility</mat-icon>
+                    </button>
+                  </td>
+                </ng-container>
+
+							<!-- ECAs -->
+							<ng-container matColumnDef="ecas">
+								<th mat-header-cell *matHeaderCellDef mat-sort-header>ECAs</th>
+								<td mat-cell *matCellDef="let row" class="number-cell">{{row.ecas | number}}</td>
+							</ng-container>
+
+							<!-- ECAs Action -->
+							<ng-container matColumnDef="ecasAction">
+								<th mat-header-cell *matHeaderCellDef style="width: 50px;"></th>
+								<td mat-cell *matCellDef="let row" style="text-align: center;">
+									<button mat-icon-button color="primary" (click)="openECAsDetail(row.entidad)" 
+										matTooltip="Ver detalle de ECAs">
+										<mat-icon>visibility</mat-icon>
+									</button>
+								</td>
+							</ng-container>
+
+                <ng-container matColumnDef="tecnicos">
+                  <th mat-header-cell *matHeaderCellDef mat-sort-header>Técnicos</th>
+                  <td mat-cell *matCellDef="let row" class="number-cell">{{ row.tecnicos | number }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="tecnicosAction">
+                  <th mat-header-cell *matHeaderCellDef style="width: 50px;"></th>
+                  <td mat-cell *matCellDef="let row" style="text-align: center;">
+                    <button mat-icon-button color="primary" (click)="openTecnicosDetail(row.entidad)" 
+                            matTooltip="Ver detalle de técnicos">
+                      <mat-icon>visibility</mat-icon>
+                    </button>
+                  </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="summaryTableDisplayedColumns; sticky: true"></tr>
+                <tr mat-row *matRowDef="let row; columns: summaryTableDisplayedColumns;"></tr>
+              </table>
+            </div>
+
+            <mat-paginator #summaryTablePaginator [pageSize]="15" [pageSizeOptions]="[15,25,50]"
+                           showFirstLastButtons></mat-paginator>
+          </mat-card-content>
+        </mat-card>
+
+        <!-- Resumen Cruzado -->
+        <mat-card class="table-section mt-3">
+          <mat-card-content>
+            <button mat-raised-button color="primary" class="w-100" 
+                    (click)="openResumenCruzadoModal()" 
+                    style="padding: 16px; font-size: 15px;">
+              <mat-icon>table_chart</mat-icon>
+              Ver Resumen Cruzado por Entidad y Cultivo
+            </button>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+
+    <!-- Row 2: Totales por Cultivo (col-4) + Top Cultivos por Entidad (col-8) -->
+    <div class="row g-3 mt-2">
+      <!-- Totales por Cultivo -->
+      <div class="col-12 col-lg-4">
+        <mat-card class="table-section">
+          <mat-card-content>
+            <div class="table-header-with-filters">
+              <div class="table-subtitle">
+                <h3>
+                  <mat-icon>eco</mat-icon>
+                  Totales por Cultivo
+                </h3>
+              </div>
+              <button mat-raised-button color="primary" (click)="exportResumenCultivosCSV()">
+                <mat-icon>download</mat-icon>
+                Exportar
+              </button>
+            </div>
+
+            <div class="table-container">
+              <table class="mat-elevation-z1 full-width-table">
+                <thead>
+                  <tr>
+                    <th>Cultivo</th>
+                    <th class="text-center">Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item of cultivoSummary">
+                    <ng-container *ngIf="item.total > 0">
+                      <td>
+                        <div class="cultivo-cell">
+                          <img [src]="getCultivoIcon(item.cultivo)" [alt]="item.cultivo" class="cultivo-icon" />
+                          <span class="color-dot" [ngClass]="'dot-color-' + item.colorIndex"></span>
+                          <span class="cultivo-name">{{ item.cultivo }}</span>
+                        </div>
+                      </td>
+                      <td class="number-cell-large">{{ item.total | number }}</td>
+                    </ng-container>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+
+      <!-- Top Cultivos por Entidad -->
+      <div class="col-12 col-lg-8">
+        <mat-card class="table-section">
+          <mat-card-content>
+            <div class="table-header-with-filters">
+              <div class="table-subtitle">
+                <h3>
+                  <mat-icon>eco</mat-icon>
+                  Top Cultivos por Entidad
+                </h3>
+              </div>
+              <button mat-raised-button color="primary" class="filter-action-btn" (click)="exportCultivosCSV()">
+                <mat-icon>download</mat-icon>
+                Exportar
+              </button>
+            </div>
+
+            <div class="table-container">
+              <table mat-table [dataSource]="cultivosDataSource" matSort #cultivosSort="matSort" class="mat-elevation-z1">
+                <ng-container matColumnDef="cDescEntidadFederativa">
+                  <th mat-header-cell *matHeaderCellDef mat-sort-header>Entidad Federativa</th>
+                  <td mat-cell *matCellDef="let row">{{ row.cDescEntidadFederativa }}</td>
+                  <td mat-footer-cell *matFooterCellDef>{{ footerTotals.cDescEntidadFederativa }}</td>
+                </ng-container>
+                
+                <ng-container *ngFor="let col of ['Cultivo1','Cultivo2','Cultivo3','Cultivo4','Cultivo5','Cultivo6','Cultivo7','Cultivo8','Cultivo9','Cultivo10','Cultivo11']" [matColumnDef]="col">
+                  <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ col }}</th>
+                  <td mat-cell *matCellDef="let row"
+                      [ngClass]="isCellCultivoSelected(row[col]) ? ['cultivo-selected','cell-color-' + cultivoColorIndexFromValue(row[col])] : ''">
+                    <div *ngIf="row[col]" class="cultivo-cell-detail">
+                      <img [src]="getCultivoIcon(row[col].split(':')[0])"
+                           [alt]="row[col].split(':')[0]"
+                           class="cultivo-icon" />
+                      <div class="cultivo-info">
+                        <span class="cultivo-name-small">{{ row[col].split(':')[0] }}</span>
+                        <span class="cultivo-count">{{ row[col].split(':')[1] }}</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td mat-footer-cell *matFooterCellDef class="number-cell-large">{{ footerTotals[col] }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="iTotalGeneral">
+                  <th mat-header-cell *matHeaderCellDef mat-sort-header>Total</th>
+                  <td mat-cell *matCellDef="let row" class="number-cell-large">{{ row.iTotalGeneral }}</td>
+                  <td mat-footer-cell *matFooterCellDef class="number-cell-large">{{ footerTotals.iTotalGeneral }}</td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="cultivosDisplayedColumns; sticky: true"></tr>
+                <tr mat-row *matRowDef="let row; columns: cultivosDisplayedColumns;"></tr>
+                <tr mat-footer-row *matFooterRowDef="cultivosDisplayedColumns"></tr>
+              </table>
+            </div>
+            
+            <mat-paginator #cultivosPaginator [pageSize]="15" [pageSizeOptions]="[15,30,50]"
+                           showFirstLastButtons></mat-paginator>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+  </div>
+</div>

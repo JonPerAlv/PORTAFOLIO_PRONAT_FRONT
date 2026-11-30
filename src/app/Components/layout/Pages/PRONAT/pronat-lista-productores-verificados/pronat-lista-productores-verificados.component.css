@@ -1,0 +1,35 @@
+/**
+ * COMPONENTE: pronat-lista-productores-verificados
+ * Optimizado: 2025-12-14
+ * Usa globales: kpis.css (kpi-section, kpi-card, kpi-icon), layout.css (table-header-with-filters, overlay-loading)
+ */
+
+.overlay-content {
+  background: #fff;
+  padding: 32px 48px;
+  border-radius: 12px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.overlay-text {
+  margin-top: 18px;
+  font-size: 1.2rem;
+  color: #333;
+  font-weight: 500;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .filters-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .search-field-compact {
+    width: 100%;
+  }
+}
+  

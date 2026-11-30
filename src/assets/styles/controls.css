@@ -1,0 +1,234 @@
+/**
+ * ============================================================================
+ * ESTILOS DE CONTROLES - BOTONES, FORMULARIOS, BADGES
+ * ============================================================================
+ */
+
+/* BOTONES */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    border: 2px solid transparent;
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    transition: var(--transition-base);
+}
+
+.btn-primary {
+    background-color: var(--color-guinda-primary);
+    color: var(--color-blanco);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-guinda-dark);
+}
+
+.btn-secondary {
+    background-color: var(--color-verde-institucional);
+    color: var(--color-blanco);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-verde-dark);
+}
+
+/* BOTONES DE ACCIÓN ESTÁNDAR */
+.btn-crear,
+.btn-agregar {
+    background-color: var(--color-verde-institucional) !important;
+    color: var(--color-blanco) !important;
+}
+
+.btn-crear:hover,
+.btn-agregar:hover {
+    background-color: var(--color-verde-dark) !important;
+}
+
+.btn-actualizar,
+.btn-guardar {
+    background-color: #007bff !important;
+    color: var(--color-blanco) !important;
+}
+
+.btn-actualizar:hover,
+.btn-guardar:hover {
+    background-color: #0056b3 !important;
+}
+
+.btn-cancelar {
+    background-color: var(--color-gris-600) !important;
+    color: var(--color-blanco) !important;
+}
+
+.btn-cancelar:hover {
+    background-color: var(--color-gris-700) !important;
+}
+
+.btn-limpiar {
+    background-color: var(--color-advertencia) !important;
+    color: var(--color-gris-900) !important;
+}
+
+.btn-limpiar:hover {
+    background-color: #e0a800 !important;
+}
+
+.btn-eliminar {
+    background-color: var(--color-error) !important;
+    color: var(--color-blanco) !important;
+}
+
+.btn-eliminar:hover {
+    background-color: #c82333 !important;
+}
+
+.btn-exportar {
+    background-color: var(--color-guinda-primary) !important;
+    color: var(--color-blanco) !important;
+}
+
+.btn-exportar:hover {
+    background-color: var(--color-guinda-dark) !important;
+}
+
+.btn-sm {
+    padding: var(--spacing-xs) var(--spacing-md);
+    font-size: var(--font-size-sm);
+}
+
+.btn-color-gris {
+    background: var(--color-gris-600) !important;
+    color: var(--color-blanco);
+}
+
+.btn-color-azul {
+    background: #007bff !important;
+    color: var(--color-blanco);
+}
+
+.btn-color-verde {
+    background: var(--color-verde-institucional) !important;
+    color: var(--color-blanco);
+}
+
+.btn-exportar {
+    background-color: #BFAEB5 !important;
+    color: var(--color-blanco) !important;
+}
+
+.btn-exportar:hover {
+    background-color: #A89BA1 !important;
+}
+
+.btn_icon_circulo {
+    border-radius: var(--border-radius-full) !important;
+    color: var(--color-blanco) !important;
+    padding: var(--spacing-sm);
+}
+
+.custom-button-add {
+    background-color: var(--color-verde-institucional) !important;
+    border-radius: var(--border-radius-full) !important;
+    color: var(--color-blanco) !important;
+}
+
+.custom-button-quitar {
+    background-color: var(--color-error) !important;
+    border-radius: var(--border-radius-full) !important;
+    color: var(--color-blanco) !important;
+}
+
+/* FORMULARIOS */
+.form-group {
+    margin-bottom: var(--spacing-lg);
+}
+
+.form-label {
+    display: block;
+    margin-bottom: var(--spacing-sm);
+    font-weight: var(--font-weight-medium);
+    font-size: var(--font-size-sm);
+    color: var(--color-gris-800);
+    text-transform: uppercase;
+}
+
+.form-control {
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: var(--font-size-base);
+    border: 2px solid var(--color-gris-300);
+    border-radius: var(--border-radius-md);
+    transition: var(--transition-base);
+}
+
+.form-control:focus {
+    border-color: var(--color-guinda-primary);
+    outline: 0;
+}
+
+mat-form-field {
+    width: 100%;
+}
+
+textarea.mat-input-element {
+    min-height: 50px;
+    border: 2px solid var(--color-gris-300);
+    border-radius: var(--border-radius-md);
+    padding: var(--spacing-sm);
+}
+
+.pInputText {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+/* BADGES */
+.badge {
+    display: inline-flex;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    border-radius: var(--border-radius-sm);
+    text-transform: uppercase;
+}
+
+.badge-primary {
+    background-color: var(--color-guinda-primary);
+    color: var(--color-blanco);
+}
+
+.badge-success {
+    background-color: var(--color-exito);
+    color: var(--color-blanco);
+}
+
+.badge-warning {
+    background-color: var(--color-advertencia);
+    color: var(--color-gris-900);
+}
+
+.badge-error {
+    background-color: var(--color-error);
+    color: var(--color-blanco);
+}
+
+.badgeBoton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-height: 22.9px;
+    max-width: 22.9px;
+    background-color: var(--color-dorado);
+    color: var(--color-dorado-dark);
+    border-radius: 25%;
+    font-weight: var(--font-weight-bold);
+}
+/* Removed custom calendar/overlay overrides to allow Angular Material's
+   default datepicker/calendar styles to apply. If you want custom styles
+   scoped only to specific components, we can add them under a local class. */
+
+/* No calendar-specific overrides here to allow Angular Material defaults. */

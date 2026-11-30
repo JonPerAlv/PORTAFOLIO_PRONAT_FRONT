@@ -1,0 +1,110 @@
+.container {
+  padding: 16px;
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+.actions-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 16px;
+  align-items: center;
+}
+
+.search-field {
+  flex-grow: 1;
+  min-width: 200px;
+}
+
+.mat-column-acciones {
+  width: 120px;
+  text-align: center;
+}
+
+.mat-row:hover {
+  background-color: #f0f0f0;
+  cursor: pointer;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* spacing and width utilities moved to assets/styles/utilities.css */
+
+
+.chip-activo {
+  background-color: #388e3c !important;
+  color: white;
+}
+
+.chip-inactivo {
+  background-color: #d32f2f !important;
+  color: white;
+}
+
+::ng-deep mat-chip.chip-activo {
+  background-color: #4caf50 !important; /* Verde */
+  color: white;
+  font-weight: bold;
+}
+
+::ng-deep mat-chip.chip-inactivo {
+  background-color: #f44336 !important; /* Rojo */
+  color: white;
+  font-weight: bold;
+}
+
+
+/* Block removed: moved to global styles */
+/* Block removed: moved to global styles */
+/* Mejora visual para filtros */
+.filters-card {
+  margin-bottom: 24px;
+}
+.filters-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  justify-content: space-between;
+}
+.filter-section {
+  min-width: 260px;
+  flex: 1 1 320px;
+  max-width: 420px;
+}
+.filter-section h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+  color: #1976d2;
+}
+.search-field {
+  width: 100%;
+  margin-bottom: 12px;
+}
+.two-columns {
+  display: flex;
+  gap: 12px;
+}
+@media (max-width: 900px) {
+  .filters-grid {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .filter-section {
+    max-width: 100%;
+  }
+}
+.actions-grid {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+  justify-content: flex-end;
+}
+

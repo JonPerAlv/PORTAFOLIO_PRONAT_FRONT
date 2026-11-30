@@ -1,0 +1,294 @@
+<div class="container-fluid">
+  <!-- Header -->
+  <div class="page-header">
+    <h1 class="page-title">
+      <mat-icon class="page-icon">health_and_safety</mat-icon>
+      Diagnóstico de Productores
+    </h1>
+    <p class="page-subtitle">Identifica y corrige problemas en relaciones Técnico-ECA-Productor</p>
+  </div>
+
+  <!-- KPIs Section -->
+  <div class="kpis-section" *ngIf="!loadingKPIs">
+    <div class="kpi-row">
+      <div class="kpi-card kpi-total">
+        <div class="kpi-icon"><mat-icon>groups</mat-icon></div>
+        <div class="kpi-content">
+          <div class="kpi-label">Productores Activos</div>
+          <div class="kpi-value">{{ totalProductoresActivos | number }}</div>
+        </div>
+      </div>
+
+      <div class="kpi-card kpi-problemas">
+        <div class="kpi-icon"><mat-icon>warning</mat-icon></div>
+        <div class="kpi-content">
+          <div class="kpi-label">Total Problemas</div>
+          <div class="kpi-value">{{ totalProblemasDetectados | number }}</div>
+        </div>
+      </div>
+
+      <div class="kpi-card kpi-sin-tecnico">
+        <div class="kpi-icon"><mat-icon>person_off</mat-icon></div>
+        <div class="kpi-content">
+          <div class="kpi-label">Sin Técnico</div>
+          <div class="kpi-value">{{ productoresSinTecnico | number }}</div>
+          <div class="kpi-tipo">Crítico</div>
+        </div>
+      </div>
+
+      <div class="kpi-card kpi-sin-eca">
+        <div class="kpi-icon"><mat-icon>domain_disabled</mat-icon></div>
+        <div class="kpi-content">
+          <div class="kpi-label">Sin ECA (Limbo)</div>
+          <div class="kpi-value">{{ productoresSinECA | number }}</div>
+          <div class="kpi-tipo">Alta</div>
+        </div>
+      </div>
+
+      <div class="kpi-card kpi-tec-inactivo">
+        <div class="kpi-icon"><mat-icon>no_accounts</mat-icon></div>
+        <div class="kpi-content">
+          <div class="kpi-label">Técnico Inactivo</div>
+          <div class="kpi-value">{{ productoresConTecnicoInactivo | number }}</div>
+          <div class="kpi-tipo">Alta</div>
+        </div>
+      </div>
+
+      <div class="kpi-card kpi-eca-sin-tec">
+        <div class="kpi-icon"><mat-icon>link_off</mat-icon></div>
+        <div class="kpi-content">
+          <div class="kpi-label">ECA Sin Técnico</div>
+          <div class="kpi-value">{{ productoresECASinTecnico | number }}</div>
+          <div class="kpi-tipo">Media</div>
+        </div>
+      </div>
+
+      <div class="kpi-card kpi-desvinculado">
+        <div class="kpi-icon"><mat-icon>sync_problem</mat-icon></div>
+        <div class="kpi-content">
+          <div class="kpi-label">Desvinculados</div>
+          <div class="kpi-value">{{ productoresDesvinculados | number }}</div>
+          <div class="kpi-tipo">Media</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading KPIs -->
+  <div class="loading-overlay" *ngIf="loadingKPIs">
+    <mat-spinner diameter="50"></mat-spinner>
+    <p>Cargando indicadores...</p>
+  </div>
+
+  <!-- Filtros -->
+  <mat-card class="filters-card">
+    <mat-card-content>
+      <div class="filters-row">
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>Estado</mat-label>
+          <mat-select [(ngModel)]="estadoSeleccionado">
+            <mat-option [value]="undefined">Todos</mat-option>
+            <mat-option *ngFor="let estado of listaEstados" [value]="estado.iCveEntidadFederativa">
+              {{ estado.cNombreEntidad }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>Tipo de Problema</mat-label>
+          <mat-select [(ngModel)]="tipoProblemaSeleccionado">
+            <mat-option [value]="undefined">Todos</mat-option>
+            <mat-option *ngFor="let tipo of listaTiposProblema" [value]="tipo.value">
+              {{ tipo.label }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>Buscar Productor</mat-label>
+          <input matInput [(ngModel)]="filtroProductor" placeholder="Nombre o CURP">
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>Buscar Técnico</mat-label>
+          <input matInput [(ngModel)]="filtroTecnico" placeholder="Nombre">
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>Buscar ECA</mat-label>
+          <input matInput [(ngModel)]="filtroECA" placeholder="Clave o nombre">
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+
+        <div class="filter-buttons">
+          <button mat-raised-button color="primary" (click)="aplicarFiltros()">
+            <mat-icon>filter_list</mat-icon>
+            Aplicar
+          </button>
+          <button mat-raised-button (click)="limpiarFiltros()">
+            <mat-icon>clear</mat-icon>
+            Limpiar
+          </button>
+          <button mat-raised-button color="accent" (click)="exportarCSV()">
+            <mat-icon>download</mat-icon>
+            Exportar
+          </button>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Tabla -->
+  <mat-card class="table-card">
+    <mat-card-content>
+      <div class="table-container">
+        <table mat-table [dataSource]="dataSource" matSort class="diagnostico-table">
+
+          <!-- Columna Productor -->
+          <ng-container matColumnDef="NombreProductor">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Productor</th>
+            <td mat-cell *matCellDef="let row">
+              <div class="cell-content">
+                <strong>{{ row.NombreProductor }}</strong>
+              </div>
+            </td>
+          </ng-container>
+
+          <!-- Columna CURP -->
+          <ng-container matColumnDef="CURPProductor">
+            <th mat-header-cell *matHeaderCellDef>CURP</th>
+            <td mat-cell *matCellDef="let row">{{ row.CURPProductor }}</td>
+          </ng-container>
+
+          <!-- Columna Estado -->
+          <ng-container matColumnDef="Estado">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Estado</th>
+            <td mat-cell *matCellDef="let row">{{ row.Estado }}</td>
+          </ng-container>
+
+          <!-- Columna Municipio -->
+          <ng-container matColumnDef="Municipio">
+            <th mat-header-cell *matHeaderCellDef>Municipio</th>
+            <td mat-cell *matCellDef="let row">{{ row.Municipio }}</td>
+          </ng-container>
+
+          <!-- Columna Tipo Problema -->
+          <ng-container matColumnDef="TipoProblema">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Tipo</th>
+            <td mat-cell *matCellDef="let row">
+              <span class="tipo-badge tipo-{{ row.TipoProblema }}">
+                {{ row.TipoProblema === 1 ? 'Sin Técnico' : 
+                   row.TipoProblema === 2 ? 'Técnico Inactivo' :
+                   row.TipoProblema === 3 ? 'Sin ECA' :
+                   row.TipoProblema === 4 ? 'ECA Sin Técnico' :
+                   row.TipoProblema === 5 ? 'Desvinculado' : 'Desconocido' }}
+              </span>
+            </td>
+          </ng-container>
+
+          <!-- Columna Descripción -->
+          <ng-container matColumnDef="DescripcionProblema">
+            <th mat-header-cell *matHeaderCellDef>Descripción</th>
+            <td mat-cell *matCellDef="let row">
+              <span class="descripcion-text">{{ row.DescripcionProblema }}</span>
+            </td>
+          </ng-container>
+
+          <!-- Columna Prioridad -->
+          <ng-container matColumnDef="Prioridad">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Prioridad</th>
+            <td mat-cell *matCellDef="let row">
+              <span class="prioridad-badge" [ngClass]="getPrioridadClass(row.Prioridad)">
+                {{ getPrioridadTexto(row.Prioridad) }}
+              </span>
+            </td>
+          </ng-container>
+
+          <!-- Columna Técnico -->
+          <ng-container matColumnDef="NombreTecnico">
+            <th mat-header-cell *matHeaderCellDef>Técnico Actual</th>
+            <td mat-cell *matCellDef="let row">
+              <span *ngIf="row.NombreTecnico">
+                {{ row.NombreTecnico }}
+                <mat-icon *ngIf="!row.TecnicoActivo" class="icon-warning" matTooltip="Técnico inactivo">warning</mat-icon>
+              </span>
+              <span *ngIf="!row.NombreTecnico" class="text-muted">Sin asignar</span>
+            </td>
+          </ng-container>
+
+          <!-- Columna ECA -->
+          <ng-container matColumnDef="ClaveECA">
+            <th mat-header-cell *matHeaderCellDef>ECA</th>
+            <td mat-cell *matCellDef="let row">
+              <span *ngIf="row.ClaveECA">{{ row.ClaveECA }}</span>
+              <span *ngIf="!row.ClaveECA" class="text-muted">Sin ECA</span>
+            </td>
+          </ng-container>
+
+          <!-- Columna Acciones -->
+          <ng-container matColumnDef="Acciones">
+            <th mat-header-cell *matHeaderCellDef class="actions-column">Acciones</th>
+            <td mat-cell *matCellDef="let row" class="actions-column">
+              <button mat-icon-button [matMenuTriggerFor]="menu" color="primary">
+                <mat-icon>more_vert</mat-icon>
+              </button>
+              <mat-menu #menu="matMenu">
+                <!-- Acción según tipo de problema -->
+                <button mat-menu-item *ngIf="row.TipoProblema === 1" (click)="corregirProductorSinTecnico(row)">
+                  <mat-icon color="primary">person_add</mat-icon>
+                  <span>Asignar Técnico</span>
+                </button>
+
+                <button mat-menu-item *ngIf="row.TipoProblema === 3" (click)="asignarAECA(row)">
+                  <mat-icon color="primary">domain_add</mat-icon>
+                  <span>Asignar a ECA</span>
+                </button>
+
+                <button mat-menu-item *ngIf="row.TipoProblema === 5" (click)="corregirProductorDesvinculado(row)">
+                  <mat-icon color="primary">link</mat-icon>
+                  <span>Vincular a Técnico de ECA</span>
+                </button>
+
+                <mat-divider></mat-divider>
+
+                <button mat-menu-item (click)="verDetalleProductor(row)">
+                  <mat-icon>info</mat-icon>
+                  <span>Ver Detalle</span>
+                </button>
+              </mat-menu>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+          <!-- Mensaje sin datos -->
+          <tr class="mat-row" *matNoDataRow>
+            <td class="mat-cell" [attr.colspan]="displayedColumns.length">
+              <div class="no-data-message">
+                <mat-icon>check_circle</mat-icon>
+                <p>No se encontraron problemas con los filtros actuales</p>
+              </div>
+            </td>
+          </tr>
+        </table>
+
+        <!-- Loading Table -->
+        <div class="table-loading" *ngIf="loadingTable">
+          <mat-spinner diameter="50"></mat-spinner>
+          <p>Cargando diagnóstico...</p>
+        </div>
+      </div>
+
+      <!-- Paginador -->
+      <mat-paginator
+        [length]="totalRecords"
+        [pageSize]="25"
+        [pageSizeOptions]="[10, 25, 50, 100]"
+        showFirstLastButtons>
+      </mat-paginator>
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -1,0 +1,71 @@
+.stat-card {
+  border-left: 4px solid var(--color-guinda-dark);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.stat-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.stat-icon i {
+  font-size: 32px;
+}
+
+.bg-vino {
+  background-color: var(--color-guinda-dark) !important;
+}
+
+.btn-action {
+  height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.btn-action:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  background-color: var(--color-guinda-dark);
+  color: white !important;
+}
+
+.btn-action i {
+  font-size: 36px;
+}
+
+.btn-action span {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.btn-action small {
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.titulo-seccion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-guinda-dark);
+  margin-bottom: 8px;
+}
+
+.titulo-seccion i {
+  font-size: 32px;
+}

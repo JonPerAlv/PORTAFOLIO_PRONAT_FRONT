@@ -1,0 +1,41 @@
+export interface VDatosProductorDTO {
+  iCveProductor?: number;
+  iCveEntidadFederativa?: number;
+  cDescEntidadFederativa?: string;
+  iCveMunicipio?: number;
+  cDescMunicipio?: string;
+  iCveEntidadFederativa_Part?: number;
+  cDescEntidadFederativa_Part?: string;
+  iCveMunicipio_Part?: number;
+  cDescMunicipio_Part?: string;
+  iCveCategoriaCultivo?: number;
+  cDescCategoriaCultivo?: string;
+  iCveCultivoSistema?: number;
+  cDescCultivoSistema?: string;
+  cPrimerApellido?: string;
+  cSegundoApellido?: string;
+  cNombre: string;
+  cSexo?: string;
+  cCURP?: string;
+  cLocalidad_Comunidad?: string;
+  iCveEstatusOperacion?: number;
+  cDescEstatusOperacion?: string;
+  cTipoEstatusOperacion?: string;
+  iCveUsuarioRegistro?: number;
+  dFechaRegistro?: Date;
+  iCveUsuarioUltimaActualizacion?: number;
+  dFechaUltimaActualizacion?: Date;
+  cRFC?: string;
+  iCveLenguaIndigena?: number;
+  iCveGrupoIndigena?: number;
+  iCveRegimenAgrario?: number;
+  cDescRegimenAgrario?: string;
+  bCreditoCosechandoS?: boolean;
+  bProductorInovador?: boolean;
+  dFechaInicio?: Date;
+  dFechaBaja?: Date;
+  bSemillaEspecial?: boolean;
+
+  iCveTipoComercializacion?: number;
+  cDescTipoComercializacion?: string;
+}

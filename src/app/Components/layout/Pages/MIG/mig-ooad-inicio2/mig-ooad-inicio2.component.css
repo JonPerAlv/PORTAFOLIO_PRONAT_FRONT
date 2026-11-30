@@ -1,0 +1,51 @@
+body
+{
+  margin-top: 10px;
+  margin-left: 10px;
+  margin-right: 10px;
+}
+.EtiquetaTitulo {
+  font-family: Calibri;
+  font-size: 30px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #000000 transparent .8;
+
+}
+
+.EtiquetaTitulo2 {
+  font-family: Calibri;
+  font-size: 18px;
+  text-transform: uppercase;
+  color: #000000 transparent .8;
+
+}
+
+.EtiquetaNumero {
+  font-family: Calibri;
+  font-size: 25px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #0d4425 ;
+}
+
+.EtiquetaGeneral {
+  font-family: Calibri;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #000000 ;
+}
+
+mat-card-header
+{
+  padding-bottom: 10px;
+}
+
+
+/* Block removed: moved to global styles */
+#chart {
+
+  margin: 35px auto;
+}
+

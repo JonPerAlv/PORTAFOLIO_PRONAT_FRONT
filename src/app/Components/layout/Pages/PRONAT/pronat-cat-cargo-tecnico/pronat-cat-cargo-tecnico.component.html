@@ -1,0 +1,88 @@
+﻿<div class="container">
+    <div class="header">
+      <h2>Catálogo de Cargos Técnicos</h2>
+      <button class="btn btn-primary" (click)="mostrarFormulario()" [disabled]="cargando">
+        <i class="fas fa-plus"></i> Nuevo Cargo
+      </button>
+    </div>
+  
+    <div class="table-responsive" *ngIf="!cargando; else loading">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Descripción</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let cargo of cargos">
+            <td>{{ cargo.iCveCargoTecnico }}</td>
+            <td>{{ cargo.cDescCargoTecnico }}</td>
+            <td>
+              <span class="badge" [ngClass]="{'badge-active': cargo.bActivo, 'badge-inactive': !cargo.bActivo}">
+                {{ cargo.bActivo ? 'Activo' : 'Inactivo' }}
+              </span>
+            </td>
+            <td>
+              <button class="btn btn-sm btn-edit" (click)="mostrarFormulario(cargo)">
+                <i class="fas fa-edit"></i> Editar
+              </button>
+              <button class="btn btn-sm btn-delete ml-2" (click)="confirmarEliminar(cargo)">
+                <i class="fas fa-trash"></i> Eliminar
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="cargos.length === 0">
+            <td colspan="4" class="text-center">No hay cargos técnicos registrados</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  
+    <ng-template #loading>
+      <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status">
+          <span class="sr-only">Cargando...</span>
+        </div>
+        <p class="mt-2">Cargando cargos técnicos...</p>
+      </div>
+    </ng-template>
+  
+    <!-- Modal de formulario -->
+    <div class="modal-backdrop" *ngIf="mostrarDialog"></div>
+    <div class="modal" [class.show]="mostrarDialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>{{ modoEdicion ? 'Editar' : 'Nuevo' }} Cargo Técnico</h3>
+          <button class="close" (click)="cerrarModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+          <form [formGroup]="form">
+            <div class="form-group">
+              <label>Descripción *</label>
+              <input type="text" class="form-control" formControlName="cDescCargoTecnico"
+                [class.is-invalid]="form.get('cDescCargoTecnico')?.invalid && form.get('cDescCargoTecnico')?.touched">
+              <div class="invalid-feedback" *ngIf="form.get('cDescCargoTecnico')?.invalid && form.get('cDescCargoTecnico')?.touched">
+                La descripción es requerida
+              </div>
+            </div>
+            <div class="form-group form-check">
+              <input type="checkbox" class="form-check-input" formControlName="bActivo" id="activoCheck">
+              <label class="form-check-label" for="activoCheck">Activo</label>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" (click)="cerrarModal()" [disabled]="cargando">
+                Cancelar
+              </button>
+              <button type="button" class="btn btn-primary" (click)="guardarCargo()" [disabled]="form.invalid || cargando">
+                <span *ngIf="cargando" class="spinner-border spinner-border-sm mr-2"></span>
+                {{ cargando ? 'Guardando...' : 'Guardar' }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>

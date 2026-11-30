@@ -1,0 +1,159 @@
+<div class="container-fluid">
+  <div class="header">
+    <h2><i class="fas fa-link"></i> Asignaciones de Instrumentos</h2>
+    <p class="subtitle">Consulta de instrumentos asignados a productores</p>
+  </div>
+
+  <!-- Filtros -->
+  <div class="filters-card">
+    <div class="row">
+      <div class="col-md-4">
+        <label>Buscar</label>
+        <input type="text" class="form-control" [(ngModel)]="filtroTexto" 
+               (ngModelChange)="aplicarFiltros()" placeholder="Buscar por nombre, CURP, cultivo...">
+      </div>
+      <div class="col-md-2">
+        <div class="form-check mt-4">
+          <input type="checkbox" class="form-check-input" [(ngModel)]="filtroSoloActivos" 
+                 (ngModelChange)="cargarAsignaciones()" id="soloActivos">
+          <label class="form-check-label" for="soloActivos">Solo activas</label>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <label>&nbsp;</label>
+        <button class="btn btn-secondary btn-block" (click)="limpiarFiltros()" [disabled]="cargando">
+          <i class="fas fa-eraser"></i> Limpiar Filtros
+        </button>
+      </div>
+      <div class="col-md-3">
+        <label>&nbsp;</label>
+        <button class="btn btn-success btn-block" (click)="exportarExcel()" [disabled]="cargando || (dataSource.filteredData?.length === 0)">
+          <i class="fas fa-file-excel"></i> Exportar Excel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resumen -->
+  <div class="summary-card">
+    <div class="row text-center">
+      <div class="col-md-4">
+        <div class="summary-item">
+          <i class="fas fa-clipboard-check fa-2x text-primary"></i>
+          <h3>{{ asignaciones.length }}</h3>
+          <p>Total Asignaciones</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="summary-item">
+          <i class="fas fa-check-circle fa-2x text-success"></i>
+          <h3>{{ totalActivas }}</h3>
+          <p>Activas</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="summary-item">
+          <i class="fas fa-ban fa-2x text-danger"></i>
+          <h3>{{ totalInactivas }}</h3>
+          <p>Inactivas</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabla con MatTable, Paginador y Sort -->
+  <div *ngIf="!cargando; else loading">
+    <div class="mat-elevation-z1">
+      <table mat-table [dataSource]="dataSource" matSort class="full-width-table">
+
+        <!-- ID -->
+        <ng-container matColumnDef="iCveInstrumentoAsignacion">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>ID</th>
+          <td mat-cell *matCellDef="let row">{{ row.iCveInstrumentoAsignacion }}</td>
+        </ng-container>
+
+        <!-- Productor -->
+        <ng-container matColumnDef="cNombreCompleto">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Productor</th>
+          <td mat-cell *matCellDef="let row">{{ row.cNombreCompleto }}</td>
+        </ng-container>
+
+        <!-- CURP -->
+        <ng-container matColumnDef="cCURP">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>CURP</th>
+          <td mat-cell *matCellDef="let row">{{ row.cCURP }}</td>
+        </ng-container>
+
+        <!-- Cultivo -->
+        <ng-container matColumnDef="cDescCultivoSistema">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Cultivo/Sistema</th>
+          <td mat-cell *matCellDef="let row">
+            <small class="text-muted">{{ row.cDescCategoriaCultivo }}</small><br>
+            {{ row.cDescCultivoSistema }}
+          </td>
+        </ng-container>
+
+        <!-- Periodo -->
+        <ng-container matColumnDef="periodo">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Periodo</th>
+          <td mat-cell *matCellDef="let row">{{ getNombreMes(row.iMes) }} {{ row.iAnio }}</td>
+        </ng-container>
+
+        <!-- Técnico -->
+        <ng-container matColumnDef="cNombreTecnico">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Técnico</th>
+          <td mat-cell *matCellDef="let row">{{ row.cNombreTecnico }}</td>
+        </ng-container>
+
+        <!-- ECA -->
+        <ng-container matColumnDef="cNombreECA">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>ECA</th>
+          <td mat-cell *matCellDef="let row">{{ row.cNombreECA }}</td>
+        </ng-container>
+
+        <!-- Predio -->
+        <ng-container matColumnDef="predio">
+          <th mat-header-cell *matHeaderCellDef>Predio</th>
+          <td mat-cell *matCellDef="let row">
+            {{ row.cLocalidad_Comunidad }}<br>
+            <small class="text-muted">
+              <span *ngIf="row.fSuperficie">{{ row.fSuperficie }} ha</span>
+              <span *ngIf="row.iNumeroCabezasGanado">{{ row.iNumeroCabezasGanado }} cabezas</span>
+              <span *ngIf="row.iNumColmenas">{{ row.iNumColmenas }} colmenas</span>
+            </small>
+          </td>
+        </ng-container>
+
+        <!-- Estado -->
+        <ng-container matColumnDef="bActivo">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Estado</th>
+          <td mat-cell *matCellDef="let row">
+            <span class="badge" [ngClass]="{'badge-active': row.bActivo, 'badge-inactive': !row.bActivo}">
+              {{ row.bActivo ? 'Activa' : 'Inactiva' }}
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- Fecha -->
+        <ng-container matColumnDef="dFechaRegistro">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Fecha</th>
+          <td mat-cell *matCellDef="let row">{{ row.dFechaRegistro | date:'dd/MM/yyyy' }}</td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+    </div>
+
+    <mat-paginator #paginator [pageSize]="25" [pageSizeOptions]="[10,25,50,100]" showFirstLastButtons></mat-paginator>
+  </div>
+
+  <ng-template #loading>
+    <div class="text-center py-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="sr-only">Cargando...</span>
+      </div>
+      <p class="mt-2">Cargando asignaciones...</p>
+    </div>
+  </ng-template>
+</div>

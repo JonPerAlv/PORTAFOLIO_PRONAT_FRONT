@@ -1,0 +1,548 @@
+<!-- ============================================= -->
+<!-- ADMIN DIAGNOSTICADOR - DISEÑO ELEGANTE 2025  -->
+<!-- Sistema refactorizado con 9 nuevos SPs       -->
+<!-- ============================================= -->
+
+<div class="diagnosticador-container">
+  
+  <!-- HEADER PRINCIPAL (estilo Lista Tecnicos) -->
+   
+  <div class="page-header compact">
+    <div class="header-content">
+      <div class="header-text">
+        <h2>Administrador de Diagnóstico</h2>
+        <p class="subtitle">Análisis integral de relaciones entre Productores, ECAs y Técnicos</p>
+        
+      </div>
+      <div class="header-actions">
+        <button mat-icon-button (click)="cargarDiagnosticoGeneral()" class="refresh-btn" matTooltip="Refrescar">
+          <mat-icon [class.spinning]="cargando">refresh</mat-icon>
+        </button>
+      </div>
+    </div>
+
+
+  </div>
+
+  <!-- LOADING OVERLAY -->
+  <div class="loading-overlay" *ngIf="cargando">
+    <mat-spinner diameter="60"></mat-spinner>
+    <p class="loading-text">{{ mensajeCarga || 'Cargando datos del sistema...' }}</p>
+    <div *ngIf="progresoCarga > 0" class="progress-info">
+      <mat-progress-bar mode="determinate" [value]="progresoCarga"></mat-progress-bar>
+      <span class="progress-text">{{ progresoCarga }}%</span>
+    </div>
+  </div>
+    <div class="navigation-buttons">
+      <button mat-button 
+              [class.active]="vistaActual === 'general'" 
+              (click)="cambiarVista('general')">
+        <mat-icon>dashboard</mat-icon>
+        <span>General</span>
+      </button>
+      <button mat-button 
+              [class.active]="vistaActual === 'productores'" 
+              (click)="cambiarVista('productores')">
+        <mat-icon>person</mat-icon>
+        <span>Productores</span>
+      </button>
+      <button mat-button 
+              [class.active]="vistaActual === 'ecas'" 
+              (click)="cambiarVista('ecas')">
+        <mat-icon>business</mat-icon>
+        <span>ECAs</span>
+      </button>
+      <button mat-button 
+              [class.active]="vistaActual === 'tecnicos'" 
+              (click)="cambiarVista('tecnicos')">
+        <mat-icon>engineering</mat-icon>
+        <span>Técnicos</span>
+      </button>
+    </div>
+  <!-- ============================================= -->
+  <!-- VISTA GENERAL (SP1: PRONAT_DIAGNOSTICO_General) -->
+  <!-- ============================================= -->
+  <div *ngIf="vistaActual === 'general' && diagnosticoGeneral" class="general-view">
+    <div class="kpi-section">
+      <!-- KPI 1: Total Productores -->
+      <div class="kpi-card kpi-primary" (click)="cambiarVista('productores')">
+        <div class="kpi-icon">
+          <mat-icon>person</mat-icon>
+        </div>
+        <div class="kpi-content">
+          <span class="kpi-label">Total Productores</span>
+          <span class="kpi-value">{{ (diagnosticoGeneral.TotalProductores || diagnosticoGeneral.totalProductores || 0) | number }}</span>
+        </div>
+      </div>
+
+      <!-- KPI 2: Productores Activos -->
+      <div class="kpi-card kpi-success">
+        <div class="kpi-icon">
+          <mat-icon>check_circle</mat-icon>
+        </div>
+        <div class="kpi-content">
+          <span class="kpi-label">Productores Activos</span>
+          <span class="kpi-value">{{ (diagnosticoGeneral.ProductoresActivos || diagnosticoGeneral.productoresActivos || 0) | number }}</span>
+        </div>
+      </div>
+
+      <!-- KPI Nuevo: Productores Activos con Técnico Activo -->
+      <div class="kpi-card kpi-primary" (click)="cambiarVista('productores')">
+        <div class="kpi-badge" title="Más usado">
+          <mat-icon>star</mat-icon>
+        </div>
+        <div class="kpi-icon">
+          <mat-icon>thumb_up</mat-icon>
+        </div>
+        <div class="kpi-content">
+          <span class="kpi-label">Activos con Técnico Activo</span>
+          <span class="kpi-value">{{ (diagnosticoGeneral.ProductoresActivosConTecnicoActivo || diagnosticoGeneral.productoresActivosConTecnicoActivo || 0) | number }}</span>
+        </div>
+      </div>
+
+      <!-- KPI Nuevo: Productores Activos con Técnico Inactivo -->
+      <div class="kpi-card kpi-alert" (click)="cambiarVista('productores')">
+        <div class="kpi-icon">
+          <mat-icon>person_off</mat-icon>
+        </div>
+        <div class="kpi-content">
+          <span class="kpi-label">Activos con Técnico Inactivo</span>
+          <span class="kpi-value">{{ (diagnosticoGeneral.ProductoresActivosConTecnicoInactivo || diagnosticoGeneral.productoresActivosConTecnicoInactivo || 0) | number }}</span>
+        </div>
+      </div>
+
+
+<!-- KPI 4: Productores Sin Técnico -->
+      <div class="kpi-card kpi-orange" (click)="cambiarVista('productores')">
+        <div class="kpi-icon">
+          <mat-icon>person_off</mat-icon>
+        </div>
+        <div class="kpi-content">
+          <span class="kpi-label">Sin Técnico Asignado</span>
+          <span class="kpi-value">{{ (diagnosticoGeneral.ProductoresSinTecnico || diagnosticoGeneral.productoresSinTecnico || 0) | number }}</span>
+        </div>
+      </div>
+      
+      <!-- KPI 3: Productores Sin ECA -->
+      <div class="kpi-card kpi-warning" (click)="cambiarVista('productores')">
+        <div class="kpi-icon">
+          <mat-icon>warning</mat-icon>
+        </div>
+        <div class="kpi-content">
+          <span class="kpi-label">Sin ECA Asignada</span>
+          <span class="kpi-value">{{ (diagnosticoGeneral.ProductoresSinECA || diagnosticoGeneral.productoresSinECA || 0) | number }}</span>
+        </div>
+      </div>
+
+      
+
+      <!-- KPI 5: Productores en Múltiples ECAs -->
+      <div class="kpi-card kpi-danger" (click)="cambiarVista('productores')">
+        <div class="kpi-icon">
+          <mat-icon>error</mat-icon>
+        </div>
+        <div class="kpi-content">
+          <span class="kpi-label">En Múltiples ECAs</span>
+          <span class="kpi-value">{{ (diagnosticoGeneral.ProductoresEnMultiplesECAs || diagnosticoGeneral.productoresEnMultiplesECAs || 0) | number }}</span>
+        </div>
+      </div>
+
+      <!-- KPI 6: Productores Sin Predio -->
+      <div class="kpi-card kpi-info">
+        <div class="kpi-icon">
+          <mat-icon>location_off</mat-icon>
+        </div>
+        <div class="kpi-content">
+          <span class="kpi-label">Sin Predio</span>
+          <span class="kpi-value">{{ (diagnosticoGeneral.ProductoresSinPredio || diagnosticoGeneral.productoresSinPredio || 0) | number }}</span>
+        </div>
+      </div>
+
+      <!-- KPI 7: Múltiples Relaciones Activas -->
+      <div class="kpi-card kpi-purple">
+        <div class="kpi-icon">
+          <mat-icon>link</mat-icon>
+        </div>
+        <div class="kpi-content">
+          <span class="kpi-label">Múltiples Relaciones Activas</span>
+          <span class="kpi-value">{{ (diagnosticoGeneral.ProductoresMultiplesRelacionesActivas || diagnosticoGeneral.productoresMultiplesRelacionesActivas || 0) | number }}</span>
+        </div>
+      </div>
+
+      <!-- KPI 8: ECA No Coincide con Técnico -->
+      <div class="kpi-card kpi-alert" (click)="cambiarVista('tecnicos')">
+        <div class="kpi-icon">
+          <mat-icon>sync_problem</mat-icon>
+        </div>
+        <div class="kpi-content">
+          <span class="kpi-label">ECA No Coincide Técnico</span>
+          <span class="kpi-value">{{ (diagnosticoGeneral.ProductoresECANoCoincideTecnico || diagnosticoGeneral.productoresECANoCoincideTecnico || 0) | number }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================= -->
+  <!-- VISTA PRODUCTORES (SP2: PRONAT_DIAGNOSTICO_Productores) -->
+  <!-- ============================================= -->
+  <div *ngIf="vistaActual === 'productores'" class="table-view">
+    <div class="table-header">
+      <div class="table-title-section">
+        <mat-icon class="table-icon">person</mat-icon>
+        <h2 class="table-title">Productores con Problemas</h2>
+        <span class="record-count">({{ totalProductores | number }} registros)</span>
+      </div>
+      <div class="table-actions">
+        <mat-form-field appearance="outline" class="search-field">
+          <mat-label>Buscar</mat-label>
+          <input matInput (keyup)="aplicarFiltroProductores($event)" placeholder="Nombre, CURP, Estado..." autocomplete="off">
+          <mat-icon matPrefix>search</mat-icon>
+        </mat-form-field>
+        <button mat-raised-button color="primary" (click)="exportarProductoresCSV()" class="export-btn">
+          <mat-icon>download</mat-icon>
+          Exportar CSV
+        </button>
+      </div>
+    </div>
+
+    <!-- FILTROS DE PROBLEMAS -->
+    <div class="filtros-problemas">
+      <h3 class="filtros-title">
+        <mat-icon>filter_list</mat-icon>
+        Filtrar por tipo de problema
+      </h3>
+      <div class="filtros-grid">
+        <mat-checkbox [(ngModel)]="filtrosProblemas.SinECA" (change)="onFiltroProblemaChange()">
+          Sin ECA asignada
+        </mat-checkbox>
+        <mat-checkbox [(ngModel)]="filtrosProblemas.SinTecnico" (change)="onFiltroProblemaChange()">
+          Sin Técnico asignado
+        </mat-checkbox>
+        <mat-checkbox [(ngModel)]="filtrosProblemas.SinPredio" (change)="onFiltroProblemaChange()">
+          Sin Predio
+        </mat-checkbox>
+        <mat-checkbox [(ngModel)]="filtrosProblemas.MultiplesECAs" (change)="onFiltroProblemaChange()">
+          Múltiples ECAs activas
+        </mat-checkbox>
+        <mat-checkbox [(ngModel)]="filtrosProblemas.MultiplesTecnicos" (change)="onFiltroProblemaChange()">
+          Múltiples Técnicos activos
+        </mat-checkbox>
+        <mat-checkbox [(ngModel)]="filtrosProblemas.ECANoCoincide" (change)="onFiltroProblemaChange()">
+          ECA no coincide con Técnico
+        </mat-checkbox>
+      </div>
+      <button mat-stroked-button (click)="limpiarFiltrosProblemas()" class="limpiar-filtros-btn">
+        <mat-icon>clear</mat-icon>
+        Limpiar filtros
+      </button>
+    </div>
+
+    <div class="table-container mat-elevation-z4">
+      <table mat-table [dataSource]="dataSourceProductores" matSort #sortProductores="matSort" class="elegant-table">
+        
+        <ng-container matColumnDef="iCveProductor">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="id-column">ID</th>
+          <td mat-cell *matCellDef="let row">{{ row.iCveProductor }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cNombreCompleto">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Nombre Completo</th>
+          <td mat-cell *matCellDef="let row" class="name-cell">{{ row.cNombreCompleto || row.NombreCompleto || row.nombreCompleto }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cCURP">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>CURP</th>
+          <td mat-cell *matCellDef="let row" class="curp-cell">{{ row.cCURP || 'N/A' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cDescEntidadFederativa">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Estado</th>
+          <td mat-cell *matCellDef="let row">{{ row.cDescEntidadFederativa }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cDescMunicipio">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Municipio</th>
+          <td mat-cell *matCellDef="let row">{{ row.cDescMunicipio }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="totalProblemas">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="number-column">Problemas</th>
+          <td mat-cell *matCellDef="let row" class="number-column">
+            <span class="problem-badge">{{ row.totalProblemas }}</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="problemas">
+          <th mat-header-cell *matHeaderCellDef>Descripción</th>
+          <td mat-cell *matCellDef="let row" class="problems-cell">
+            <span class="problem-text" [matTooltip]="row.problemas">{{ row.problemas | slice:0:50 }}{{ row.problemas?.length > 50 ? '...' : '' }}</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="acciones">
+          <th mat-header-cell *matHeaderCellDef class="actions-column">Acciones</th>
+          <td mat-cell *matCellDef="let row" class="actions-column">
+            <button mat-icon-button color="primary" (click)="verDetalleProductor(row.iCveProductor)" matTooltip="Ver datos del productor">
+              <mat-icon>visibility</mat-icon>
+            </button>
+            <button mat-icon-button color="accent" (click)="asignarTecnico(row.iCveProductor, row)" matTooltip="Asignar técnico">
+              <mat-icon>person_add</mat-icon>
+            </button>
+            <button mat-icon-button style="color: #4CAF50" (click)="asignarECA(row.iCveProductor, row)" matTooltip="Asignar/Cambiar ECA">
+              <mat-icon>business</mat-icon>
+            </button>
+            <button mat-icon-button color="warn" (click)="darBajaProductor(row.iCveProductor, row)" matTooltip="Dar de baja">
+              <mat-icon>person_off</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="csv">
+          <th mat-header-cell *matHeaderCellDef></th>
+          <td mat-cell *matCellDef="let row"></td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="columnasProductores"></tr>
+        <tr mat-row *matRowDef="let row; columns: columnasProductores;" class="table-row"></tr>
+        
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell no-data-cell" [attr.colspan]="columnasProductores.length">
+            <div class="no-data-message">
+              <mat-icon>info</mat-icon>
+              <p>No se encontraron productores con problemas</p>
+            </div>
+          </td>
+        </tr>
+      </table>
+
+      <mat-paginator #paginatorProductores 
+                     [pageSizeOptions]="[25, 50, 100, 200]" 
+                     [pageSize]="50"
+                     (page)="onPageChange($event)"
+                     showFirstLastButtons>
+      </mat-paginator>
+    </div>
+  </div>
+
+  <!-- ============================================= -->
+  <!-- VISTA ECAs (SP7: PRONAT_DIAGNOSTICO_ECAs) -->
+  <!-- ============================================= -->
+  <div *ngIf="vistaActual === 'ecas'" class="table-view">
+    <div class="table-header">
+      <div class="table-title-section">
+        <mat-icon class="table-icon">business</mat-icon>
+        <h2 class="table-title">ECAs con Problemas</h2>
+        <span class="record-count">({{ totalECAs }} registros)</span>
+      </div>
+      <div class="table-actions">
+        <mat-form-field appearance="outline" class="search-field">
+          <mat-label>Buscar</mat-label>
+          <input matInput (keyup)="aplicarFiltroECAs($event)" placeholder="Nombre, Clave, Estado..." autocomplete="off">
+          <mat-icon matPrefix>search</mat-icon>
+        </mat-form-field>
+        <button mat-raised-button color="primary" (click)="exportarECAsCSV()" class="export-btn">
+          <mat-icon>download</mat-icon>
+          Exportar CSV
+        </button>
+      </div>
+    </div>
+
+    <div class="table-container mat-elevation-z4">
+      <table mat-table [dataSource]="dataSourceECAs" matSort #sortECAs="matSort" class="elegant-table">
+        
+        <ng-container matColumnDef="iCveECA">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="id-column">ID</th>
+          <td mat-cell *matCellDef="let row">{{ row.iCveECA }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cCveECA_SADER">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Clave SADER</th>
+          <td mat-cell *matCellDef="let row" class="code-cell">{{ row.cCveECA_SADER }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cNombreECA">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Nombre ECA</th>
+          <td mat-cell *matCellDef="let row" class="name-cell">{{ row.cNombreECA }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cDescEntidadFederativa">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Estado</th>
+          <td mat-cell *matCellDef="let row">{{ row.cDescEntidadFederativa }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cDescMunicipio">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Municipio</th>
+          <td mat-cell *matCellDef="let row">{{ row.cDescMunicipio }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="iNumeroTecnicos">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="number-column">Técnicos</th>
+          <td mat-cell *matCellDef="let row" class="number-column">{{ row.iNumeroTecnicos }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="numeroProductores">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="number-column">Productores</th>
+          <td mat-cell *matCellDef="let row" class="number-column">{{ row.iNumeroProductores }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="productoresConProblemas">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="number-column">Sin Técnico</th>
+          <td mat-cell *matCellDef="let row" class="number-column">
+            <span class="problem-badge" *ngIf="row.iProductoresSinTecnico > 0">{{ row.iProductoresSinTecnico }}</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="productorestecnicoNoCoincide">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="number-column">Técnico No Coincide</th>
+          <td mat-cell *matCellDef="let row" class="number-column">
+            <span class="problem-badge" *ngIf="row.iProductoresTecnicoNoCoincide > 0">{{ row.iProductoresTecnicoNoCoincide }}</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="totalProblemas">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="number-column">Total Problemas</th>
+          <td mat-cell *matCellDef="let row" class="number-column">
+            <span class="problem-badge highlight" *ngIf="row.iTotalProblemas > 0">{{ row.iTotalProblemas }}</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="problemas">
+          <th mat-header-cell *matHeaderCellDef>Descripción</th>
+          <td mat-cell *matCellDef="let row" class="problems-cell">
+            <span class="problem-text" [matTooltip]="row.Problemas">{{ row.Problemas | slice:0:40 }}{{ row.Problemas?.length > 40 ? '...' : '' }}</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="acciones">
+          <th mat-header-cell *matHeaderCellDef class="actions-column">Acciones</th>
+          <td mat-cell *matCellDef="let row" class="actions-column">
+            <button mat-icon-button color="primary" (click)="verDetalleECA(row.iCveECA)" matTooltip="Ver detalle">
+              <mat-icon>visibility</mat-icon>
+            </button>
+            <button mat-icon-button color="warn" (click)="verProductoresECA(row.iCveECA)" matTooltip="Ver productores">
+              <mat-icon>group</mat-icon>
+            </button>
+            <!-- navegación a ECA removida: abrir modal en su lugar -->
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="csv">
+          <th mat-header-cell *matHeaderCellDef></th>
+          <td mat-cell *matCellDef="let row"></td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="columnasECAs"></tr>
+        <tr mat-row *matRowDef="let row; columns: columnasECAs;" class="table-row"></tr>
+        
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell no-data-cell" [attr.colspan]="columnasECAs.length">
+            <div class="no-data-message">
+              <mat-icon>info</mat-icon>
+              <p>No se encontraron ECAs con problemas</p>
+            </div>
+          </td>
+        </tr>
+      </table>
+
+      <mat-paginator #paginatorECAs 
+                     [pageSizeOptions]="[25, 50, 100, 200]" 
+                     [pageSize]="50"
+                     (page)="onPageChangeECAs($event)"
+                     showFirstLastButtons>
+      </mat-paginator>
+    </div>
+  </div>
+
+  <!-- ============================================= -->
+  <!-- VISTA TÉCNICOS (SP4: PRONAT_DIAGNOSTICO_Tecnicos) -->
+  <!-- ============================================= -->
+  <div *ngIf="vistaActual === 'tecnicos'" class="table-view">
+    <div class="table-header">
+      <div class="table-title-section">
+        <mat-icon class="table-icon">engineering</mat-icon>
+        <h2 class="table-title">Técnicos con Problemas</h2>
+        <span class="record-count">({{ dataSourceTecnicos.filteredData.length }} registros)</span>
+      </div>
+      <div class="table-actions">
+        <mat-form-field appearance="outline" class="search-field">
+          <mat-label>Buscar</mat-label>
+          <input matInput (keyup)="aplicarFiltroTecnicos($event)" placeholder="Nombre, CURP, Email..." autocomplete="off">
+          <mat-icon matPrefix>search</mat-icon>
+        </mat-form-field>
+        <button mat-raised-button color="primary" (click)="exportarTecnicosCSV()" class="export-btn">
+          <mat-icon>download</mat-icon>
+          Exportar CSV
+        </button>
+      </div>
+    </div>
+
+    <div class="table-container mat-elevation-z4">
+      <table mat-table [dataSource]="dataSourceTecnicos" matSort #sortTecnicos="matSort" class="elegant-table">
+        
+        <ng-container matColumnDef="nombreCompleto">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Nombre</th>
+          <td mat-cell *matCellDef="let row" class="name-cell">{{ row.nombreCompleto }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cCURP">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>CURP</th>
+          <td mat-cell *matCellDef="let row" class="curp-cell">{{ row.cCURP || 'N/A' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cEmail">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Correo</th>
+          <td mat-cell *matCellDef="let row" class="email-cell">{{ row.cEmail || 'N/A' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cDescEntidadFederativa">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Estado</th>
+          <td mat-cell *matCellDef="let row">{{ row.cDescEntidadFederativa }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="cDescMunicipio">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Municipio</th>
+          <td mat-cell *matCellDef="let row">{{ row.cDescMunicipio }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="numeroECAs">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="number-column">ECAs</th>
+          <td mat-cell *matCellDef="let row" class="number-column">{{ row.numeroECAs || 0 }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="numeroProductores">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="number-column">Productores</th>
+          <td mat-cell *matCellDef="let row" class="number-column">{{ row.numeroProductores }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="productoresECANoCoincide">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header class="number-column">Prod. ECA No Coincide</th>
+          <td mat-cell *matCellDef="let row" class="number-column">{{ row.productoresECANoCoincide || 0 }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="acciones">
+          <th mat-header-cell *matHeaderCellDef class="actions-column">Acciones</th>
+          <td mat-cell *matCellDef="let row" class="actions-column">
+              <button mat-icon-button class="action-button" (click)="verDetalleTecnico(row.iCveTecnico)" matTooltip="Ver detalle técnico">
+                <mat-icon class="icon-ojo-tecnico">visibility</mat-icon>
+              </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="columnasTecnicos"></tr>
+        <tr mat-row *matRowDef="let row; columns: columnasTecnicos;" class="table-row"></tr>
+        
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell no-data-cell" [attr.colspan]="columnasTecnicos.length">
+            <div class="no-data-message">
+              <mat-icon>info</mat-icon>
+              <p>No se encontraron técnicos con problemas</p>
+            </div>
+          </td>
+        </tr>
+      </table>
+
+      <mat-paginator #paginatorTecnicos [pageSizeOptions]="[10, 25, 50, 100]" showFirstLastButtons></mat-paginator>
+    </div>
+  </div>
+
+</div>

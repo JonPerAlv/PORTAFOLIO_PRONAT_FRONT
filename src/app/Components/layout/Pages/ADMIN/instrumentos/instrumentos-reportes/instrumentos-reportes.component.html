@@ -1,0 +1,150 @@
+<div class="container-fluid">
+  <div class="header">
+    <h2><i class="fas fa-chart-bar"></i> Reportes de Instrumentos</h2>
+    <p class="subtitle">Estadísticas y análisis de instrumentos de programación</p>
+  </div>
+
+  <!-- Filtros -->
+  <div class="filters-card">
+    <div class="row">
+      <div class="col-md-3">
+        <label>Año</label>
+        <select class="form-control" [(ngModel)]="filtroAnio" (ngModelChange)="cargarDatos()">
+          <option *ngFor="let anio of aniosDisponibles" [value]="anio">{{ anio }}</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <label>&nbsp;</label>
+        <button class="btn btn-danger btn-block" (click)="exportarPDF()" [disabled]="cargando">
+          <i class="fas fa-file-pdf"></i> Exportar PDF
+        </button>
+      </div>
+      <div class="col-md-3">
+        <label>&nbsp;</label>
+        <button class="btn btn-success btn-block" (click)="exportarExcel()" [disabled]="cargando">
+          <i class="fas fa-file-excel"></i> Exportar Excel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!cargando; else loading">
+    <!-- Reporte General (KPIs estilo inicio-nc) -->
+    <div class="summary-section">
+      <h3><i class="fas fa-tachometer-alt"></i> Resumen General - Año {{ filtroAnio || 'Todos' }}</h3>
+
+      <div class="kpi-section">
+        <div class="kpi-card kpi-primary">
+          <div class="kpi-icon"><i class="fas fa-clipboard-list fa-lg" style="color: white;"></i></div>
+          <div class="kpi-content">
+            <span class="kpi-label">Total Instrumentos</span>
+            <span class="kpi-value">{{ reporteGeneral.totalInstrumentos | number }}</span>
+            <span class="kpi-detail">Totales registrados</span>
+          </div>
+        </div>
+
+        <div class="kpi-card kpi-success">
+          <div class="kpi-icon"><i class="fas fa-users fa-lg" style="color: white;"></i></div>
+          <div class="kpi-content">
+            <span class="kpi-label">Total Asignaciones</span>
+            <span class="kpi-value">{{ reporteGeneral.totalAsignaciones | number }}</span>
+            <span class="kpi-detail">Asignaciones en el periodo</span>
+          </div>
+        </div>
+
+        <div class="kpi-card kpi-info">
+          <div class="kpi-icon"><i class="fas fa-chart-line fa-lg" style="color: white;"></i></div>
+          <div class="kpi-content">
+            <span class="kpi-label">Promedio Asignaciones</span>
+            <span class="kpi-value">{{ reporteGeneral.promedioAsignaciones | number:'1.1-1' }}</span>
+            <span class="kpi-detail">Por instrumento</span>
+          </div>
+        </div>
+
+        <div class="kpi-card kpi-warning">
+          <div class="kpi-icon"><i class="fas fa-seedling fa-lg" style="color: white;"></i></div>
+          <div class="kpi-content">
+            <span class="kpi-label">Cultivo Más Usado</span>
+            <span class="kpi-value" style="font-size:18px">{{ reporteGeneral.cultivoMasUsado || '-' }}</span>
+            <span class="kpi-detail">Top cultivo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mt-3 text-center">
+        <div class="col-md-6">
+          <div class="status-card active">
+            <i class="fas fa-check-circle fa-2x"></i>
+            <h3>{{ reporteGeneral.instrumentosActivos }}</h3>
+            <p>Instrumentos Activos</p>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="status-card inactive">
+            <i class="fas fa-ban fa-2x"></i>
+            <h3>{{ reporteGeneral.instrumentosInactivos }}</h3>
+            <p>Instrumentos Inactivos</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Reporte por Cultivo -->
+    <div class="report-section">
+      <h3><i class="fas fa-spa"></i> Reporte por Cultivo/Sistema</h3>
+      <div class="table-responsive">
+        <table class="table table-hover">
+          <thead>
+            <tr>
+              <th>Cultivo/Sistema</th>
+              <th class="text-center">Total Instrumentos</th>
+              <th class="text-center">Total Asignaciones</th>
+              <th class="text-center">Activos</th>
+              <th class="text-center">Inactivos</th>
+              <th class="text-center">% Uso</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let reporte of reportesPorCultivo">
+              <td><strong>{{ reporte.cultivo }}</strong></td>
+              <td class="text-center">{{ reporte.totalInstrumentos }}</td>
+              <td class="text-center">
+                <span class="badge badge-info">{{ reporte.totalAsignaciones }}</span>
+              </td>
+              <td class="text-center">
+                <span class="badge badge-success">{{ reporte.activos }}</span>
+              </td>
+              <td class="text-center">
+                <span class="badge badge-danger">{{ reporte.inactivos }}</span>
+              </td>
+              <td class="text-center">
+                <div class="progress" style="height: 20px;">
+                  <div class="progress-bar bg-success" role="progressbar" 
+                       [style.width.%]="(reporte.totalAsignaciones / reporteGeneral.totalAsignaciones * 100)"
+                       [attr.aria-valuenow]="reporte.totalAsignaciones" 
+                       aria-valuemin="0" 
+                       [attr.aria-valuemax]="reporteGeneral.totalAsignaciones">
+                    {{ (reporte.totalAsignaciones / reporteGeneral.totalAsignaciones * 100) | number:'1.0-0' }}%
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr *ngIf="reportesPorCultivo.length === 0">
+              <td colspan="6" class="text-center">No hay datos disponibles</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #loading>
+    <div class="text-center py-5">
+      <div class="spinner-border text-primary" role="status" style="width: 4rem; height: 4rem;">
+        <span class="sr-only">Cargando...</span>
+      </div>
+      <p class="mt-3">Generando reportes...</p>
+    </div>
+  </ng-template>
+</div>

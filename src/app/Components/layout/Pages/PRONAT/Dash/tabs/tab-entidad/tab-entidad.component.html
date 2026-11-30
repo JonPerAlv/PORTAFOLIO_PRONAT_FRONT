@@ -1,0 +1,207 @@
+﻿<div class="row">
+  <!-- Columna del mapa y selector -->
+  <div class="col-md-4">
+    <div class="map-container">
+      <div id="map"></div>
+    </div>
+    
+    <div class="search-container">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Seleccionar Entidad</mat-label>
+        <mat-select [(value)]="selectedEntidadId" (selectionChange)="onDropdownChange()">
+          <mat-option *ngFor="let entidad of entidades" [value]="entidad.iCveEntidadFederativa">
+            {{ entidad.cDescEntidadFederativa }}
+          </mat-option>
+        </mat-select>
+        <mat-icon matPrefix>location_on</mat-icon>
+      </mat-form-field>
+    </div>
+
+    <div class="state-info-container" *ngIf="selectedState">
+      <div class="state-info-card">
+        <h3>{{ getSelectedStateName() }}</h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- Columna de KPIs y estadísticas -->
+  <div class="col-md-8">
+    <div class="stats-table-container">
+      <div class="stats-header text-center mb-3">
+        <h2>Estadísticas Generales</h2>
+        <img src="assets/images/Logo_Agricola.png" alt="Logo" class="stats-logo" />
+      </div>
+
+      <div class="table-responsive">
+        <table class="table stats-table">
+          <thead>
+            <tr>
+              <th>Concepto</th>
+              <th class="text-center">Total</th>
+              <th class="text-center"><img src="assets/icons/hombre.svg" alt="Hombres" class="gender-icon" /></th>
+              <th class="text-center"><img src="assets/icons/mujer.svg" alt="Mujeres" class="gender-icon" /></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Técnicos</strong></td>
+              <td class="text-center">{{ totalTecnicos }}</td>
+              <td class="text-center">{{ totalTecnicosHombres }}</td>
+              <td class="text-center">{{ totalTecnicosMujeres }}</td>
+            </tr>
+            <tr>
+              <td><strong>Productores</strong></td>
+              <td class="text-center">{{ totalProductores }}</td>
+              <td class="text-center">{{ totalProductoresHombres }}</td>
+              <td class="text-center">{{ totalProductoresMujeres }}</td>
+            </tr>
+            <tr>
+              <td><strong>ECAs</strong></td>
+              <td class="text-center">{{ totalECAs }}</td>
+              <td class="text-center">-</td>
+              <td class="text-center">-</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Sección de Análisis Detallado -->
+<div class="w-full min-h-screen p-4 bg-gray-100" *ngIf="selectedEntidadId">
+  <div class="dashboard-grid">
+    <!-- Botón de exportación -->
+    <div class="text-right mb-3">
+      <button mat-raised-button color="primary"
+              (click)="downloadCSV()"
+              [disabled]="!dataSource.data?.length">
+        <mat-icon>download</mat-icon>
+        Exportar CSV
+      </button>
+    </div>
+
+    <!-- Grid de 3 gráficas -->
+    <div class="executive-charts-grid three-charts">
+      <!-- Gráfica de BARRAS - Técnicos -->
+      <div class="chart-card">
+        <h3 class="chart-title">
+          <mat-icon class="icon-sm">person</mat-icon>
+          Técnicos por Cultivo ({{datosTecnicos?.length || 0}} cultivos)
+        </h3>
+        <div echarts [options]="barChartOptions" 
+             [style.height.px]="Math.max(500, datosTecnicos?.length * 30 || 500)"
+             style="width: 100%;"></div>
+      </div>
+
+      <!-- Gráfica RADIAL - Productores -->
+      <div class="chart-card">
+        <h3 class="chart-title">
+          <mat-icon class="icon-sm">group</mat-icon>
+          Productores por Cultivo
+        </h3>
+        <div echarts [options]="radarChartOptions" 
+             style="width: 100%; height: 500px;"></div>
+      </div>
+
+      <!-- Gráfica de DONA - ECAs -->
+      <div class="chart-card">
+        <h3 class="chart-title">
+          <mat-icon class="icon-sm">hub</mat-icon>
+          ECAs por Cultivo
+        </h3>
+        <div echarts [options]="pieChartOptions" 
+             style="width: 100%; height: 500px;"></div>
+      </div>
+    </div>
+
+        <!-- Tabla de Detalle Completo -->
+        <div class="chart-card table-card">
+          <h3 class="chart-title">
+            <mat-icon class="icon-sm">table_chart</mat-icon>
+            Detalle Completo - Todos los Datos
+            <button mat-mini-fab color="primary" class="download-btn"
+                    (click)="downloadCSV()"
+                    [disabled]="!dataSource.data?.length"
+                    matTooltip="Descargar CSV">
+              <mat-icon>download</mat-icon>
+            </button>
+          </h3>
+          
+          <mat-form-field appearance="outline" class="table-search">
+            <mat-label>Buscar en categoría, cultivo o tipo</mat-label>
+            <input matInput [(ngModel)]="filtroTabla" (ngModelChange)="aplicarFiltroTabla()" 
+                   placeholder="Buscar...">
+            <mat-icon matSuffix>search</mat-icon>
+          </mat-form-field>
+
+          <div class="table-container">
+            <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z1">
+              <ng-container matColumnDef="tipo">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header> Tipo </th>
+                <td mat-cell *matCellDef="let element">
+                  <span class="tipo-badge" [class.tipo-tecnicos]="element.tipo === 'Técnicos'"
+                                           [class.tipo-productores]="element.tipo === 'Productores'"
+                                           [class.tipo-ecas]="element.tipo === 'ECAs'">
+                    {{ element.tipo }}
+                  </span>
+                </td>
+              </ng-container>
+
+              <ng-container matColumnDef="categoria">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header> Categoría </th>
+                <td mat-cell *matCellDef="let element">
+                  <div class="category-cell">
+                    <mat-icon [style.color]="getCategoryColor(element.cDescCategoriaCultivo)">
+                      {{ getCategoryIcon(element.cDescCategoriaCultivo) }}
+                    </mat-icon>
+                    {{ element.cDescCategoriaCultivo }}
+                  </div>
+                </td>
+              </ng-container>
+
+              <ng-container matColumnDef="cultivo">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header> Cultivo </th>
+                <td mat-cell *matCellDef="let element">
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <img [src]="getCultivoIcon(element.cDescCultivoSistema)" 
+                         (error)="$any($event.target).src='assets/icons/cultivos/otro.svg'"
+                         style="width:24px;height:24px;object-fit:contain;flex-shrink:0;" 
+                         [alt]="element.cDescCultivoSistema" />
+                    <span [style.color]="getCultivoColor(element.cDescCultivoSistema)" 
+                          style="font-weight:600;">{{ element.cDescCultivoSistema }}</span>
+                  </div>
+                </td>
+              </ng-container>
+
+              <ng-container matColumnDef="iTotal">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header> Total </th>
+                <td mat-cell *matCellDef="let element">
+                  <div class="count-cell" [style.background]="getCategoryColor(element.cDescCategoriaCultivo)">
+                    {{ element.iTotal }}
+                  </div>
+                </td>
+              </ng-container>
+
+              <tr mat-header-row *matHeaderRowDef="['tipo', 'categoria', 'cultivo', 'iTotal']; sticky: true"></tr>
+              <tr mat-row *matRowDef="let row; columns: ['tipo', 'categoria', 'cultivo', 'iTotal'];"></tr>
+            </table>
+
+            <mat-paginator [pageSizeOptions]="[10, 25, 50, 100]" 
+                           showFirstLastButtons
+                           aria-label="Seleccionar página">
+            </mat-paginator>
+          </div>
+        </div>
+    </div>
+  </div>
+
+<!-- Mensaje cuando no hay entidad seleccionada -->
+<div class="w-full p-4" *ngIf="!selectedEntidadId">
+  <mat-card class="alert-card">
+    <mat-card-content class="text-center">
+      <mat-icon class="icon-lg" color="primary">info</mat-icon>
+      <p class="mt-3">Seleccione una Entidad en el mapa o el selector para ver el análisis detallado de cultivos</p>
+    </mat-card-content>
+  </mat-card>
+</div>

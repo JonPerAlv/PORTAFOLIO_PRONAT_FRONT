@@ -1,0 +1,84 @@
+/* Estilos generales */
+body.app-body {
+  margin: 10px;
+  font-family: Calibri, sans-serif;
+}
+
+/* Estilos para las cards */
+/* Block removed: moved to global styles */
+/* Block removed: moved to global styles */
+/* Block removed: moved to global styles */
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo {
+  width: 50px;
+  height: auto;
+}
+
+/* Estilos específicos para SIMULACROS */
+.simulacros-card .card-header {
+  background-color: #fab44c;
+}
+
+.simulacros-alert {
+  margin: 16px;
+  padding: 16px;
+  border-radius: 4px;
+  background-color: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeeba;
+}
+
+.simulacros-alert p {
+  margin: 0;
+  font-size: 1em;
+}
+
+/* Estilos específicos para REPORTES DE ATENCIÓN DE URGENCIAS */
+.rau-card .card-header {
+  background-color: #859F90;
+}
+
+/* Block removed: moved to global styles */
+/* Block removed: moved to global styles */
+/* Estilos para la tabla */
+table {
+  width: 100%;
+}
+
+th.mat-header-cell {
+  font-weight: bold;
+  background-color: #f5f5f5;
+}
+
+td.mat-cell {
+  padding: 8px;
+}
+
+/* Estilos para el paginador */
+mat-paginator {
+  margin-top: 16px;
+}
+
+
+/* Estilos para el contenedor del subtítulo */
+.subtitle-container {
+  padding: 16px;
+  background-color: #f5f5f5; /* Fondo gris claro */
+  border-bottom: 1px solid #ddd; /* Línea divisoria */
+}
+
+/* Estilos para el texto del subtítulo */
+.subtitle {
+  font-family: Calibri, sans-serif;
+  font-size: 1.2em;
+  font-weight: bold;
+  color: #333;
+  text-transform: uppercase;
+}
+
+

@@ -1,0 +1,132 @@
+.compact-form {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.compact-form .compact-title {
+  font-size: 1.2rem;
+  padding-bottom: 0;
+}
+
+.compact-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.section-title {
+  font-size: 1rem;
+  margin: 0.5rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.compact-field {
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+
+.two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #eee;
+}
+
+.search-button {
+  min-width: 120px;
+}
+
+@media (max-width: 768px) {
+  .compact-form-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .two-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Estilos para la columna de acciones */
+.actions-header {
+  text-align: center !important;
+  font-weight: 500;
+  color: #5c6bc0; /* Color morado para el encabezado */
+}
+
+.actions-cell {
+  padding: 8px !important;
+  text-align: center !important;
+}
+
+.action-buttons-container {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Botón de Asignar */
+.assign-btn {
+  background-color: #4caf50 !important; /* Verde */
+  color: white !important;
+  transition: all 0.3s ease;
+}
+
+.assign-btn:hover {
+  background-color: #388e3c !important; /* Verde oscuro */
+  transform: scale(1.1);
+}
+
+/* Botón de Eliminar Asignación */
+.unassign-btn {
+  background-color: #f44336 !important; /* Rojo */
+  color: white !important;
+  transition: all 0.3s ease;
+}
+
+.unassign-btn:hover {
+  background-color: #d32f2f !important; /* Rojo oscuro */
+  transform: scale(1.1);
+}
+
+/* Botón de Detalles */
+.details-btn {
+  background-color: #2196f3 !important; /* Azul */
+  color: white !important;
+  transition: all 0.3s ease;
+}
+
+.details-btn:hover {
+  background-color: #1976d2 !important; /* Azul oscuro */
+  transform: scale(1.1);
+}
+
+/* Efecto para todos los botones */
+mat-mini-fab {
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  width: 36px;
+  height: 36px;
+  line-height: 36px;
+}
+
+mat-mini-fab mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  line-height: 18px;
+}
