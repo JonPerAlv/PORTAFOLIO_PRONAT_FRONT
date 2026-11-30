@@ -1,68 +1,108 @@
-# PRONAT — Frontend (Angular)
+# PRONAT — Enterprise Frontend SPA (Angular 19 + GIS & Analytics)
 
-Aplicación web SPA desarrollada en **Angular 19** para la gestión integral de programas técnicos agrícolas, productores, técnicos, predios, diagnósticos, instrumentos de evaluación, tableros ejecutivos y visualización geoespacial.
+[![CI](https://github.com/JonPerAlv/PORTAFOLIO_PRONAT_FRONT/actions/workflows/ci.yml/badge.svg)](https://github.com/JonPerAlv/PORTAFOLIO_PRONAT_FRONT/actions/workflows/ci.yml)
+![Angular 19](https://img.shields.io/badge/Angular-19.2-DD0031?logo=angular&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)
+![GIS + ECharts](https://img.shields.io/badge/Viz-Leaflet%20%2B%20ECharts%20%2B%20D3-199900)
+![License](https://img.shields.io/badge/Edition-Sanitized%20Portfolio-2ea44f)
 
-> **Nota de portafolio:** Esta versión pública ha sido sanitizada para portafolio. No incluye credenciales, URLs de producción ni datos sensibles.
+Enterprise Single-Page Application built with **Angular 19** for nationwide agricultural technical assistance management — covering producers, field technicians, land plots, diagnostics, evaluation instruments, interactive executive dashboards, and geospatial visualization.
 
-## Stack Tecnológico
+> **Portfolio Note:** This repository is a **sanitized public snapshot** of a production enterprise application. Commit history is intentionally squashed, and all credentials, production URLs, and sensitive data have been removed. Screenshots below have session identifiers blurred.
 
-- **Framework:** Angular 19, TypeScript 5.8, RxJS 7
-- **UI & Estilos:** Angular Material, Bootstrap 5, Tailwind CSS, FontAwesome, SweetAlert2
-- **GIS / Mapas:** Leaflet, Turf.js, Leaflet MarkerCluster, Leaflet Draw, Heatmap.js, GeoJSON
-- **Visualización de Datos:** Apache ECharts (`ngx-echarts`), Chart.js, ApexCharts, D3.js
-- **Reportes y Documentos:** ExcelJS, SheetJS (`xlsx`), jsPDF, pdfMake, html2canvas
-- **Agenda y Edición:** FullCalendar 6, Quill
-- **Seguridad:** Autenticación JWT con interceptor HTTP, renovación automática de tokens y control de inactividad
+---
 
-## Módulos Principales
+## Screenshots
 
-- **Autenticación y Seguridad:** Inicio de sesión con JWT, guards de rutas, interceptor con manejo de expiración y renovación de token.
-- **Dashboards y Analítica:** Tableros interactivos con gráficas dinámicas (ECharts, ApexCharts, Chart.js) y filtros multicriterio.
-- **Visor Geoespacial:** Mapas interactivos por entidad/región, clustering de marcadores, mapas de calor y capas GeoJSON.
-- **Gestión Operativa:** Administración de usuarios, roles, productores, técnicos, predios, ECAS, instrumentos y diagnósticos.
-- **Exportación de Reportes:** Generación de reportes ejecutivos en Excel y PDF directamente desde el cliente.
+| Executive Viewer & National KPIs | Interactive GIS Choropleth Map (Leaflet + GeoJSON) |
+| :---: | :---: |
+| ![Executive Viewer](docs/screenshots/01-executive-viewer.png) | ![GIS Regional Map](docs/screenshots/02-gis-regional-map.png) |
 
-## Estructura del Proyecto
+| Crop Analytics (Apache ECharts: Bar, Radar & Donut) | Field Schools (ECAs) Management Module |
+| :---: | :---: |
+| ![Crop Analytics](docs/screenshots/03-crop-analytics-echarts.png) | ![ECAs Management](docs/screenshots/04-ecas-management.png) |
+
+---
+
+## Frontend Architecture
+
+```mermaid
+flowchart TD
+    Views["Domain Views<br/>(Executive Dashboards, GIS Viewer, Producers, Diagnostics)"] --> Core["Core & REST Services"]
+    Views --> Viz["Analytics & GIS Engine<br/>(Leaflet, Turf.js, ECharts, ApexCharts, D3)"]
+    Views --> Export["Client-Side Exports<br/>(ExcelJS, jsPDF, pdfMake)"]
+    Router["Angular Router"] --> Guard["Route Auth Guards"]
+    Guard --> Views
+    Core --> Interceptor["HTTP Interceptors<br/>(JWT + Auto Token Renewal)"]
+    Interceptor -->|HTTPS| API["PRONAT Backend API (.NET 6)<br/>PORTAFOLIO_PRONAT_BACK"]
+```
+
+---
+
+## Tech Stack
+
+- **Core:** Angular 19, TypeScript 5.8, RxJS 7
+- **UI & Styling:** Angular Material, Bootstrap 5, Tailwind CSS, FontAwesome, SweetAlert2
+- **GIS & Spatial Analysis:** Leaflet, Turf.js, Leaflet MarkerCluster, Leaflet Draw, Heatmap.js, GeoJSON
+- **Data Visualization:** Apache ECharts (`ngx-echarts`), Chart.js, ApexCharts, D3.js
+- **Reporting & Documents:** ExcelJS, SheetJS (`xlsx`), jsPDF, pdfMake, html2canvas
+- **Scheduling & Rich Text:** FullCalendar 6, Quill
+- **Security:** JWT authentication with HTTP interceptor, automatic token renewal, and inactivity session control
+
+---
+
+## Project Structure
 
 ```text
 src/
 ├── app/
-│   ├── Components/      # Login, layout principal, páginas y utilidades
-│   ├── Guard/           # Guards de autorización de rutas
-│   ├── Interceptor/     # Interceptores HTTP (JWT, renovación de token)
-│   ├── Interfaces/      # Contratos TypeScript y modelos de vista
-│   ├── Services/        # Servicios de consumo de API REST
-│   ├── core/            # Servicios núcleo y configuración compartida
-│   └── Reutilizable/    # Componentes y utilidades reutilizables
-├── assets/              # Recursos estáticos y capas GeoJSON
-└── environments/        # Configuración de endpoints por ambiente
+│   ├── Components/      # Login, main layout, feature pages, and UI utilities
+│   ├── Guard/           # Route authorization guards
+│   ├── Interceptor/     # HTTP interceptors (JWT & sliding token renewal)
+│   ├── Interfaces/      # TypeScript contracts and view models
+│   ├── Services/        # REST API clients
+│   ├── core/            # Core services and shared configuration
+│   └── Reutilizable/    # Reusable components and helpers
+├── assets/              # Static resources and GeoJSON layers
+└── environments/        # Environment endpoint configuration
 ```
 
-## Configuración y Ejecución Local
+---
 
-### Requisitos previos
-- Node.js 20+
-- npm 10+
+## Related Repositories
+
+- **Backend (.NET 6 Web API):** [PORTAFOLIO_PRONAT_BACK](https://github.com/JonPerAlv/PORTAFOLIO_PRONAT_BACK)
+- **GitHub Profile & Full Portfolio:** [JonPerAlv](https://github.com/JonPerAlv)
+
+---
+
+## Local Setup
+
+### Prerequisites
+- Node.js 20+ & npm 10+
 - Angular CLI (`npm install -g @angular/cli`)
 
-### Pasos
-1. Instalar dependencias:
+### Steps
+1. Install dependencies:
    ```bash
-   npm install
+   npm ci
    ```
-2. Configurar la URL del backend en `src/environments/environment.ts`:
+2. Configure the backend URL in `src/environments/environment.ts`:
    ```ts
    export const environment = {
      production: false,
      endpoint: 'http://localhost:5154/api/'
    };
    ```
-3. Ejecutar el servidor de desarrollo:
+3. Start the development server:
    ```bash
    npm start
    ```
-4. Abrir en el navegador: `http://localhost:4200`
+   Open `http://localhost:4200`.
 
-## Autor
+---
 
-**Jonathan Peralta** — Full-Stack Developer
+## Author
+
+**Jonathan Peralta** — Senior Full-Stack .NET & Angular Engineer | Technical Project Lead  
+[LinkedIn](https://www.linkedin.com/in/jonperalv) · [GitHub](https://github.com/JonPerAlv)
